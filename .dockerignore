@@ -1,0 +1,8 @@
+.git
+.venv
+.env
+data
+**/__pycache__
+**/._*
+**/.DS_Store
+tools/android-probe/build

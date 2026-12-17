@@ -1,0 +1,4 @@
+The vendor directory contains files from hjdhnx/dr_py, licensed under LGPL-3.0.
+See vendor/LICENSE and vendor/sources.json for original source URLs, Git blob IDs and file hashes.
+The engine adapter rewrites module import paths only; the original engine source is retained.
+The NAS runtime host bindings, network bridge and scan orchestration are separate project code.

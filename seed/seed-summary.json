@@ -1,0 +1,17 @@
+{
+  "sources": 430,
+  "plugin_accepted": 63,
+  "plugin_assets": 9,
+  "files": [
+    "catalog.json",
+    "channel-filters.json",
+    "live-candidates.json",
+    "plugin-blocklist.json",
+    "plugin-candidates.json",
+    "plugin-results.json",
+    "plugin-review.json",
+    "sources.json",
+    "sports.json",
+    "vod-source-blocklist.json"
+  ]
+}

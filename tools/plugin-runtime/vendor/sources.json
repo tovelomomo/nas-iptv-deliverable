@@ -1,0 +1,44 @@
+[
+  {
+    "file": "cheerio.mjs",
+    "source": "https://github.com/hjdhnx/dr_py/blob/main/libs/cheerio.min.js",
+    "blob": "7d6375e8520d5437739a3d54141116a2095c8492",
+    "sha256": "10cf39856c496ed2c681c00b6a245b2306a119041591c35d1e31b6bf0a9e6901"
+  },
+  {
+    "file": "crypto-js.js",
+    "source": "https://github.com/hjdhnx/dr_py/blob/main/libs/crypto-js.js",
+    "blob": "5d775753d416b7b17e051b8dcdc6c147ff2395da",
+    "sha256": "e888d4276fa167121c6fca26dbc9821a8a79b66ae9b192e5a33c6a5bb2056e53"
+  },
+  {
+    "file": "jsencrypt.js",
+    "source": "https://github.com/hjdhnx/dr_py/blob/main/libs/jsencrypt.js",
+    "blob": "fa3006cd89ac2d59cf7aa522c9b1538554da2165",
+    "sha256": "37346f465953f9e032ffc4ab2aeedc809023fed97eda8d7ad7c0c05afa37c138"
+  },
+  {
+    "file": "gbk.mjs",
+    "source": "https://github.com/hjdhnx/dr_py/blob/main/libs/gbk.js",
+    "blob": "796d53ace03d0289943564858711f399019fcfa7",
+    "sha256": "cf46ccf34d32ce873f021fc5e94c43a73afcb7a551004be8d6a02e94986d0696"
+  },
+  {
+    "file": "templates.mjs",
+    "source": "https://github.com/hjdhnx/dr_py/blob/main/js/模板.js",
+    "blob": "82b037b3a645e751b0416f499d50fa05ea638ce5",
+    "sha256": "1da00bdcb30ab1a7875a84ee6fc82256e705330b6cc9d84144f163df68b665cb"
+  },
+  {
+    "file": "LICENSE",
+    "source": "https://github.com/hjdhnx/dr_py/blob/main/LICENSE",
+    "blob": "65c5ca88a67c30becee01c5a8816d964b03862f9",
+    "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+  },
+  {
+    "file": "engine-original.js",
+    "source": "https://github.com/hjdhnx/dr_py/blob/main/libs/drpy2.js",
+    "blob": "54b43185be0fe6638f34a3cca26b8b8f38abd4fd",
+    "sha256": "c014ac79c5c2b275c2121c33d4155934df244b3b68ce720801e72f8e9b86a85d"
+  }
+]

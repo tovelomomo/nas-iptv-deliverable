@@ -1,0 +1,13 @@
+{% extends "admin-shell.html" %}
+{% block title %}编辑来源{% endblock %}
+{% block content %}
+<div class="page-top"><a href="{{back}}">← 返回来源列表</a></div>
+<section class="panel edit-panel">
+  <p class="eyebrow">来源管理</p><h1>编辑来源</h1>
+  <form method="post">
+  {% if is_file %}<label>列表内容<textarea name="value" rows="18" required>{{value}}</textarea></label>
+  {% else %}<label>来源地址<input name="value" type="url" value="{{value}}" required></label>{% endif %}
+  <div class="action-row"><button>保存修改</button><a class="button secondary" href="{{back}}">取消</a></div>
+  </form>
+</section>
+{% endblock %}

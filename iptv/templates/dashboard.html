@@ -1,0 +1,77 @@
+{% extends "admin-shell.html" %}
+{% block content %}
+<div class="page-top"><span>工作台 <span class="crumb">/</span> 总览</span><span class="timezone">北京时间</span></div>
+<header class="overview-hero">
+  <div class="hero-content"><span class="eyebrow">NAS MEDIA CONSOLE</span><h1>订阅总览</h1><p>维护直播和点播来源，查看测活结果并发布电视订阅。</p>
+  <div class="hero-actions"><a class="button bright" href="/admin/lineup">编排直播频道 <span aria-hidden="true">→</span></a><a class="button ghost" href="/movies">打开点播片库 <span aria-hidden="true">↗</span></a></div></div>
+  <svg class="hero-signal" viewBox="0 0 540 260" fill="none" aria-hidden="true"><defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#a8bcf6" stroke-opacity=".17"/></pattern></defs><path fill="url(#grid)" d="M0 0h540v260H0z"/><path d="M0 173h63l31-43 29 73 35-135 34 111 30-46 29 28h40l22-31 22 45 37-102 33 143 32-83 29 29h74" stroke="#a8bcff" stroke-width="2.5"/><path d="M0 205h111l29-25 33 25h69l30-16 38 16h59l31-23 32 23h108" stroke="#75dcd4" stroke-opacity=".66"/><circle cx="372" cy="73" r="5" fill="#a8bcff"/></svg>
+</header>
+<div class="metrics" aria-label="发布统计">
+  <article><span class="metric-tag">LIVE</span><strong>{{ channels|length }}</strong><span>电视频道</span></article>
+  <article><span class="metric-tag">VOD</span><strong>{{ vod_count }}</strong><span>点播接口</span></article>
+  <article><span class="metric-tag">SPORTS</span><strong>{{ events|length }}</strong><span>已发布赛事</span></article>
+  <article><span class="metric-tag">POOL</span><strong>{{ verified_count }}</strong><span>已验证来源</span></article>
+</div>
+<div class="work-grid">
+  <section class="panel" id="jobs"><div class="section-head"><div><p class="eyebrow">日常操作</p><h2>任务控制</h2></div><a href="#logs">查看日志 →</a></div>
+  <form class="search-job" action="/admin/job" method="post"><label class="sr-only" for="query">搜索关键词</label><input id="query" name="query" placeholder="留空按默认条件搜源" maxlength="128"><button class="secondary" name="kind" value="search">立即搜源</button></form>
+  <div class="action-row"><form action="/admin/job" method="post"><button name="kind" value="update">立即更新</button></form><form action="/admin/job" method="post"><button class="secondary" name="kind" value="probe">立即测活</button></form><form action="/admin/job" method="post"><button class="secondary" name="kind" value="sports">刷新体育赛事</button></form></div>
+  <p class="hint">03:00 搜源 · 每天 07:00 更新 · 体育赛事每 30 分钟刷新</p></section>
+  <section class="panel"><div class="section-head"><div><p class="eyebrow">电视端</p><h2>订阅地址</h2></div></div>
+  <div class="feed-list">{% for label,path,description in [('TVBox','tvbox.json','直播与点播'),('影视仓多仓','yingshicang.json','测活聚合点播'),('多线路 TXT','live.txt','同频道保留备用线'),('单线路 M3U','live.m3u','兼容通用播放器')] %}
+  <a href="/{{ path }}"><span><strong>{{ label }}</strong><small>{{ description }}</small></span><span aria-hidden="true">↗</span></a>{% endfor %}</div></section>
+</div>
+{% for group,title,kinds in [('live','直播来源',[('live','直播订阅'),('file','直播列表文件')]),('vod','点播来源',[('vod_config','TVBox 点播配置或多仓'),('vod','标准 CMS 点播接口'),('vod_file','点播直链文件')])] %}
+<section class="panel" id="{{group}}-sources"><div class="section-head"><div><p class="eyebrow">来源管理</p><h2>{{title}}</h2></div><span class="badge">{{sources[group]|length}} 个来源</span></div>
+{% if group=='vod' %}<p>已发布 {{vod_count}} 个点播接口。支持 TXT / LIST、多仓与单仓，递归展开后按内容规则筛选。标准站点逐一检查首页、分类、搜索、详情和视频解码；插件未实际运行通过时保留待测状态。</p>
+<form action="/admin/job" method=post><button name=kind value=vod_update>更新点播</button></form>{% endif %}
+<form class="source-form" action="/admin/source" method=post enctype=multipart/form-data>
+<select name=kind aria-label="来源类型">{% for key,label in kinds %}<option value="{{key}}">{{label}}</option>{% endfor %}</select>
+<input aria-label="来源地址" name=url type=url placeholder="https://..."><input aria-label="上传列表" name=file type=file accept=".txt,.m3u"><button>添加</button></form>
+<details {% if group=='vod' %}open{% endif %}><summary>来源列表</summary><div class="table-scroll"><table><thead><tr><th>类型</th><th>地址</th><th>来源</th><th>检测</th><th>操作</th></tr></thead><tbody>{% for id,kind,url,origin,enabled,checked,health,last_pass in sources[group] %}<tr><td><span class="badge">{{ dict(kinds).get(kind,kind) }}</span></td><td>{{url}}</td><td>{{origin}}</td><td>{% if last_pass %}<strong class="badge success">已验证来源池</strong><br><small>最近通过 {{last_pass}}</small><br>{% endif %}<small>{{checked or ''}}</small><br>{{health.get('结果','待测活')}}
+{% if health.get('已测') %}<br><small>{{health['媒体通过']}} / {{health['已测']}} 条媒体通过</small>{% endif %}
+{% if health.get('阶段检查') %}<details><summary>五项检查结果</summary>{% for stage,result in health['阶段检查'].items() %}<p>{{stage}} · {{result}}</p>{% endfor %}</details>{% endif %}
+{% if health.get('站点检查') %}<br><a href="/admin/source/{{id}}/report">逐站检查 {{health['站点检查']|length}} 项 · 过滤 {{health.get('内容规则过滤站点',0)}} 项 →</a>{% endif %}
+{% if health.get('子配置检查') %}<details><summary>子配置与插件详情</summary>{% for check in health['子配置检查'] %}
+<p>{{check['地址']}}{{check['路径']}} · {{check['结果']}}{% if check['插件站点'] %}<br><small>{{check['插件站点']|join('、')}}</small>{% endif %}</p>{% endfor %}</details>{% endif %}</td>
+<td><div class="row-actions"><a class="button subtle" href="/admin/source/{{id}}/edit">编辑</a>
+<form action="/admin/source/{{id}}/probe" method=post><button class="subtle">测活</button></form>
+<form action="/admin/source/{{id}}" method=post><button class="subtle">{{'停用' if enabled else '启用'}}</button></form></div></td></tr>{% endfor %}</tbody></table></div></details></section>
+{% endfor %}
+<section class="panel" id="settings"><div class="section-head"><div><p class="eyebrow">发布与检索</p><h2>配置规则</h2></div></div>
+<form class="settings-form" action="/admin/settings" method="post">
+<label class="settings-keywords">标题与分组屏蔽词 <small>每行一个关键词</small><textarea name="keywords" rows="4">{{ config.keywords|join('\n') }}</textarea></label>
+<label class="settings-keywords">频道名称屏蔽词 <small>每行一个；默认排除广播、购、电台类频道</small><textarea name="channel_block_keywords" rows="4">{{ config.channel_block_keywords|join('\n') }}</textarea></label>
+<label class="settings-keywords">点播站点保留词 <small>每行一个；适用于插件站点名称，标准接口按实际影视分类检查</small><textarea name="vod_keep_keywords" rows="4">{{ config.vod_keep_keywords|join('\n') }}</textarea></label>
+<label class="settings-keywords">点播站点排除词 <small>每行一个，排除优先于保留；保存后更新点播生效</small><textarea name="vod_block_keywords" rows="4">{{ config.vod_block_keywords|join('\n') }}</textarea></label>
+<div class="settings-grid">{% for key,label,min,max in fields %}<label>{{label}} <input type="number" min="{{min}}" max="{{max}}" name="{{key}}" value="{{config[key]}}" required></label>{% endfor %}</div>
+<button>保存配置</button></form></section>
+<section class="panel" id="published"><div class="section-head"><div><p class="eyebrow">当前版本</p><h2>已发布直播</h2></div><a href="/admin/lineup">编排频道 →</a></div><details><summary>查看频道与线路</summary><div class="table-scroll"><table>{% for row in channels %}<tr><td>{{row.group}}</td><td>{{row.name}}</td><td>{% for line in row.lines %}{{line.url|safe_host}} · {{line.latency}} 秒<form action="/admin/line-feedback" method="post"><input type="hidden" name="url" value="{{line.url}}"><select name="reason"><option>马赛克/清晰度不足</option><option>画面与标题不符</option><option>不能播放/卡顿</option></select><button class="secondary">反馈并暂时排除</button></form>{% if line.height %} · {{line.width}}×{{line.height}} · {{line.fps}} 帧{% endif %}{% if line.failures %} · 待复测{% endif %}<br>{% endfor %}</td></tr>{% endfor %}</table></div></details>
+{% if line_feedback %}<details><summary>已反馈并排除的线路 {{line_feedback|length}} 条（24小时自动解除，可撤回）</summary>{% for key,item in line_feedback.items() %}<p>{{item.reason}} · {{item.get('url','')}}<form method="post" action="/admin/undo-feedback"><input type="hidden" name="key" value="{{key}}"><button class="secondary">撤回反馈</button></form></p>{% endfor %}</details>{% endif %}
+{% if publication_review.get('candidate') %}<div class="panel"><h3>待复核：检测数量异常下降</h3><p>旧数量 → 新数量：{{publication_review.summary}}</p><p>当前订阅仍在使用上一份结果。确认是有意调整后再发布。</p><form action="/admin/approve-catalog" method="post"><input type="hidden" name="version" value="{{publication_review.created}}"><button>确认发布该检测版本</button></form></div>{% endif %}
+{% for group,name,links in events %}<details><summary>{{group}} · {{name}} · {{links|length}} 条线路</summary><div class="table-scroll"><table><tr><th>顺序</th><th>来源</th><th>首帧</th><th>分片下载速度</th></tr>{% for link in links %}{% set item=sports_routes.get(link.rsplit('/',1)[-1].split('.')[0],{}) %}<tr><td>{{loop.index}}</td><td>{{item.get('source','球吧')}}</td><td>{{item.get('latency','—')}} 秒{% if item.get('height') %} · {{item.width}}×{{item.height}} · {{item.fps}} 帧{% endif %}</td><td>{{item.get('mbps','—')}} Mbps<form action="/admin/line-feedback" method="post"><input type="hidden" name="url" value="{{link}}"><select name="reason"><option>马赛克/清晰度不足</option><option>画面与标题不符</option><option>不能播放/卡顿</option></select><button class="secondary">反馈并暂时排除</button></form></td></tr>{% endfor %}</table></div></details>{% endfor %}</section>
+<section class="panel" id="logs"><div class="section-head"><div><p class="eyebrow">活动记录</p><h2>运行日志</h2></div><span class="badge">最近 {{logs|length}} 项</span></div><div class="table-scroll"><table class="log-table"><tr><th>任务</th><th>状态</th><th>时间</th><th>结果</th></tr>
+{% for kind,query,status,stamp,elapsed,report in logs %}<tr><td>{{labels.get(kind,kind)}}{% if kind != 'publish_live' %} {{query}}{% endif %}</td><td><span class="badge {{ 'success' if status=='done' else 'danger' if status=='failed' else 'pending' }}">{{ {'done':'已完成','running':'运行中','queued':'排队中','failed':'失败'}.get(status,status) }}</span></td><td>{{stamp}}{% if elapsed %}<br>{{elapsed}} 秒{% endif %}</td><td>{% if report %}<div class="log-result"><button type="button" class="log-toggle" aria-expanded="false">查看结果{% if report.get('网络候选明细') %} · {{report['网络候选明细']|length}} 条候选{% endif %}{% if report.get('频道') is not none %} · {{report['频道']}} 个频道{% endif %}</button><div class="log-body" hidden>{% for key,value in report.items() if key not in ('网络候选明细','微信线索明细') %}<small>{{key}} {{value}}</small><br>{% endfor %}
+{% if report.get('网络候选明细') %}<details><summary>网络候选 {{report['网络候选明细']|length}} 条</summary>
+<table><tr><th>类型／候选地址</th><th>搜索来源</th><th>入库／最新检测</th></tr>
+{% for item in report['网络候选明细'] %}<tr><td>{{item['类型']}}<br>{{item['地址']}}</td>
+<td>{{item['查询']}}<br>{{item['发现页面']}}{% if item.get('页面日期') %}<br>页面日期 {{item['页面日期']}}{% endif %}</td><td>{{item['入库']}}{% if item['编号'] %}<br><a href="/admin/source/{{item['编号']}}/edit">来源 #{{item['编号']}}</a><br>{{health_by_id.get(item['编号'],{}).get('结果','待检测')}}
+{% if '发布线路' in health_by_id.get(item['编号'],{}) %} · 发布 {{health_by_id[item['编号']]['发布线路']}} 条{% endif %}{% endif %}</td></tr>{% endfor %}
+</table></details>{% endif %}
+{% if report.get('微信线索明细') %}<details><summary>微信线索 {{report['微信线索明细']|length}} 条</summary>
+<table><tr><th>类型／标题</th><th>公开地址／搜索词</th><th>结果</th></tr>
+{% for clue in report['微信线索明细'] %}<tr><td>{{clue['类型']}}<br>{{clue['标题']}}</td><td>{{clue['地址']}}<br>{{clue['查询']}}</td><td>{{clue['结果']}}</td></tr>{% endfor %}</table></details>{% endif %}
+</div></div>{% else %}等待任务完成{% endif %}</td></tr>{% endfor %}</table></div>
+<details><summary>每日搜源汇总</summary>{% for day,summary in summaries %}<p>{{day}} · {{summary}}</p>{% endfor %}</details></section>
+<script>
+document.addEventListener('click', function (event) {
+  const button = event.target.closest('.log-toggle');
+  if (!button) return;
+  const body = button.nextElementSibling;
+  const open = body.hidden;
+  body.hidden = !open;
+  button.setAttribute('aria-expanded', open ? 'true' : 'false');
+  button.textContent = button.textContent.replace(/^(查看|收起)结果/, open ? '收起结果' : '查看结果');
+});
+</script>
+{% endblock %}

@@ -1,0 +1,247 @@
+{% extends "admin-shell.html" %}
+{% block title %}频道编排{% endblock %}
+{% block content %}
+<div class="page-top"><span><a href="/">工作台</a> / 频道编排</span></div>
+<header class="intro"><p class="eyebrow">直播发布</p><h1>编辑你的电视台列表</h1>
+<p>纯手动编排：只发布勾选的频道，不再自动补位。可搜索、按分组筛选、批量加入/移出，逐行修改分组，并用上下按钮或拖动手柄调整顺序。</p>
+<div class="intro-stats"><span><strong>{{published}}</strong> 上次发布</span><span><strong>{{available_count}}</strong> 已测活未加入</span><span><strong>{{candidate_count}}</strong> 全部可用候选</span><span><strong>{{filtered_count}}</strong> 已过滤频道</span><span><strong>{{limit}}</strong> 发布上限</span></div>
+{% if unavailable_count %}<p class="hint">上次列表中有 {{unavailable_count}} 个频道当前没有通过检测的线路，已从新草稿剔除。现有订阅在保存前保持原样。</p>{% endif %}
+<form action="/admin/job" method="post"><button class="secondary" name="kind" value="live_update">重新测活电视台</button></form>
+<p class="hint" id="live-progress" {% if not live_progress.get('running') %}hidden{% endif %}>{% if live_progress.get('total') %}正在检测电视台：已处理 {{live_progress.get('done',0)}} / {{live_progress.get('total',0)}} 条线路，通过 {{live_progress.get('passed',0)}} 条。{% else %}正在读取电视台来源，准备检测。{% endif %}现有订阅继续可用。</p>
+{% if job %}<p class="hint">最近保存 · {{job[0]}}{% if job[1] %} · {{job[1]}}{% endif %}</p>{% endif %}</header>
+<form method="post" id="lineup-form"><input type="hidden" name="manual_order" id="manual-order" value="{{'1' if manual_order else '0'}}">
+<section class="panel lineup-actions"><button type="submit" name="action" value="publish">保存并发布</button>
+<button class="secondary" type="button" id="sort-chinese">中文电视台优先</button>
+<label class="lineup-search"><span class="sr-only">查找电视台</span><input type="search" id="channel-search" placeholder="搜索电视台名称或分组"></label>
+<label class="lineup-search"><span class="sr-only">按分组筛选</span><select id="group-filter"><option value="">全部分组</option>{% for group in group_options %}<option value="{{group}}">{{group}}</option>{% endfor %}</select></label>
+<output id="selected-count" aria-live="polite" class="badge"></output>
+</section>
+<section class="panel lineup-table"><div class="action-row lineup-tabs" role="group" aria-label="频道视图">
+<button type="button" class="secondary" data-view="current" aria-pressed="true">当前列表 <span id="current-count">{{published}}</span></button>
+<button type="button" class="secondary" data-view="available" aria-pressed="false">已测活未加入 <span id="available-count">{{available_count}}</span></button>
+<button type="button" class="secondary" data-view="all" aria-pressed="false">全部已测活 <span id="all-count">{{candidate_count}}</span></button>
+<button type="button" class="secondary" data-view="filtered" aria-pressed="false">已过滤 <span id="filtered-count">{{filtered_count}}</span></button>
+</div>
+<div class="action-row lineup-bulk">
+<button type="button" class="secondary" id="add-filtered">加入筛选结果</button>
+<button type="button" class="subtle" id="remove-filtered">移出筛选结果</button>
+<input id="bulk-group" type="text" maxlength="40" placeholder="给筛选结果设置分组">
+<button type="button" class="subtle" id="apply-group">应用分组</button>
+<button type="button" class="subtle" id="show-more" hidden>显示更多</button>
+</div>
+<p class="hint">只发布勾选的频道；达到上限时请先手动移出，再加入新台。含<b>广播 / 购 / 电台</b>等屏蔽词的频道不会进入候选。<a href="/#settings">编辑屏蔽词</a></p>
+<output id="edit-status" aria-live="polite" class="hint"></output>
+<table><thead><tr><th>顺序</th><th>电视台</th><th>分组</th><th>在列表中</th><th>操作</th></tr></thead><tbody>
+{% for row in rows %}<tr data-search="{{row.name}} {{row.group}}" data-name="{{row.name}}" data-group="{{row.group}}" data-alive="{{'1' if row.alive else '0'}}" data-rank="{{row.default_order}}" data-chinese="{{'1' if row.chinese else '0'}}" data-filtered="{{'1' if row.filtered else '0'}}">
+<td class="lineup-handle-cell"><input type="hidden" name="order" value="{{row.key}}"><div class="lineup-order">
+<button type="button" class="lineup-move" data-move="-1" aria-label="上移 {{row.name}}" {% if not row.included or row.filtered %}disabled{% endif %}>↑</button>
+<button class="lineup-handle" type="button" aria-label="移动 {{row.name}}，也可用上下方向键" title="拖动排序" {% if not row.included or row.filtered %}disabled{% endif %}>⠿</button>
+<button type="button" class="lineup-move" data-move="1" aria-label="下移 {{row.name}}" {% if not row.included or row.filtered %}disabled{% endif %}>↓</button>
+</div></td>
+<td><strong>{{row.name}}</strong> {% if row.filtered %}<span class="badge danger">已过滤</span>{% elif row.chinese %}<span class="badge">中文电视台</span>{% else %}<span class="badge">国外电视台</span>{% endif %}<br><small>{% if row.alive %}{{row.count}} 条已测活线路{% else %}暂无通过本轮检测的线路，等待复测{% endif %}</small></td>
+<td><input type="hidden" name="group_key" value="{{row.key}}"><input aria-label="{{row.name}} 的分组" name="group_value" type="text" maxlength="40" value="{{row.group}}"></td>
+<td><input aria-label="将 {{row.name}} 放入播放列表" type="checkbox" name="selected" value="{{row.key}}" {% if row.included and not row.filtered %}checked{% endif %} {% if not row.alive or row.filtered %}disabled{% endif %}>
+<input type="checkbox" name="excluded" value="{{row.key}}" hidden {% if row.excluded %}checked{% endif %}></td>
+<td><button type="button" class="secondary channel-toggle" {% if row.filtered %}disabled{% endif %}>{{'已过滤' if row.filtered else ('移出列表' if row.included else '加入列表')}}</button></td></tr>{% endfor %}</tbody></table>
+<p id="empty-view" class="hint" hidden>此视图没有符合条件的频道。</p></section>
+<output class="sr-only" id="order-status" aria-live="polite"></output></form>
+<section class="panel filter-panel"><div class="section-head"><div><p class="eyebrow">过滤规则</p><h2>频道过滤列表</h2></div><span class="badge danger">{{filter_entries|length}} 个频道</span></div>
+<p class="hint">移出的频道会列入这里，重新测活也不会自动补回。恢复后仍需保存并发布。</p>
+<form method="post" action="/admin/lineup" id="filter-form"><input type="hidden" name="action" value="unfilter">
+{% if block_keywords %}<p class="hint">名称屏蔽词：<span class="badge danger">{{block_keywords|join(' · ')}}</span> <a href="/#settings">编辑</a></p>{% endif %}
+{% if filter_entries %}<div class="filter-chips">{% for entry in filter_entries %}<span class="filter-chip">{{entry.name}}<button name="key" value="{{entry.key}}" class="subtle">恢复</button></span>{% endfor %}</div>{% else %}<p class="hint">暂无手动移出的频道。</p>{% endif %}
+</form></section>
+<script>
+const body = document.querySelector('.lineup-table tbody');
+const tableRows = [...body.rows];
+const orderStatus = document.querySelector('#order-status');
+const message = document.querySelector('#edit-status');
+const manual = document.querySelector('#manual-order');
+const limit = {{limit}};
+let drag;
+let frame;
+let view = 'current';
+let visibleLimit = 100;
+const includeOf = row => row.querySelector('[name=selected]');
+const excludeOf = row => row.querySelector('[name=excluded]');
+const isFiltered = row => row.dataset.filtered === '1';
+const announce = row => orderStatus.textContent = '已移动至第 ' + (row.sectionRowIndex + 1) + ' 位，保存后发布';
+
+function matchingRows() {
+  const term = document.querySelector('#channel-search').value.trim().toLowerCase();
+  const group = document.querySelector('#group-filter').value;
+  return tableRows.filter(row => {
+    const included = includeOf(row).checked;
+    const alive = row.dataset.alive === '1';
+    const filtered = isFiltered(row);
+    const inView = view === 'current' ? included && !filtered
+      : view === 'available' ? alive && !included && !filtered
+      : view === 'all' ? (alive || included) && !filtered : filtered;
+    return row.dataset.search.toLowerCase().includes(term)
+      && (!group || row.dataset.group === group) && inView;
+  });
+}
+function render() {
+  const chosen = tableRows.filter(row => includeOf(row).checked && !isFiltered(row));
+  const available = tableRows.filter(row => row.dataset.alive === '1' && !includeOf(row).checked && !isFiltered(row));
+  const matches = matchingRows();
+  document.querySelector('#current-count').textContent = chosen.length;
+  document.querySelector('#available-count').textContent = available.length;
+  document.querySelector('#all-count').textContent = tableRows.filter(row => row.dataset.alive === '1' && !isFiltered(row)).length;
+  document.querySelector('#filtered-count').textContent = tableRows.filter(isFiltered).length;
+  document.querySelector('#selected-count').textContent = '草稿 ' + chosen.length + ' / ' + limit + ' 个';
+  for (const row of tableRows) row.hidden = true;
+  matches.slice(0, visibleLimit).forEach(row => row.hidden = false);
+  const more = document.querySelector('#show-more');
+  more.hidden = matches.length <= visibleLimit;
+  more.textContent = '显示更多（剩余 ' + Math.max(0, matches.length - visibleLimit) + ' 个）';
+  for (const row of tableRows) {
+    const included = includeOf(row).checked;
+    const button = row.querySelector('.channel-toggle');
+    const filtered = isFiltered(row);
+    button.textContent = filtered ? '已过滤' : included ? '移出列表' : '加入列表';
+    button.disabled = filtered;
+    includeOf(row).disabled = !included && row.dataset.alive !== '1' || filtered;
+    for (const handle of row.querySelectorAll('.lineup-handle,.lineup-move')) handle.disabled = !included || filtered;
+  }
+  document.querySelector('#empty-view').hidden = matches.length > 0;
+}
+function moveToPointer() {
+  const target = document.elementFromPoint(drag.x, drag.y)?.closest('tr[data-search]');
+  if (target && target !== drag.row && !isFiltered(target) && includeOf(target).checked) {
+    const bounds = target.getBoundingClientRect();
+    const after = drag.y > bounds.top + bounds.height / 2;
+    body.insertBefore(drag.row, after ? target.nextSibling : target);
+  }
+}
+function scrollWhileDragging() {
+  if (!drag) return;
+  const edge = 65;
+  const speed = drag.y < edge ? -13 : drag.y > window.innerHeight - edge ? 13 : 0;
+  if (speed) { window.scrollBy(0, speed); moveToPointer(); }
+  frame = requestAnimationFrame(scrollWhileDragging);
+}
+function endDrag(event) {
+  if (!drag || drag.id !== event.pointerId) return;
+  drag.row.classList.remove('dragging');
+  announce(drag.row);
+  drag = undefined;
+  cancelAnimationFrame(frame);
+}
+function moveDrag(event) {
+  if (!drag || drag.id !== event.pointerId) return;
+  drag.x = event.clientX; drag.y = event.clientY; moveToPointer();
+}
+function finishDrag(event) {
+  if (!drag || drag.id !== event.pointerId) return;
+  endDrag(event);
+  document.removeEventListener('pointermove', moveDrag);
+  document.removeEventListener('pointerup', finishDrag);
+  document.removeEventListener('pointercancel', finishDrag);
+}
+function remove(row) {
+  if (isFiltered(row)) return;
+  includeOf(row).checked = false;
+  excludeOf(row).checked = true;
+  delete row.dataset.added;
+}
+function setMembership(row, added, quiet = false) {
+  if (isFiltered(row)) { if (!quiet) message.textContent = row.dataset.name + ' 已在过滤列表中，请先恢复。'; return false; }
+  if (added && row.dataset.alive !== '1') return false;
+  if (added) {
+    const chosen = tableRows.filter(item => includeOf(item).checked && !isFiltered(item));
+    if (chosen.length >= limit) {
+      if (!quiet) message.textContent = '草稿已达到 ' + limit + ' 个上限，请先手动移出一个频道。';
+      if (!quiet) render(); return false;
+    }
+    if (!quiet) message.textContent = '已加入 ' + row.dataset.name + '，尚未保存。';
+    includeOf(row).checked = true;
+    excludeOf(row).checked = false;
+    row.dataset.added = '1';
+  } else {
+    remove(row);
+    if (!quiet) message.textContent = '已移出 ' + row.dataset.name + '，尚未保存。';
+  }
+  if (!quiet) render();
+  return true;
+}
+function moveSelected(row, offset) {
+  const selected = tableRows.filter(item => includeOf(item).checked && !isFiltered(item));
+  const index = selected.indexOf(row);
+  const target = selected[index + offset];
+  if (!target) return;
+  body.insertBefore(row, offset < 0 ? target : target.nextSibling);
+  manual.value = '1';
+  announce(row);
+  render();
+}
+for (const row of tableRows) {
+  const handle = row.querySelector('.lineup-handle');
+  handle.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || drag || handle.disabled) return;
+    event.preventDefault(); handle.focus({preventScroll:true}); manual.value = '1';
+    drag = {row,id:event.pointerId,x:event.clientX,y:event.clientY};
+    document.addEventListener('pointermove',moveDrag);document.addEventListener('pointerup',finishDrag);document.addEventListener('pointercancel',finishDrag);
+    row.classList.add('dragging');frame=requestAnimationFrame(scrollWhileDragging);
+  });
+  handle.addEventListener('keydown', event => {
+    if (!['ArrowUp','ArrowDown'].includes(event.key)) return;
+    event.preventDefault(); moveSelected(row, event.key === 'ArrowUp' ? -1 : 1); handle.focus();
+  });
+  for (const button of row.querySelectorAll('[data-move]')) button.addEventListener('click', () => moveSelected(row, Number(button.dataset.move)));
+  includeOf(row).addEventListener('change', () => setMembership(row, includeOf(row).checked));
+  row.querySelector('.channel-toggle').addEventListener('click', () => setMembership(row, !includeOf(row).checked));
+  const groupInput = row.querySelector('[name=group_value]');
+  groupInput.addEventListener('change', () => {
+    row.dataset.group = groupInput.value.trim();
+    if (document.querySelector('#group-filter').value) render();
+  });
+}
+for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => {
+  view = button.dataset.view;
+  visibleLimit = 100;
+  for (const item of document.querySelectorAll('[data-view]')) item.setAttribute('aria-pressed', String(item === button));
+  render();
+});
+document.querySelector('#sort-chinese').addEventListener('click', () => {
+  [...body.rows].sort((a,b) => Number(a.dataset.rank)-Number(b.dataset.rank)).forEach(row => body.append(row));
+  manual.value = '0'; message.textContent = '已恢复中文电视台优先顺序，尚未保存。'; render();
+});
+document.querySelector('#add-filtered').addEventListener('click', () => {
+  let count = 0;
+  for (const row of matchingRows()) if (setMembership(row, true, true)) count++;
+  message.textContent = '已加入 ' + count + ' 个频道，尚未保存。'; render();
+});
+document.querySelector('#remove-filtered').addEventListener('click', () => {
+  let count = 0;
+  for (const row of matchingRows()) if (includeOf(row).checked && !isFiltered(row)) { remove(row); count++; }
+  message.textContent = '已将 ' + count + ' 个频道移出草稿，尚未保存。'; render();
+});
+document.querySelector('#apply-group').addEventListener('click', () => {
+  const value = document.querySelector('#bulk-group').value.trim();
+  if (!value) { message.textContent = '请先填写分组名称。'; return; }
+  let count = 0;
+  for (const row of matchingRows()) {
+    row.querySelector('[name=group_value]').value = value;
+    row.dataset.group = value;
+    count++;
+  }
+  message.textContent = '已将 ' + count + ' 个频道设为「' + value + '」，尚未保存。'; render();
+});
+document.querySelector('#show-more').addEventListener('click', () => { visibleLimit += 100; render(); });
+document.querySelector('#channel-search').addEventListener('input', () => { visibleLimit = 100; render(); });
+document.querySelector('#group-filter').addEventListener('change', () => { visibleLimit = 100; render(); });
+render();
+{% if live_progress.get('running') %}
+const progressTimer = setInterval(async () => {
+  try {
+    const progress = await fetch('/admin/live-progress').then(response => response.json());
+    const element = document.querySelector('#live-progress');
+    element.hidden = false;
+    element.textContent = progress.running ? (progress.total ? '正在检测电视台：已处理 '+progress.done+' / '+progress.total+' 条线路，通过 '+progress.passed+' 条。' : '正在读取电视台来源，准备检测。现有订阅继续可用。') : '电视台检测已完成，刷新页面查看最新候选。';
+    if (!progress.running) clearInterval(progressTimer);
+  } catch {}
+}, 5000);
+{% endif %}
+</script>
+{% endblock %}

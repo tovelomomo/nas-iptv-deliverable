@@ -1,0 +1,3442 @@
+[
+  {
+    "id": 1,
+    "kind": "live",
+    "url": "https://iptv.445569.xyz/live.m3u",
+    "origin": "参考源",
+    "enabled": true,
+    "verified": 1797464306.3329973
+  },
+  {
+    "id": 2,
+    "kind": "live",
+    "url": "https://gh-proxy.com/raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv4.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797464306.6550658
+  },
+  {
+    "id": 3,
+    "kind": "live",
+    "url": "https://gh-proxy.com/raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv4.txt",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797464306.9330974
+  },
+  {
+    "id": 4,
+    "kind": "live",
+    "url": "https://gh-proxy.com/raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv6.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 5,
+    "kind": "live",
+    "url": "https://gh-proxy.com/raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv6.txt",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 6,
+    "kind": "live",
+    "url": "https://live.zbds.top/tv/iptv4.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797464307.210017
+  },
+  {
+    "id": 7,
+    "kind": "live",
+    "url": "https://live.zbds.top/tv/iptv4.txt",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797464307.5327868
+  },
+  {
+    "id": 8,
+    "kind": "live",
+    "url": "https://live.zbds.top/tv/iptv6.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 9,
+    "kind": "live",
+    "url": "https://live.zbds.top/tv/iptv6.txt",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 10,
+    "kind": "live",
+    "url": "https://iptv-org.github.io/iptv/index.m3u",
+    "origin": "cdn.jsdelivr.net",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 11,
+    "kind": "live",
+    "url": "https://iptv-org.github.io/iptv/index.nsfw.m3u",
+    "origin": "cdn.jsdelivr.net",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 12,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/国内电视台202509.m3u",
+    "origin": "cdn.jsdelivr.net",
+    "enabled": true,
+    "verified": 1797464307.8788378
+  },
+  {
+    "id": 13,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/百视TV.m3u",
+    "origin": "cdn.jsdelivr.net",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 14,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/移动IPV6IPTV直播源.m3u",
+    "origin": "cdn.jsdelivr.net",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 15,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/移动ipv6.m3u",
+    "origin": "cdn.jsdelivr.net",
+    "enabled": true,
+    "verified": 1797464308.1327722
+  },
+  {
+    "id": 16,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/重庆广电cqccn.m3u",
+    "origin": "cdn.jsdelivr.net",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 17,
+    "kind": "live",
+    "url": "https://iptv-org.github.io/iptv/categories/news.m3u",
+    "origin": "www.tycp.xyz",
+    "enabled": true,
+    "verified": 1797464308.3998594
+  },
+  {
+    "id": 18,
+    "kind": "live",
+    "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+    "origin": "www.tycp.xyz",
+    "enabled": true,
+    "verified": 1797464308.7217422
+  },
+  {
+    "id": 19,
+    "kind": "live",
+    "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
+    "origin": "www.tycp.xyz",
+    "enabled": true,
+    "verified": 1797464308.9777484
+  },
+  {
+    "id": 20,
+    "kind": "live",
+    "url": "https://iptv-org.github.io/iptv/regions/asia.m3u",
+    "origin": "www.tycp.xyz",
+    "enabled": true,
+    "verified": 1797464309.3663743
+  },
+  {
+    "id": 21,
+    "kind": "vod",
+    "url": "https://www.example.com/api.php/provide/vod/",
+    "origin": "docs.mac-cms.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 22,
+    "kind": "vod",
+    "url": "https://www.example.com/api.php/provide/vod/from/m3u8/",
+    "origin": "docs.mac-cms.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 23,
+    "kind": "vod",
+    "url": "https://www.example.com/api.php/provide/vod/from/m3u8/&quot;",
+    "origin": "docs.mac-cms.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 24,
+    "kind": "vod",
+    "url": "https://你的域名/api.php/provide/vod/",
+    "origin": "docs.mac-cms.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 25,
+    "kind": "vod",
+    "url": "http://example.com/api.php/provide/vod/?ac=list&amp;player=YOUKU",
+    "origin": "www.niuniubbs.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 26,
+    "kind": "vod",
+    "url": "http://example.com/api.php/provide/vod/?ac=list&amp;player=youku",
+    "origin": "www.niuniubbs.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 27,
+    "kind": "vod",
+    "url": "http://example.com/api.php/provide/vod/?ac=list&amp;t=1&amp;player=youku",
+    "origin": "www.niuniubbs.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 28,
+    "kind": "vod",
+    "url": "http://yourdomain.com/api.php/provide/vod/&quot;&nbsp;",
+    "origin": "www.niuniubbs.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 29,
+    "kind": "vod",
+    "url": "https://bfzyapi.com/api.php/provide/vod&quot;,",
+    "origin": "github-wiki-see.page",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 30,
+    "kind": "vod",
+    "url": "https://example.com/api.php/provide/vod",
+    "origin": "github-wiki-see.page",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 31,
+    "kind": "vod",
+    "url": "http://域名/api.php/provide/vod/?ac=detail",
+    "origin": "071058.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 32,
+    "kind": "vod",
+    "url": "http://域名/api.php/provide/vod/?ac=detail&h=24",
+    "origin": "071058.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 33,
+    "kind": "vod",
+    "url": "http://域名/api.php/provide/vod/?ac=detail&ids=123,567",
+    "origin": "071058.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 34,
+    "kind": "vod",
+    "url": "http://域名/api.php/provide/vod/?ac=list",
+    "origin": "071058.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 35,
+    "kind": "vod",
+    "url": "http://域名/api.php/provide/vod/?ac=list&t=1&pg=5",
+    "origin": "071058.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 36,
+    "kind": "vod",
+    "url": "https://www.feisuzyapi.com/api.php/provide/vod/|fszy",
+    "origin": "www.dalao.net",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 37,
+    "kind": "vod",
+    "url": "https://xxx.xxx.xxx/api.php/provide/vod/",
+    "origin": "www.dianjinkeji.net",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 38,
+    "kind": "vod",
+    "url": "https://xxx.xxx.xxx/api.php/provide/vod/from/m3u8/",
+    "origin": "www.dianjinkeji.net",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 39,
+    "kind": "live",
+    "url": "https://optiview.dolby.com/docs/theolive/llms-full.txt",
+    "origin": "optiview.dolby.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 40,
+    "kind": "vod_config",
+    "url": "http://home.jundie.top:81/top98.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 41,
+    "kind": "vod_config",
+    "url": "https://jihulab.com/ygbh1/box/-/raw/main/dcang/a.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797475540.214035
+  },
+  {
+    "id": 42,
+    "kind": "vod_config",
+    "url": "https://jihulab.com/ygbh1/box/-/raw/main/dcang/d.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 43,
+    "kind": "live",
+    "url": "https://mirror.ghproxy.net/https://raw.githubusercontent.com/shangzhouwan/tv/main/IPTV4.m3u",
+    "origin": "cdn.jsdelivr.net",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 44,
+    "kind": "live",
+    "url": "https://mirror.ghproxy.net/https://raw.githubusercontent.com/shangzhouwan/tv/main/IPTV6.m3u",
+    "origin": "cdn.jsdelivr.net",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 45,
+    "kind": "vod",
+    "url": "https://www.seacms.org/api.php/provide/vod/at/xml/",
+    "origin": "www.seacms.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 46,
+    "kind": "vod",
+    "url": "https://www.seacms.org/api.php/provide/vod/at/xml/?ac=list",
+    "origin": "www.seacms.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 47,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/weitao1209/HangzhouTelecom_IPTV_m3u/main/HZ_Telecom_IPTV_http.m3u",
+    "origin": "github.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 49,
+    "kind": "live",
+    "url": "http://你的服务器IP:18765/live.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 50,
+    "kind": "live",
+    "url": "https://git.wm-app.xyz/yaclty/IPTVindex/src/commit/89dd2acd85ce3e1c67eb51bdbf031372809a371c/tv.m3u",
+    "origin": "git.wm-app.xyz",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 51,
+    "kind": "live",
+    "url": "https://gitee.com/hyx2230/IPTV/raw/master/tv.m3u",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": 1797464309.6332326
+  },
+  {
+    "id": 52,
+    "kind": "live",
+    "url": "https://gitee.com/hyx2230/IPTV/raw/master/tv.m3u#2",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": 1797464309.855137
+  },
+  {
+    "id": 53,
+    "kind": "live",
+    "url": "https://gitee.com/hyx2230/IPTV/raw/master/tv.m3u#5",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": 1797464310.108682
+  },
+  {
+    "id": 54,
+    "kind": "live",
+    "url": "https://gitee.com/kong007/IPTV/raw/master/TV.m3u",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 55,
+    "kind": "live",
+    "url": "https://gitee.com/kong007/IPTV/raw/master/TV.m3u#2",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 56,
+    "kind": "live",
+    "url": "https://gitee.com/hyx2230/IPTV/raw/master/tv.m3u#24",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": 1797464310.3194401
+  },
+  {
+    "id": 57,
+    "kind": "live",
+    "url": "https://gitlab.com/umitm0d/yayin/-/raw/main/Umitvavoo.m3u?ref_type=heads",
+    "origin": "gitlab.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 58,
+    "kind": "live",
+    "url": "https://gitlab.com/umitm0d/yayin/-/raw/main/Umitvavoo.m3u?ref_type=heads#22",
+    "origin": "gitlab.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 59,
+    "kind": "live",
+    "url": "https://gitlab.com/umitm0d/yayin/-/raw/main/Umitvavoo.m3u?ref_type=heads#12",
+    "origin": "gitlab.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 60,
+    "kind": "live",
+    "url": "https://gitlab.com/oupangpang/tv/-/raw/main/yz.m3u?ref_type=heads",
+    "origin": "gitlab.com",
+    "enabled": true,
+    "verified": 1797464310.6886415
+  },
+  {
+    "id": 61,
+    "kind": "live",
+    "url": "https://gitlab.com/oupangpang/tv/-/raw/main/yz.m3u?ref_type=heads#2",
+    "origin": "gitlab.com",
+    "enabled": true,
+    "verified": 1797464310.9552317
+  },
+  {
+    "id": 62,
+    "kind": "live",
+    "url": "http://your-server/live.txt",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 63,
+    "kind": "live",
+    "url": "https://gcore.jsdelivr.net/gh/gaotianliuyun/gao/master/tv/m3u/iptv.txt",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 64,
+    "kind": "live",
+    "url": "https://gcore.jsdelivr.net/gh/yuanzl77/IPTV/live.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 65,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/vbskycn/tvbox/huilin/tv/%E9%95%BF%E8%80%85%E6%95%91%E8%B5%8B.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 66,
+    "kind": "live",
+    "url": "https://www.feimao.me/zb/tvbox_live.txt",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 67,
+    "kind": "live",
+    "url": "https://iptv-org.github.io/iptv/countries/hk.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 68,
+    "kind": "live",
+    "url": "https://iptv-org.github.io/iptv/countries/tw.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": 1794784482.4099376
+  },
+  {
+    "id": 69,
+    "kind": "live",
+    "url": "https://iptv-org.github.io/iptv/regions/apac.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": 1797464311.554805
+  },
+  {
+    "id": 70,
+    "kind": "live",
+    "url": "https://live.iptv-free.com/iptv/categories/news.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": 1797464311.932614
+  },
+  {
+    "id": 71,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": 1797464312.2438996
+  },
+  {
+    "id": 72,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/suxuang/myIPTV/refs/heads/main/ipv4.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": 1797464312.5663874
+  },
+  {
+    "id": 73,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/zwc456baby/iptv_alive/refs/heads/master/live.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": 1797464312.888335
+  },
+  {
+    "id": 74,
+    "kind": "live",
+    "url": "https://add.aptv.app/https://cdn.jsdelivr.net/gh/Kimentanm/aptv@master/m3u/radio.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 75,
+    "kind": "live",
+    "url": "https://gh.aptv.app/https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 76,
+    "kind": "live",
+    "url": "https://iptv.yang-1989.xyz/playlist.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": 1796859417.6616507
+  },
+  {
+    "id": 77,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/shlt.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 78,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/shyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 79,
+    "kind": "live",
+    "url": "https://live.445569.xyz/live.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 80,
+    "kind": "live",
+    "url": "https://live.yang-1989.eu.org/Live.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": 1797291529.1943662
+  },
+  {
+    "id": 81,
+    "kind": "live",
+    "url": "https://migu.yang-1989.xyz/migu/playlist.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 82,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": 1797464313.487373
+  },
+  {
+    "id": 83,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/YanG-1989/m3u/refs/heads/main/Migu.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 84,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/YueChan/Live/refs/heads/main/GNTV.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": 1797464313.8095562
+  },
+  {
+    "id": 85,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/10000ge10000/iptv-api/refs/heads/master/output/user_result.m3u#1",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1796859418.6820123
+  },
+  {
+    "id": 86,
+    "kind": "live",
+    "url": "https://peterhchina.github.io/iptv/CCTV-V4.m3u",
+    "origin": "peterhchina.github.io",
+    "enabled": true,
+    "verified": 1797464314.35445
+  },
+  {
+    "id": 87,
+    "kind": "live",
+    "url": "https://peterhchina.github.io/iptv/CCTV-V6.m3u",
+    "origin": "peterhchina.github.io",
+    "enabled": true,
+    "verified": 1794698350.133471
+  },
+  {
+    "id": 88,
+    "kind": "live",
+    "url": "https://peterhchina.github.io/iptv/CNTV-V4.m3u",
+    "origin": "peterhchina.github.io",
+    "enabled": true,
+    "verified": 1797464314.8772135
+  },
+  {
+    "id": 89,
+    "kind": "live",
+    "url": "https://peterhchina.github.io/iptv/CNTV-V6.m3u",
+    "origin": "peterhchina.github.io",
+    "enabled": true,
+    "verified": 1794698351.7209423
+  },
+  {
+    "id": 90,
+    "kind": "live",
+    "url": "https://peterhchina.github.io/iptv/IPTV-V4.m3u",
+    "origin": "peterhchina.github.io",
+    "enabled": true,
+    "verified": 1797464315.3101654
+  },
+  {
+    "id": 91,
+    "kind": "live",
+    "url": "https://peterhchina.github.io/iptv/IPTV-V6.m3u",
+    "origin": "peterhchina.github.io",
+    "enabled": true,
+    "verified": 1794784484.8096142
+  },
+  {
+    "id": 92,
+    "kind": "live",
+    "url": "https://peterhchina.github.io/iptv/Live.m3u",
+    "origin": "peterhchina.github.io",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 93,
+    "kind": "live",
+    "url": "https://peterhchina.github.io/iptv/bililive.m3u",
+    "origin": "peterhchina.github.io",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 94,
+    "kind": "live",
+    "url": "https://peterhchina.github.io/iptv/douyuyqk.m3u",
+    "origin": "peterhchina.github.io",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 95,
+    "kind": "live",
+    "url": "https://peterhchina.github.io/iptv/huyayqk.m3u",
+    "origin": "peterhchina.github.io",
+    "enabled": true,
+    "verified": 1796859420.2945733
+  },
+  {
+    "id": 96,
+    "kind": "live",
+    "url": "https://peterhchina.github.io/iptv/yylunbo.m3u",
+    "origin": "peterhchina.github.io",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 97,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/billy21/Tvlist-awesome-m3u-m3u8/master/m3u/%E5%AE%89%E5%BE%BD%E5%86%9C%E5%A4%A7.m3u#6",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 98,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/ligl0702/wtv/master/m3u/cn.m3u#3",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797464316.1893187
+  },
+  {
+    "id": 99,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/lategege/iptv-source/main/iptv6.m3u#3",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 100,
+    "kind": "live",
+    "url": "https://example.com/tv.m3u",
+    "origin": "docs.mac-cms.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 101,
+    "kind": "live",
+    "url": "https://gitee.com/ramon09/Beijing-IPTV/raw/master/IPTV-Mobile-Multicast.m3u",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 102,
+    "kind": "live",
+    "url": "https://gitee.com/ramon09/Beijing-IPTV/raw/master/IPTV-Mobile-Multicast.m3u#1",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 103,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv6/result.m3u",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": 1797464316.4773207
+  },
+  {
+    "id": 104,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": 1797464316.7106004
+  },
+  {
+    "id": 105,
+    "kind": "live",
+    "url": "https://gitee.com/vsxcion/IPTV/raw/main/IPTV.m3u",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 106,
+    "kind": "vod",
+    "url": "http://app.bfzyapi.com/api.php/provide/vod/at/json",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1794956622.116714
+  },
+  {
+    "id": 107,
+    "kind": "vod",
+    "url": "https://49zyw.com/api.php/provide/vod/at/json",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 108,
+    "kind": "vod",
+    "url": "https://api.kuaifan.tv/api.php/provide/vod/at/json/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 109,
+    "kind": "vod",
+    "url": "https://cj.ffzyapi.com/api.php/provide/vod/at/json",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1794956622.5745373
+  },
+  {
+    "id": 110,
+    "kind": "vod",
+    "url": "https://cj.lziapi.com/api.php/provide/vod/at/json",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1794956622.8958278
+  },
+  {
+    "id": 111,
+    "kind": "live",
+    "url": "https://aktv.space/live.m3u",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 112,
+    "kind": "live",
+    "url": "https://gitee.com/lwr851/live/raw/master/iptv.m3u",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": 1797464316.9778998
+  },
+  {
+    "id": 113,
+    "kind": "live",
+    "url": "https://gitee.com/lwr851/live/raw/master/live.m3u",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 114,
+    "kind": "live",
+    "url": "https://gitee.com/lwr851/live/raw/master/live.txt",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 115,
+    "kind": "live",
+    "url": "https://gitlab.com/umitm0d/yayin/-/raw/main/Umitvavoo.m3u?ref_type=heads#16",
+    "origin": "gitlab.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 116,
+    "kind": "live",
+    "url": "https://gitlab.com/umitm0d/yayin/-/raw/main/Umitvavoo.m3u?ref_type=heads#17",
+    "origin": "gitlab.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 117,
+    "kind": "live",
+    "url": "https://gitlab.com/umitm0d/yayin/-/raw/main/Umitvavoo.m3u?ref_type=heads#21",
+    "origin": "gitlab.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 118,
+    "kind": "vod_config",
+    "url": "https://g.33445500.xyz/https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/jsm.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797475540.2170856
+  },
+  {
+    "id": 119,
+    "kind": "live",
+    "url": "http://52pan.top:81/api/v3/file/get/174964/%E5%90%BE%E7%88%B1%E8%AF%84%E6%B5%8B.m3u?sign=rPssLoffquDXszCARt6UNF8MobSa1FA27XomzOluJBY%3D%3A0",
+    "origin": "shouyou.3dmgame.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 120,
+    "kind": "live",
+    "url": "http://xhztv.top/tvbox.txt",
+    "origin": "www.binbinbiji.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 121,
+    "kind": "vod_config",
+    "url": "https://9280.kstore.vip/newwex.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 122,
+    "kind": "vod_config",
+    "url": "https://700sjro44343.vicp.fun/eggp/0211/tv.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1796858044.9681964
+  },
+  {
+    "id": 123,
+    "kind": "vod_config",
+    "url": "https://qist.wyfc.qzz.io/fty.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 124,
+    "kind": "vod_config",
+    "url": "http://xn--6orr3pi6g9uu.top",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797475540.2197526
+  },
+  {
+    "id": 125,
+    "kind": "vod_config",
+    "url": "https://qist.wyfc.qzz.io/xiaosa/api.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797469670.8351045
+  },
+  {
+    "id": 126,
+    "kind": "vod_config",
+    "url": "https://9280.kstore.space/newwex.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 127,
+    "kind": "vod_config",
+    "url": "https://tv.203511.xyz/0821.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797462887.7359116
+  },
+  {
+    "id": 128,
+    "kind": "vod_config",
+    "url": "https://700sjro44343.vicp.fun/vip/vip/tv.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797462888.15811
+  },
+  {
+    "id": 129,
+    "kind": "vod_config",
+    "url": "http://47.96.82.41:5188/api.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797221667.8906033
+  },
+  {
+    "id": 130,
+    "kind": "vod_config",
+    "url": "https://gist.githubusercontent.com/ph7368/20ee6c7b64d77d82f8f4162cdd04ad61/raw/gistfile1.txt",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 131,
+    "kind": "vod_config",
+    "url": "https://cdn.jsdelivr.net/gh/liu673cn/box@main/m.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797462889.3243756
+  },
+  {
+    "id": 132,
+    "kind": "vod_config",
+    "url": "http://xn--6orr3pi6g9uu.top/",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797475540.224208
+  },
+  {
+    "id": 133,
+    "kind": "vod_config",
+    "url": "https://6800.kstore.vip/fish.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797475540.2247972
+  },
+  {
+    "id": 134,
+    "kind": "vod_config",
+    "url": "https://9280.kstore.space/wex.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 135,
+    "kind": "vod_config",
+    "url": "https://g.33445500.xyz/https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/api.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797475540.226183
+  },
+  {
+    "id": 136,
+    "kind": "vod_config",
+    "url": "http://550.3vcn.work/wdjyys.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797475540.226897
+  },
+  {
+    "id": 137,
+    "kind": "vod_config",
+    "url": "https://jinenge.us.kg/app/tvbox/tvbox.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797462891.4474556
+  },
+  {
+    "id": 138,
+    "kind": "live",
+    "url": "https://gitlab.com/umitm0d/yayin/-/raw/main/umitbein.m3u?ref_type=heads",
+    "origin": "gitlab.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 139,
+    "kind": "live",
+    "url": "https://gitlab.com/umitm0d/yayin/-/raw/main/umitbein.m3u?ref_type=heads#1",
+    "origin": "gitlab.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 140,
+    "kind": "live",
+    "url": "http://111.67.196.181/mtv/meow.txt",
+    "origin": "blog.csdn.net",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 141,
+    "kind": "live",
+    "url": "http://8.138.7.223/live.txt",
+    "origin": "blog.csdn.net",
+    "enabled": true,
+    "verified": 1797464317.3109477
+  },
+  {
+    "id": 142,
+    "kind": "live",
+    "url": "http://bxtv.3a.ink/live.m3u",
+    "origin": "blog.csdn.net",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 143,
+    "kind": "vod",
+    "url": "http://cj.lziapi.com/api.php/provide/vod/",
+    "origin": "blog.csdn.net",
+    "enabled": true,
+    "verified": 1794956623.9177542
+  },
+  {
+    "id": 144,
+    "kind": "vod",
+    "url": "http://sdzyapi.com/api.php/provide/vod/",
+    "origin": "blog.csdn.net",
+    "enabled": true,
+    "verified": 1794384281.8441687
+  },
+  {
+    "id": 145,
+    "kind": "vod",
+    "url": "http://www.ffzy.tv/api.php/provide/vod/",
+    "origin": "blog.csdn.net",
+    "enabled": true,
+    "verified": 1797230125.3401678
+  },
+  {
+    "id": 146,
+    "kind": "live",
+    "url": "https://agit.ai/945KM/TVBox/raw/branch/master/TV/live.txt",
+    "origin": "blog.csdn.net",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 147,
+    "kind": "vod",
+    "url": "https://api.wujinapi.me/api.php/provide/vod/",
+    "origin": "blog.csdn.net",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 148,
+    "kind": "vod",
+    "url": "https://collect.wolongzyw.com/api.php/provide/vod/",
+    "origin": "blog.csdn.net",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 149,
+    "kind": "vod",
+    "url": "https://m3u8.apiyhzy.com/api.php/provide/vod/",
+    "origin": "blog.csdn.net",
+    "enabled": true,
+    "verified": 1794384282.4890122
+  },
+  {
+    "id": 150,
+    "kind": "vod_config",
+    "url": "http://47.96.82.41:5188/svip/svip.json",
+    "origin": "blog.csdn.net",
+    "enabled": true,
+    "verified": 1797475540.2279606
+  },
+  {
+    "id": 151,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%e5%85%ac%e4%bc%97%e5%8f%b7-%e8%9a%82%e8%9a%81%e7%9a%84%e6%97%a5%e5%b8%b8.txt#5",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 152,
+    "kind": "vod",
+    "url": "http://cj.ffzyapi.com/api.php/provide/vod/at/xml/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 153,
+    "kind": "live",
+    "url": "http://home.jundie.top:81/Cat/tv/live.txt",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 154,
+    "kind": "live",
+    "url": "http://我不是.肥猫.live/TV/tvzb.txt",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 155,
+    "kind": "live",
+    "url": "https://agit.ai/Yoursmile7/TVBox/raw/branch/master/live.txt",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 156,
+    "kind": "vod",
+    "url": "https://api.apibdzy.com/api.php/provide/vod?ac=list",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797462420.579855
+  },
+  {
+    "id": 157,
+    "kind": "vod",
+    "url": "https://api.kuaifan.tv/api.php/provide/vod",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 158,
+    "kind": "vod",
+    "url": "https://bfzyapi.com/api.php/provide/vod",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1794956625.4624138
+  },
+  {
+    "id": 159,
+    "kind": "vod",
+    "url": "https://cj.lziapi.com/api.php/provide/vod/at/xml/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 160,
+    "kind": "live",
+    "url": "https://ghp.ci/raw.githubusercontent.com/MemoryCollection/IPTV/refs/heads/main/itvlist.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 161,
+    "kind": "live",
+    "url": "https://github.moeyy.xyz/https://raw.githubusercontent.com/YuanHsing/YouTube_to_m3u/main/youtube.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 162,
+    "kind": "live",
+    "url": "https://github.moeyy.xyz/https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 163,
+    "kind": "live",
+    "url": "https://github.moeyy.xyz/https://raw.githubusercontent.com/dxawi/0/main/tvlive.txt",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 164,
+    "kind": "live",
+    "url": "https://github.moeyy.xyz/https://raw.githubusercontent.com/fanmingming/live/main/radio/m3u/fm.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 165,
+    "kind": "live",
+    "url": "https://github.moeyy.xyz/https://raw.githubusercontent.com/fanmingming/live/main/radio/m3u/index.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 166,
+    "kind": "live",
+    "url": "https://github.moeyy.xyz/https://raw.githubusercontent.com/lystv/short/main/影视/tvb/MTV.txt",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 167,
+    "kind": "vod",
+    "url": "https://haiwaikan.com/api.php/provide/vod",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 168,
+    "kind": "live",
+    "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 169,
+    "kind": "vod",
+    "url": "https://suoniapi.com/api.php/provide/vod",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1794384283.2988641
+  },
+  {
+    "id": 170,
+    "kind": "live",
+    "url": "http://52bsj.vip:81/api/v3/file/get/763/live.txt?sign=87BTGT1_6AOry7FPwy_uuxFTv2Wcb9aDMj46rDdRTD8%3D%3A0",
+    "origin": "jihulab.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 171,
+    "kind": "live",
+    "url": "http://ftyyy.tk/live.txt",
+    "origin": "jihulab.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 172,
+    "kind": "live",
+    "url": "http://xn--ihqu10cn4c.xn--z7x900a.love:63/TV/tvzb.txt",
+    "origin": "jihulab.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 173,
+    "kind": "live",
+    "url": "http://zdir.kebedd69.repl.co/public/live.txt",
+    "origin": "jihulab.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 174,
+    "kind": "vod_config",
+    "url": "https://fastly.jsdelivr.net/gh/gaotianliuyun/gao@master/0827.json",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": 1794956745.552272
+  },
+  {
+    "id": 175,
+    "kind": "vod_config",
+    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wxrjck/-YSC-/refs/heads/main/wx.json",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797475540.2297394
+  },
+  {
+    "id": 176,
+    "kind": "vod_config",
+    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wxrjck/-YSC-/main/yx.txt",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797475540.2323134
+  },
+  {
+    "id": 177,
+    "kind": "vod_config",
+    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wxrjck/-YSC-/main/jh.txt",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797475540.233601
+  },
+  {
+    "id": 178,
+    "kind": "vod_config",
+    "url": "https://raw.liucn.cc/box/dm.txt",
+    "origin": "手工添加",
+    "enabled": true,
+    "verified": 1797475540.2366633
+  },
+  {
+    "id": 179,
+    "kind": "vod_config",
+    "url": "https://raw.githubusercontent.com/alanryken/gaotv/master/0821.json",
+    "origin": "github.com",
+    "enabled": true,
+    "verified": 1797376548.6885362
+  },
+  {
+    "id": 180,
+    "kind": "vod",
+    "url": "https://www.feisuzyapi.com/api.php/provide/vod/?ac=list",
+    "origin": "github.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 181,
+    "kind": "live",
+    "url": "https://live.fanmingming.cn/tv/m3u/demo.m3u",
+    "origin": "gclgg.github.io",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 182,
+    "kind": "live",
+    "url": "https://ET6jt3.github.io/iptv/tv/iptv4.m3u",
+    "origin": "et6jt3.github.io",
+    "enabled": true,
+    "verified": 1797464317.5447268
+  },
+  {
+    "id": 183,
+    "kind": "live",
+    "url": "https://ET6jt3.github.io/iptv/tv/iptv4.txt",
+    "origin": "et6jt3.github.io",
+    "enabled": true,
+    "verified": 1797464317.7995756
+  },
+  {
+    "id": 184,
+    "kind": "live",
+    "url": "https://ET6jt3.github.io/iptv/tv/iptv6.m3u",
+    "origin": "et6jt3.github.io",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 185,
+    "kind": "live",
+    "url": "https://ET6jt3.github.io/iptv/tv/iptv6.txt",
+    "origin": "et6jt3.github.io",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 186,
+    "kind": "live",
+    "url": "https://gh-proxy.com/raw.githubusercontent.com/ET6jt3/iptv/refs/heads/master/tv/iptv4.m3u",
+    "origin": "et6jt3.github.io",
+    "enabled": true,
+    "verified": 1797464318.0660472
+  },
+  {
+    "id": 187,
+    "kind": "live",
+    "url": "https://gh-proxy.com/raw.githubusercontent.com/ET6jt3/iptv/refs/heads/master/tv/iptv4.txt",
+    "origin": "et6jt3.github.io",
+    "enabled": true,
+    "verified": 1797464318.3437867
+  },
+  {
+    "id": 188,
+    "kind": "live",
+    "url": "https://gh-proxy.com/raw.githubusercontent.com/ET6jt3/iptv/refs/heads/master/tv/iptv6.m3u",
+    "origin": "et6jt3.github.io",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 189,
+    "kind": "live",
+    "url": "https://gh-proxy.com/raw.githubusercontent.com/ET6jt3/iptv/refs/heads/master/tv/iptv6.txt",
+    "origin": "et6jt3.github.io",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 190,
+    "kind": "vod",
+    "url": "https://jszyapi.com/api.php/provide/vod",
+    "origin": "jisuzy1.com",
+    "enabled": true,
+    "verified": 1795215906.1033044
+  },
+  {
+    "id": 191,
+    "kind": "vod",
+    "url": "https://jszyapi.com/api.php/provide/vod/?ac=videolist",
+    "origin": "jisuzy1.com",
+    "enabled": true,
+    "verified": 1795215906.3533714
+  },
+  {
+    "id": 192,
+    "kind": "vod",
+    "url": "https://jszyapi.com/api.php/provide/vod/at/json",
+    "origin": "jisuzy1.com",
+    "enabled": true,
+    "verified": 1795215906.6652884
+  },
+  {
+    "id": 193,
+    "kind": "vod",
+    "url": "https://jszyapi.com/api.php/provide/vod/at/xml",
+    "origin": "jisuzy1.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 194,
+    "kind": "vod",
+    "url": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8/at/json",
+    "origin": "jisuzy1.com",
+    "enabled": true,
+    "verified": 1795215906.976559
+  },
+  {
+    "id": 195,
+    "kind": "vod",
+    "url": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8/at/xml",
+    "origin": "jisuzy1.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 196,
+    "kind": "vod",
+    "url": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8/at/xmlsea",
+    "origin": "jisuzy1.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 197,
+    "kind": "vod",
+    "url": "https://jszyapi.com/api.php/provide/vod/from/jsyun/at/json",
+    "origin": "jisuzy1.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 198,
+    "kind": "vod",
+    "url": "https://jszyapi.com/api.php/provide/vod/from/jsyun/at/xml",
+    "origin": "jisuzy1.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 199,
+    "kind": "vod",
+    "url": "https://jszyapi.com/api.php/provide/vod/from/jsyun/at/xmlsea",
+    "origin": "jisuzy1.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 200,
+    "kind": "vod_config",
+    "url": "https://raw.githubusercontent.com/kjxhb/tvbox/main/tvbox.json",
+    "origin": "github.com",
+    "enabled": true,
+    "verified": 1797376548.9775693
+  },
+  {
+    "id": 201,
+    "kind": "vod",
+    "url": "https://subocaiji.com/api.php/provide/vod/",
+    "origin": "blog.csdn.net",
+    "enabled": true,
+    "verified": 1794956632.8408937
+  },
+  {
+    "id": 202,
+    "kind": "vod",
+    "url": "http://1.ahailove.cn:23456/cj/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 203,
+    "kind": "vod",
+    "url": "http://api.xinlangapi.com/xinlangapi.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1794956633.1294687
+  },
+  {
+    "id": 204,
+    "kind": "vod",
+    "url": "http://cj.baozi66.top:66/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 205,
+    "kind": "vod",
+    "url": "http://cj.ffzyapi.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1794956633.3188925
+  },
+  {
+    "id": 206,
+    "kind": "vod",
+    "url": "http://cj.ffzyapi.com/api.php/provide/vod/from/ffm3u8",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1794956633.6190965
+  },
+  {
+    "id": 207,
+    "kind": "vod",
+    "url": "http://cj.ffzyapi.com/api.php/provide/vod/from/ffm3u8/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1794956633.840835
+  },
+  {
+    "id": 208,
+    "kind": "vod",
+    "url": "http://cj.md214.cn/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 209,
+    "kind": "vod",
+    "url": "http://jinyingzy.com/provide/vod",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797462427.849608
+  },
+  {
+    "id": 210,
+    "kind": "vod",
+    "url": "http://playersll.gaoxin155.com.cn/api.php/provide/vod/from/youku/?at/xml/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 211,
+    "kind": "vod",
+    "url": "https://49zyw.com/api.php/provide/vod/?ac=list",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 212,
+    "kind": "vod",
+    "url": "https://api.apibdzy.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797462428.182177
+  },
+  {
+    "id": 213,
+    "kind": "vod",
+    "url": "https://api.guangsuapi.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797462428.4711528
+  },
+  {
+    "id": 214,
+    "kind": "vod",
+    "url": "https://api.iku.cool/api.php/provide/vod/?ac=list",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 215,
+    "kind": "vod",
+    "url": "https://api.tiankongapi.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 216,
+    "kind": "vod",
+    "url": "https://api.ukuapi.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 217,
+    "kind": "vod",
+    "url": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1794956634.796715
+  },
+  {
+    "id": 218,
+    "kind": "vod",
+    "url": "https://bfzyapi.com/api.php/provide/vod/?ac=list",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1794956635.0861564
+  },
+  {
+    "id": 219,
+    "kind": "vod",
+    "url": "https://caiji.kczyapi.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 220,
+    "kind": "vod",
+    "url": "https://caiji.yueai55.cc:2277/yuelove.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 221,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/hlzgw/IPTV/main/mul.m3u",
+    "origin": "github.com",
+    "enabled": true,
+    "verified": 1797464318.6449223
+  },
+  {
+    "id": 222,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/hlzgw/IPTV/main/mul.m3u?raw=true",
+    "origin": "github.com",
+    "enabled": true,
+    "verified": 1797464318.9544551
+  },
+  {
+    "id": 223,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/lesca/jiangsu-iptv/main/iptv_js_full-latest.m3u#3",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 224,
+    "kind": "vod_config",
+    "url": "https://cdn.jsdelivr.net/gh/jyoketsu/tv@main/m.json",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1794956749.662434
+  },
+  {
+    "id": 225,
+    "kind": "vod_config",
+    "url": "https://dxawi.github.io/0/0.json",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1794956749.4636497
+  },
+  {
+    "id": 226,
+    "kind": "vod",
+    "url": "https://cj.lzcaiji.com/api.php/provide/vod/from/liangzi/?ac=list",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 227,
+    "kind": "vod",
+    "url": "https://cj.lziapi.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1794956641.4751787
+  },
+  {
+    "id": 228,
+    "kind": "vod",
+    "url": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?ac=list",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1794956641.0524285
+  },
+  {
+    "id": 229,
+    "kind": "vod",
+    "url": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/at/xml/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 230,
+    "kind": "vod",
+    "url": "https://cj.vodimg.top/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 231,
+    "kind": "vod",
+    "url": "https://collect.wolongzy.cc/api.php/provide/vod/?ac=list",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 232,
+    "kind": "vod",
+    "url": "https://damozy.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 233,
+    "kind": "vod",
+    "url": "https://hhzyapi.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797462433.249171
+  },
+  {
+    "id": 234,
+    "kind": "vod",
+    "url": "https://hhzyapi.com/api.php/provide/vod/?ac=list",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797462433.5376904
+  },
+  {
+    "id": 235,
+    "kind": "vod",
+    "url": "https://jyzyapi.com/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797462433.9276783
+  },
+  {
+    "id": 236,
+    "kind": "vod",
+    "url": "https://kuaikan-api.com/api.php/provide/vod/?ac=list",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 237,
+    "kind": "vod",
+    "url": "https://lsys.dsmynas.com:3000//api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 238,
+    "kind": "vod",
+    "url": "https://你的域名/api.php/provide/vod/?ac=detail&ids=123",
+    "origin": "pg.xixizhuji.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 239,
+    "kind": "vod",
+    "url": "https://你的域名/api.php/provide/vod/?ac=list",
+    "origin": "pg.xixizhuji.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 240,
+    "kind": "vod",
+    "url": "https://你的域名/api.php/provide/vod/?ac=list&token=aB3xK9mQ2nP7tR8v",
+    "origin": "pg.xixizhuji.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 241,
+    "kind": "vod",
+    "url": "https://你的域名/api.php/provide/vod/?ac=list&token=你的Token",
+    "origin": "pg.xixizhuji.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 242,
+    "kind": "vod",
+    "url": "https://你的域名/api.php/provide/vod/?ac=videolist&t=1&pg=1",
+    "origin": "pg.xixizhuji.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 243,
+    "kind": "vod",
+    "url": "https://你的域名/api.php/provide/vod/?ac=videolist&t=1&pg=1&h=168",
+    "origin": "pg.xixizhuji.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 244,
+    "kind": "vod",
+    "url": "https://你的域名/api.php/provide/vod/?ac=videolist&t=1&pg=1&h=24",
+    "origin": "pg.xixizhuji.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 245,
+    "kind": "live",
+    "url": "https://git.wm-app.xyz/yaclty/IPTVindex/src/commit/846a7150a0a606cef401dd1771044ff4df9cd4ad/tv.m3u",
+    "origin": "git.wm-app.xyz",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 246,
+    "kind": "live",
+    "url": "https://git.wm-app.xyz/yaclty/IPTVindex/src/commit/c99fa070f45ab7936531e5ec8fe9361638aaa295/tv.m3u",
+    "origin": "git.wm-app.xyz",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 247,
+    "kind": "live",
+    "url": "https://git.wm-app.xyz/yaclty/IPTVindex/src/commit/e354b6b0b890c08bb843e740488eb716e1ee0abd/tv.m3u",
+    "origin": "git.wm-app.xyz",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 248,
+    "kind": "vod_config",
+    "url": "https://so.zuiai.tv/itxt/20250803215154267.txt",
+    "origin": "zuiai.tv",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 249,
+    "kind": "live",
+    "url": "https://live.fanmingming.com/radio/m3u/index.m3u",
+    "origin": "saturbo.github.io",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 250,
+    "kind": "live",
+    "url": "https://live.fanmingming.com/tv/m3u/global.m3u",
+    "origin": "saturbo.github.io",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 251,
+    "kind": "vod_config",
+    "url": "https://raw.githubusercontent.com/fangkuia/XPTV/main/allinone.json",
+    "origin": "github.com",
+    "enabled": true,
+    "verified": 1797376549.8325844
+  },
+  {
+    "id": 252,
+    "kind": "vod",
+    "url": "https://xyezy.com/api.php/provide/vod/?ac=detail",
+    "origin": "www.pgcmsmb.com",
+    "enabled": true,
+    "verified": 1797376034.2460413
+  },
+  {
+    "id": 253,
+    "kind": "vod",
+    "url": "https://xyezy.com/api.php/provide/vod/?ac=list",
+    "origin": "www.pgcmsmb.com",
+    "enabled": true,
+    "verified": 1797376034.468367
+  },
+  {
+    "id": 254,
+    "kind": "vod",
+    "url": "https://xyezy.com/api.php/provide/vod/at/xml/",
+    "origin": "www.pgcmsmb.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 255,
+    "kind": "vod",
+    "url": "https://xyezy.com/api.php/provide/vod/at/xmlsea/",
+    "origin": "www.pgcmsmb.com",
+    "enabled": true,
+    "verified": 1797376034.779756
+  },
+  {
+    "id": 256,
+    "kind": "live",
+    "url": "https://gitlab.com/oupangpang/tv/-/raw/main/yz.m3u",
+    "origin": "gitlab.com",
+    "enabled": true,
+    "verified": 1797464319.2765684
+  },
+  {
+    "id": 257,
+    "kind": "live",
+    "url": "https://gitlab.com/oupangpang/tv/-/raw/main/yz.m3u#2",
+    "origin": "gitlab.com",
+    "enabled": true,
+    "verified": 1797464319.4999032
+  },
+  {
+    "id": 258,
+    "kind": "live",
+    "url": "https://gitlab.com/oupangpang/tv/-/raw/main/yz.m3u#1",
+    "origin": "gitlab.com",
+    "enabled": true,
+    "verified": 1797464319.811107
+  },
+  {
+    "id": 259,
+    "kind": "live",
+    "url": "https://github.com/hlzgw/IPTV/raw/refs/heads/main/mul.m3u",
+    "origin": "github.com",
+    "enabled": true,
+    "verified": 1797377957.8184223
+  },
+  {
+    "id": 260,
+    "kind": "live",
+    "url": "https://.../list.m3u",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 261,
+    "kind": "vod",
+    "url": "https://example.com/api.php/provide/vod`）",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 262,
+    "kind": "live",
+    "url": "https://example.com/list.m3u",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 263,
+    "kind": "live",
+    "url": "https://gitlab.com/oupangpang/tv/-/raw/main/yz.m3u#23",
+    "origin": "gitlab.com",
+    "enabled": true,
+    "verified": 1797464320.1013792
+  },
+  {
+    "id": 264,
+    "kind": "vod_config",
+    "url": "https://raw.githubusercontent.com/qist/tvbox/master/dianshi.json",
+    "origin": "github.com",
+    "enabled": true,
+    "verified": 1797398687.4482799
+  },
+  {
+    "id": 265,
+    "kind": "live",
+    "url": "https://cdn.jsdelivr.net/gh/imDazui/Tvlist-awesome-m3u-m3u8@master/m3u/北京联通.m3u",
+    "origin": "opendeep.wiki",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 266,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/北京电信组播.m3u",
+    "origin": "opendeep.wiki",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 267,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/北京移动.m3u",
+    "origin": "opendeep.wiki",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 268,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/北京移动组播.m3u",
+    "origin": "opendeep.wiki",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 269,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/北京联通.m3u",
+    "origin": "opendeep.wiki",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 270,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/北京联通组播.m3u",
+    "origin": "opendeep.wiki",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 271,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/广东iptv.m3u",
+    "origin": "opendeep.wiki",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 272,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/广东有线组播.m3u",
+    "origin": "opendeep.wiki",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 273,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/广东电信IPTV组播.m3u",
+    "origin": "opendeep.wiki",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 274,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/广东电信RTSP.m3u",
+    "origin": "opendeep.wiki",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 275,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/广东电信iptv.m3u",
+    "origin": "opendeep.wiki",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 276,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/广东移动组播.m3u",
+    "origin": "opendeep.wiki",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 277,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/广东联通.m3u",
+    "origin": "opendeep.wiki",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 278,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/广东联通组播.m3u",
+    "origin": "opendeep.wiki",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 279,
+    "kind": "vod_config",
+    "url": "https://github.com/kjxhb/tvbox/raw/refs/heads/main/tvbox.json",
+    "origin": "github.com",
+    "enabled": true,
+    "verified": 1797376550.4636924
+  },
+  {
+    "id": 280,
+    "kind": "live",
+    "url": "https://epg.pw/test_channels_hong_kong.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 281,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/Guovin/iptv-api/refs/heads/gd/output/result.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797464320.398425
+  },
+  {
+    "id": 282,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/GAT.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797464320.642963
+  },
+  {
+    "id": 283,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 284,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 285,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 286,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/refs/heads/master/m3u/5000%E4%B8%AA%E7%9B%B4%E6%92%AD%E6%BA%90%E5%85%A8%E9%83%A8%E6%9C%89%E6%95%88.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 287,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/iptv-org/iptv/refs/heads/master/streams/hk.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 288,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv4.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797464320.941911
+  },
+  {
+    "id": 289,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/yuanzl77/IPTV/main/live.m3u",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 290,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/ahyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 291,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/bjyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 292,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/cqyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 293,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/gdlt.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 294,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/gdyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 295,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/gxyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 296,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/hblt.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 297,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/hbyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 298,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/hebyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 299,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/hunyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 300,
+    "kind": "vod",
+    "url": "https://api.changzhang.tv/api.php/provide/vod/",
+    "origin": "www.pgcmsmb.com",
+    "enabled": true,
+    "verified": 1797462451.7739284
+  },
+  {
+    "id": 301,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/jslt.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 302,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/jsyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 303,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/jxlt.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 304,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/jxyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 305,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/lnyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 306,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/scdx.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 307,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/sclt.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 308,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/scyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 309,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/sxyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 310,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/ynyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 311,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/zgyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 312,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/zjyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 313,
+    "kind": "live",
+    "url": "https://iptv-org.github.io/iptv/categories/sports.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": 1797464321.2196066
+  },
+  {
+    "id": 314,
+    "kind": "live",
+    "url": "https://iptv-org.github.io/iptv/index.category.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 315,
+    "kind": "live",
+    "url": "https://iptv-org.github.io/iptv/index.country.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 316,
+    "kind": "live",
+    "url": "https://iptv-org.github.io/iptv/index.language.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 317,
+    "kind": "live",
+    "url": "https://live.fanmingming.cn/tv/m3u/ipv6.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 318,
+    "kind": "live",
+    "url": "https://live.kilvn.com/iptv.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 319,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/BurningC4/Chinese-IPTV/master/TV-IPV4.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 320,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/Ftindy/IPTV-URL/main/IPTV.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 321,
+    "kind": "vod",
+    "url": "http://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/",
+    "origin": "docs.mac-cms.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 322,
+    "kind": "vod",
+    "url": "https://caiji.kczyapi.com/api.php/provide/vod/from/kcm3u8/",
+    "origin": "docs.mac-cms.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 323,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/sdlt.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 324,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/Ftindy/IPTV-URL/main/bestv.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 325,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/Ftindy/IPTV-URL/main/hbgd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 326,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/Ftindy/IPTV-URL/main/msp.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 327,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/Ftindy/IPTV-URL/main/yqgd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 328,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/Guovin/iptv-api/gd/output/ipv4/result.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 329,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/Guovin/iptv-api/gd/output/ipv6/result.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 330,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/Guovin/iptv-api/gd/output/result.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 331,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/YanG-1989/m3u/main/Gather.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 332,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/YueChan/Live/main/IPTV.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 333,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/fanmingming/live/main/tv/m3u/ipv6.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 334,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/kimwang1978/collect-tv-txt/main/merged_output.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 335,
+    "kind": "live",
+    "url": "https://szyyds.cn/tv/live/x.txt",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": 1797464321.5421817
+  },
+  {
+    "id": 336,
+    "kind": "live",
+    "url": "https://example.com/IPTV.m3u",
+    "origin": "docs.mac-cms.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 337,
+    "kind": "live",
+    "url": "https://ghp.ci/https://raw.githubusercontent.com/cuikaipeng/IPTV/refs/heads/main/IPTV.m3u",
+    "origin": "docs.mac-cms.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 338,
+    "kind": "live",
+    "url": "https://ghp.ci/https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u",
+    "origin": "docs.mac-cms.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 339,
+    "kind": "vod",
+    "url": "http://192.168.0.3:8787/api.php/provide/vod/?ac=list",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 340,
+    "kind": "vod",
+    "url": "http://192.168.0.3:8788/api.php/provide/vod/?ac=list",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 341,
+    "kind": "vod",
+    "url": "http://192.168.0.3:8789/api.php/provide/vod/?ac=list",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 342,
+    "kind": "vod",
+    "url": "http://caiji.dyttzyapi.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 343,
+    "kind": "vod",
+    "url": "http://cj.rycjapi.com/api.php/provide/vod",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 344,
+    "kind": "vod",
+    "url": "http://fhapi9.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797462455.560102
+  },
+  {
+    "id": 345,
+    "kind": "vod",
+    "url": "https://360zy.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797462455.88261
+  },
+  {
+    "id": 346,
+    "kind": "vod",
+    "url": "https://360zyzz.com/api.php/provide/vod",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797462456.204457
+  },
+  {
+    "id": 347,
+    "kind": "vod",
+    "url": "https://api.wsyzy.net/api.php/provide/vod",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 348,
+    "kind": "vod",
+    "url": "https://api.wujinapi.net/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 349,
+    "kind": "vod",
+    "url": "https://api.wwzy.tv/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 350,
+    "kind": "vod",
+    "url": "https://bfzyapi.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 351,
+    "kind": "vod",
+    "url": "https://caiji.dbzy.tv/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 352,
+    "kind": "vod",
+    "url": "https://caiji.dbzy5.com/api.php/provide/vod",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 353,
+    "kind": "vod",
+    "url": "https://cj.ffzyapi.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 354,
+    "kind": "vod",
+    "url": "https://cj.lziapi.com/api.php/provide/vod",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 355,
+    "kind": "live",
+    "url": "https://gh-proxy.org/https://github.com/hy5528/tvbox/blob/main/sub/bili001.txt",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 356,
+    "kind": "live",
+    "url": "https://gh-proxy.org/https://github.com/hy5528/tvbox/blob/main/sub/bilisong.txt",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 357,
+    "kind": "vod",
+    "url": "https://ikunzyapi.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 358,
+    "kind": "vod",
+    "url": "https://json02.heimuer.xyz/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 359,
+    "kind": "vod",
+    "url": "https://jyzyapi.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797462456.5377584
+  },
+  {
+    "id": 360,
+    "kind": "vod",
+    "url": "https://m3u8.apiyhzy.com/api.php/provide/vod/at/xml/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 361,
+    "kind": "live",
+    "url": "http://220.228.38.16/live/fet001/chunklist.m3u",
+    "origin": "sixu.life",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 362,
+    "kind": "live",
+    "url": "http://220.228.38.16/live/fet002/chunklist.m3u",
+    "origin": "sixu.life",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 363,
+    "kind": "live",
+    "url": "http://220.228.38.16/live/fet003/chunklist.m3u",
+    "origin": "sixu.life",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 364,
+    "kind": "live",
+    "url": "http://220.228.38.16/live/fet004/chunklist.m3u",
+    "origin": "sixu.life",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 365,
+    "kind": "live",
+    "url": "http://220.228.38.16/live/fet006/chunklist.m3u",
+    "origin": "sixu.life",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 366,
+    "kind": "live",
+    "url": "http://220.228.38.16/live/fet007/chunklist.m3u",
+    "origin": "sixu.life",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 367,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/sdyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 368,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/Ftindy/IPTV-URL/main/cqyx.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 369,
+    "kind": "vod",
+    "url": "https://mtzy.me/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 370,
+    "kind": "vod",
+    "url": "https://pg.fenwe078.cf/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 371,
+    "kind": "vod",
+    "url": "https://suoniapi.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 372,
+    "kind": "vod",
+    "url": "https://www.jingpinx.com/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 373,
+    "kind": "vod",
+    "url": "https://www.lovedan.net/api.php/provide/vod/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797462456.8496497
+  },
+  {
+    "id": 374,
+    "kind": "vod",
+    "url": "https://yonghu.ffzyapi8.com/api.php/provide/vod/from/ffm3u8/at/json/",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797462457.19355
+  },
+  {
+    "id": 375,
+    "kind": "vod",
+    "url": "https://api.juliang.live/api/provide/vod`",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 376,
+    "kind": "vod",
+    "url": "https://api.wsyzy.net/api.php/provide/vod/`",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 377,
+    "kind": "vod",
+    "url": "https://caiji.dyttzyapi.com/api.php/provide/vod/`",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 378,
+    "kind": "vod",
+    "url": "https://cj.rycjapi.com/api.php/provide/vod`",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 379,
+    "kind": "vod",
+    "url": "https://m3u8.apiyhzy.com/api.php/provide/vod`",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 380,
+    "kind": "vod",
+    "url": "https://uuzy.me/api.php/provide/vod/?ac=list`",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 381,
+    "kind": "vod",
+    "url": "https://uuzy.me/api.php/provide/vod/`",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 382,
+    "kind": "vod",
+    "url": "https://www.ryzyw.com/api.php/provide/vod/`（历史地址",
+    "origin": "gitee.com",
+    "enabled": true,
+    "verified": 1797462457.5366926
+  },
+  {
+    "id": 383,
+    "kind": "live",
+    "url": "https://git.wm-app.xyz//yaclty/IPTVindex/src/commit/4fa22f879138543eea4b99dfe579a4969cdd650f/%E6%82%A0%E5%93%89IPV6.m3u",
+    "origin": "git.wm-app.xyz",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 384,
+    "kind": "live",
+    "url": "https://git.wm-app.xyz/yaclty/IPTVindex/src/commit/4fa22f879138543eea4b99dfe579a4969cdd650f/%E6%82%A0%E5%93%89IPV6.m3u",
+    "origin": "git.wm-app.xyz",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 385,
+    "kind": "vod_config",
+    "url": "https://www.znds.com/sitemap.txt",
+    "origin": "www.znds.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 386,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/whpsky/iptv/main/chinatv.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 387,
+    "kind": "live",
+    "url": "https://epg.pw/test_channels.m3u",
+    "origin": "www.wangdu.site",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 388,
+    "kind": "live",
+    "url": "https://epg.pw/test_channels_macau.m3u",
+    "origin": "www.wangdu.site",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 389,
+    "kind": "live",
+    "url": "https://epg.pw/test_channels_malaysia.m3u",
+    "origin": "www.wangdu.site",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 390,
+    "kind": "live",
+    "url": "https://epg.pw/test_channels_singapore.m3u",
+    "origin": "www.wangdu.site",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 391,
+    "kind": "live",
+    "url": "https://epg.pw/test_channels_taiwan.m3u",
+    "origin": "www.wangdu.site",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 392,
+    "kind": "live",
+    "url": "https://gh-proxy.org/https://github.com/jia070310/lemonTV/blob/main/iptv-fe.m3u",
+    "origin": "www.wangdu.site",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 393,
+    "kind": "live",
+    "url": "https://iptv.228088.xyz/cn.m3u",
+    "origin": "www.wangdu.site",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 394,
+    "kind": "live",
+    "url": "https://kan.waiguotai.top/other.m3u",
+    "origin": "www.wangdu.site",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 395,
+    "kind": "live",
+    "url": "https://raw.gh.registry.cyou/sammy0101/hk-iptv-auto/refs/heads/main/hk_live.m3u",
+    "origin": "www.wangdu.site",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 396,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/BigBigGrandG/IPTV-URL/release/Gather.m3u",
+    "origin": "www.wangdu.site",
+    "enabled": true,
+    "verified": 1797377960.1391397
+  },
+  {
+    "id": 397,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/Ftindy/IPTV-URL/main/IPTV.m3u",
+    "origin": "www.wangdu.site",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 398,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/Ftindy/IPTV-URL/main/bestv.m3u",
+    "origin": "www.wangdu.site",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 399,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/Ftindy/IPTV-URL/main/cqyx.m3u",
+    "origin": "www.wangdu.site",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 400,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/Ftindy/IPTV-URL/main/hbgd.m3u",
+    "origin": "www.wangdu.site",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 401,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/Ftindy/IPTV-URL/main/yqgd.m3u",
+    "origin": "www.wangdu.site",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 402,
+    "kind": "vod",
+    "url": "https://api.juliang.live/api/provide/vod/at/xml/",
+    "origin": "www.pgcmsmb.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 403,
+    "kind": "live",
+    "url": "https://git.wm-app.xyz//yaclty/IPTVindex/src/commit/014433e1271ec0052180fc374a45687cfe74352f/%e6%82%a0%e5%93%89IPV6.m3u",
+    "origin": "git.wm-app.xyz",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 404,
+    "kind": "live",
+    "url": "https://git.wm-app.xyz/yaclty/IPTVindex/src/commit/014433e1271ec0052180fc374a45687cfe74352f/%e6%82%a0%e5%93%89IPV6.m3u#2",
+    "origin": "git.wm-app.xyz",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 405,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/cs3306/IPTV-Sources/main/data/output/iptv_collection.m3u#1",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797464321.830379
+  },
+  {
+    "id": 406,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/yaoxieyoulei/YYKM_assets/refs/heads/main/webview.m3u#1",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 407,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/yaoxieyoulei/YYKM_assets/refs/heads/main/webview.m3u#2",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 408,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/cs3306/IPTV-Sources/main/data/output/iptv_collection.m3u#2",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": 1797464322.07744
+  },
+  {
+    "id": 409,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/lategege/iptv-source/main/iptv6.m3u#2",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 410,
+    "kind": "vod",
+    "url": "https://www.hongniuzy2.com/api.php/provide/vod/",
+    "origin": "blog.csdn.net",
+    "enabled": true,
+    "verified": 1797462465.8815372
+  },
+  {
+    "id": 411,
+    "kind": "vod",
+    "url": "https://www.inmi.app/api.php/provide/vod/",
+    "origin": "blog.csdn.net",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 412,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/others.txt#82",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 413,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/others.txt#87",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 414,
+    "kind": "live",
+    "url": "https://git.wm-app.xyz//yaclty/IPTVindex/src/commit/0bf38ca203342e6c1bd52217f19e534984e20391/tv/%E5%B9%BF%E4%B8%9C%E8%81%94%E9%80%9AGITV.m3u",
+    "origin": "git.wm-app.xyz",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 415,
+    "kind": "live",
+    "url": "https://git.wm-app.xyz/yaclty/IPTVindex/src/commit/0bf38ca203342e6c1bd52217f19e534984e20391/tv/%E5%B9%BF%E4%B8%9C%E8%81%94%E9%80%9AGITV.m3u#1",
+    "origin": "git.wm-app.xyz",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 416,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/others.txt#274",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 417,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/others.txt#256",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 418,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/hljyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 419,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/hnyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 420,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/BigBigGrandG/IPTV-URL/release/Gather.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 421,
+    "kind": "live",
+    "url": "https://raw.bgithub.xyz/suxuang/myIPTV/refs/heads/main/ipv4.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 422,
+    "kind": "live",
+    "url": "https://gitlab.com/oupangpang/tv/-/raw/main/yz.m3u#13",
+    "origin": "gitlab.com",
+    "enabled": true,
+    "verified": 1797464322.377061
+  },
+  {
+    "id": 423,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/others.txt#37",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 424,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/twedu/Meroser/main/IPTV.m3u",
+    "origin": "github.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 425,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/others.txt#253",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 426,
+    "kind": "vod",
+    "url": "https://mujiziyuan00.com/api.php/provide/vod/?ac=list",
+    "origin": "www.pgcmsmb.com",
+    "enabled": true,
+    "verified": 1797462467.2981107
+  },
+  {
+    "id": 427,
+    "kind": "vod",
+    "url": "https://mujiziyuan00.com/api.php/provide/vod/?ac=list&at=xml",
+    "origin": "www.pgcmsmb.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 428,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/others.txt#284",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 429,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/others.txt#229",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 430,
+    "kind": "live",
+    "url": "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/others.txt#196",
+    "origin": "raw.githubusercontent.com",
+    "enabled": true,
+    "verified": null
+  },
+  {
+    "id": 431,
+    "kind": "live",
+    "url": "https://itv.aptv.app/china-iptv/shxyd.m3u",
+    "origin": "mp.weixin.qq.com",
+    "enabled": true,
+    "verified": null
+  }
+]

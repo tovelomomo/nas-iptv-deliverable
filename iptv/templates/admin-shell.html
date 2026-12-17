@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#152139">
+  <title>{% block title %}订阅控制台{% endblock %} · 视线</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='interface.css') }}">
+</head>
+<body class="admin">
+  <a class="skip" href="#main-content">跳到内容</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="控制台导航">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 15h4l3-8 4 12 3-8h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>视线<small>NAS 订阅控制台</small></span>
+      </a>
+      <nav class="side-nav">
+        <p>工作台</p>
+        <a href="/" {% if request.path == '/' %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">◫</span>总览</a>
+        <a href="/#live-sources"><span class="nav-icon" aria-hidden="true">◈</span>直播来源</a>
+        <a href="/#vod-sources"><span class="nav-icon" aria-hidden="true">▷</span>点播来源</a>
+        <a href="/admin/plugins" {% if request.path == '/admin/plugins' %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">◇</span>插件检测</a>
+        <a href="/admin/lineup" {% if request.path == '/admin/lineup' %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">☷</span>频道编排</a>
+        <p>维护</p>
+        <a href="/#logs"><span class="nav-icon" aria-hidden="true">≋</span>运行日志</a>
+        <a href="/#settings"><span class="nav-icon" aria-hidden="true">⊙</span>配置规则</a>
+      </nav>
+      <a class="side-library" href="/movies">点播片库 <span aria-hidden="true">↗</span></a>
+    </aside>
+    <main id="main-content" class="workspace">{% block content %}{% endblock %}</main>
+  </div>
+</body>
+</html>

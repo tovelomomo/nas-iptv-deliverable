@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>视线 · 点播片库</title><link rel="stylesheet" href="{{ url_for('static', filename='interface.css') }}"></head>
+<body class="library"><main class="library-main">
+<header class="library-top"><a class="library-brand" href="/movies"><span class="brand-mark" aria-hidden="true">▷</span>视线 <small>点播片库</small></a>{% if admin %}<a href="/#vod-sources">管理点播来源 ↗</a>{% endif %}</header>
+{% if not detail %}<div class="library-intro"><p class="eyebrow">NAS MEDIA LIBRARY</p><h1>点播片库</h1><p>从推荐开始，或按分类、年份和题材找片。</p></div>{% endif %}
+<nav class="category-nav" aria-label="点播分类">{% for key,label in sections.items() %}<a {% if section==key %}aria-current="page"{% endif %} href="{{url_for('movies',t=key)}}">{{label}}</a>{% endfor %}</nav>
+{% if detail %}<section class="movie-detail"><p class="eyebrow">节目详情</p><h1>{{detail.vod_name}}</h1><p>{{detail.vod_year}} {{detail.type_name}}</p><p>{{detail.vod_content|striptags}}</p>
+{% for label,links in playback %}<h3>{{label}}</h3><ul>{% for name,url in links %}<li><a href="{{url}}" rel="noreferrer">{{name}}</a></li>{% endfor %}</ul>{% endfor %}</section>
+{% else %}
+<form class="movie-filters" method=get><input type=hidden name=t value="{{section}}"><input type=search name=wd aria-label="搜索片名" value="{{keyword}}" placeholder="搜索片名">
+<select name=year aria-label="年份"><option value="">全部年份</option>{% for value in years %}<option {{'selected' if value==year else ''}}>{{value}}</option>{% endfor %}</select>
+<select name=genre aria-label="题材"><option value="">全部题材</option>{% for value in genres %}<option {{'selected' if value==genre else ''}}>{{value}}</option>{% endfor %}</select><button>筛选</button></form>
+<div class="section-head"><h2>{{sections.get(section,'推荐')}}</h2><small>本页 {{items|length}} 项</small></div>
+{% if items %}<div class="poster-grid">{% for item in items %}<article><a href="{{url_for('movies',ids=item.vod_id,t=section)}}">
+<div class="poster">{% if item.vod_pic is string and item.vod_pic.startswith(('https://','http://')) %}<img src="{{item.vod_pic}}" alt="" loading="lazy" referrerpolicy="no-referrer">{% else %}<span aria-hidden="true">▷</span>{% endif %}</div>
+<div class="poster-caption"><strong>{{item.vod_name}}</strong><small>{{item.vod_year}} {{item.type_name}} {{item.vod_remarks}}</small></div></a></article>{% endfor %}</div>
+{% else %}<p class="movie-empty">{{'没有符合条件的影片。' if has_sources else '尚无通过测活的点播内容。片库更新后会显示在这里。'}}</p>{% endif %}
+<nav class="pagination" aria-label="点播分页">{% if page>1 %}<a href="{{url_for('movies',t=section,wd=keyword,year=year,genre=genre,pg=page-1)}}">上一页</a>{% endif %}{% if more %}<a href="{{url_for('movies',t=section,wd=keyword,year=year,genre=genre,pg=page+1)}}">下一页</a>{% endif %}</nav>
+{% endif %}</main></html>

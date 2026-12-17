@@ -1,0 +1,71 @@
+import unittest
+from unittest.mock import patch
+
+from iptv.store import DEFAULTS
+from iptv.vod import blocked_vod_source, inspect_configs, parse_config
+from iptv.vod_policy import station_decision
+from iptv.worker import cms_sample, complete_site_report, VodCheckError
+
+
+class VodPipelineTests(unittest.TestCase):
+    def test_list_formats(self):
+        for value in [b'// note\n{"storeHouse":[{"sourceName":"A","sourceUrl":"https://a.test/dc.txt"}]}',
+                      b'[{"name":"B","url":"https://b.test/x"}]',
+                      b'{"list":["https://c.test/x"]}',
+                      b'A,https://a.test/dc.txt\nhttps://b.test/dc.list']:
+            self.assertTrue(parse_config(value)['urls'])
+        for value in [b'<html><a href="https://a.test/x">x</a></html>', b'hello https://a.test/x']:
+            with self.assertRaises(ValueError):
+                parse_config(value)
+
+    @patch('iptv.store.settings', return_value=DEFAULTS)
+    def test_nested_warehouses_and_all_endpoints(self, _):
+        import json
+        contents = {
+            'https://a.test/dm.txt': b'{"storeHouse":[{"sourceUrl":"dc.list"},{"sourceUrl":"clan://localhost/x"}]}',
+            'https://a.test/dc.list': b'[{"url":"one.json"}]',
+            'https://a.test/one.json': json.dumps({'sites': [
+                {'name': '电影' + str(i), 'type': 1, 'api': 'https://cms.test/api/' + str(i)}
+                for i in range(60)]}).encode(),
+        }
+        with patch('iptv.vod.fetch', side_effect=lambda url, **kw: (url, contents[url])):
+            endpoints, report = inspect_configs(['https://a.test/dm.txt'], check_dependencies=False)
+        self.assertEqual(len(endpoints), 60)
+        self.assertEqual(report['跳过非网络配置'], 1)
+        self.assertEqual(report['未展开子配置'], 0)
+
+    def test_exclusions_take_priority(self):
+        for name in ['红果短剧', '玩偶哥哥4K弹幕', '苹果IJK影视', '优酷官', '芒果官', '影视不卡']:
+            self.assertTrue(station_decision({'name': name, 'type': 3})[0], name)
+        for name in ['热播直播', '歌曲影视', '儿童电影', '网盘4K影视', '课堂', '相声小品', '有声小说']:
+            self.assertFalse(station_decision({'name': name, 'type': 3})[0], name)
+        self.assertFalse(station_decision({'name': '电视点播', 'key': '直播转点播', 'type': 3})[0])
+
+    def test_all_five_stages_required(self):
+        item = {'vod_id': '1', 'vod_name': '测试影片', 'type_name': '动作片', 'vod_play_url': '播放$https://a.test/v.mp4'}
+        home = {'list': [item], 'class': [{'type_id': '2', 'type_name': '动作片'}]}
+        with patch('iptv.worker.json_fetch', side_effect=[home, {'list': [item]}, {'list': [item]}]), \
+                patch('iptv.worker.cms_section', return_value=([item], 1)), \
+                patch('iptv.worker.measure_vod_item', return_value=(item, 1.2)):
+            _, _, stats = cms_sample('https://cms.test/api')
+        self.assertEqual(set(stats['阶段检查']), {'首页', '分类', '搜索', '详情', '播放'})
+        with patch('iptv.worker.json_fetch', side_effect=[home, {'list': []}, {'list': []}]), \
+                patch('iptv.worker.cms_section', return_value=([item], 1)):
+            with self.assertRaises(VodCheckError) as caught:
+                cms_sample('https://cms.test/api')
+        self.assertIn('失败', caught.exception.checks['搜索'])
+        self.assertIn('未执行', caught.exception.checks['播放'])
+        report = {'站点检查': [{'站点': 'a', '_api': 'a'}, {'站点': 'b', '结果': '待运行验证 · JAR'}]}
+        complete_site_report(report, {'a': caught.exception})
+        self.assertEqual(report['逐站五项通过'], 0)
+        self.assertEqual(report['待运行验证插件'], 1)
+        self.assertNotIn('_api', report['站点检查'][0])
+
+    def test_blocked_vod_source_matches_identity(self):
+        blocked = {'urls': ['https://www.qlys.cc/api.php/provide/vod/']}
+        self.assertTrue(blocked_vod_source('https://www.qlys.cc/api.php/provide/vod/?ac=list', blocked))
+        self.assertFalse(blocked_vod_source('https://api.qlys.cc/api.php/provide/vod/', blocked))
+
+
+if __name__ == '__main__':
+    unittest.main()

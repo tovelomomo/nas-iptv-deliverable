@@ -1,0 +1,18 @@
+{% extends "admin-shell.html" %}
+{% block title %}插件测活{% endblock %}
+{% block content %}
+<div class="page-top"><span>点播 / 插件测活</span><a href="/admin/plugins">刷新结果</a></div>
+<section class="panel"><p class="eyebrow">运行结果</p><h1>插件逐站检测</h1>
+<div class="intro-stats">{% for label,count in diagnostic_counts.items() %}<span>{{label}} <strong>{{count}}</strong></span>{% endfor %}</div>
+{% if jar_pilot.get('records') or jar_pilot.get('target_count') %}<details><summary>{{'Android JAR 逐站检测' if jar_pilot.get('formal') else 'Android JAR 兼容性试点'}} · {{jar_pilot.get('tested_count',jar_pilot.records|length)}} / {{jar_pilot.get('target_count',jar_pilot.records|length)}} 条</summary><p>{% if jar_pilot.get('formal') %}NAS 已运行 Android 插件检测。只有播放、搜索、分类三项及视频解码通过才进入正式订阅。{% else %}仅验证加载器兼容性，试点结果不自动发布。{% endif %} 缺少接口、依赖或运行超时不等于源站已失活。</p><p>{{jar_pilot.get('runtime_note','')}}</p><div class="table-scroll"><table><tr><th>站点</th><th>阶段</th><th>结果</th></tr>{% for item in jar_pilot.records %}<tr><td>{{item.name}}</td><td>{{item.get('failed_stage', '播放验证')}}</td><td>{{item.get('error') or item.get('site_status')}}</td></tr>{% endfor %}</table></div></details>{% endif %}
+<p>同一代码、规则和参数只测一次，保留来源别名。JS / Python 在隔离容器执行，只有首页、分类、搜索、详情、视频解码全部通过才发布。JAR 在 NAS Android 中逐站执行；接口不兼容、运行环境异常和未完成的项目分开记录。</p>
+<p>普通直播、点播和插件测活：<strong>每天 07:00</strong>。球吧赛事直播每半小时更新。每轮总预算 5 小时，超限项目明确标为未完成，仍可随时手动触发。</p>
+{% if running %}<p class="badge pending">任务排队或运行中，下面显示已完成的上一版结果</p>{% endif %}
+{% if progress %}<div class="intro-stats">{% for key,value in progress.items() %}<span>{{key}} <strong>{{value}}</strong></span>{% endfor %}</div>{% endif %}
+<div class="action-row"><form action="/admin/job" method="post"><button name="kind" value="plugin_scan">重新检测全部插件</button></form>
+<a class="button secondary" href="?">全部 {{counts.values()|sum}}</a>{% for key,label in states.items() %}<a class="button secondary" href="?state={{key}}">{{label}} {{counts[key]}}</a>{% endfor %}</div>
+</section>
+<section class="panel"><div class="table-scroll"><table><thead><tr><th>站点 / 别名</th><th>运行类型</th>{% for stage in ['播放','搜索','分类'] %}<th>{{stage}}</th>{% endfor %}<th>耗时 / 来源</th></tr></thead><tbody>
+{% for row in entries %}<tr><td><strong>{{row.name}}</strong><br><small>{{states.get(row.status,row.status)}}{% if row.get('原因') %} · {{row['原因']}}{% endif %}</small>{% if row.get('加载错误') %}<br><small>{{row['加载错误']}}</small>{% endif %}{% if row.get('aliases') %}<details><summary>{{row.aliases|length}} 个来源名称</summary><small>{{row.aliases|join('、')}}</small></details>{% endif %}</td><td>{{row.runtime}}</td>{% for stage in ['播放','搜索','分类'] %}<td>{{row.get('阶段检查',{}).get(stage,'未执行')}}</td>{% endfor %}<td>{{row.get('elapsed',0)}} 秒{% for id in row.get('source_ids',[]) %}<br><a href="/admin/source/{{id}}/report">来源 #{{id}}</a>{% endfor %}{% if row.get('播放检查记录') %}<details><summary>节目播放检查</summary>{% for sample in row['播放检查记录'] %}<p>{{sample.get('节目','')}} {{'通过' if sample.get('通过') else sample.get('原因','未通过')}}</p>{% endfor %}</details>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% if not entries %}<p>暂无符合条件的检测记录。</p>{% endif %}</section>
+{% endblock %}

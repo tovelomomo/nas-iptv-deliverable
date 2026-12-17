@@ -1,0 +1,52 @@
+name: nas-iptv
+
+services:
+  admin:
+    build: .
+    image: nas-iptv:local
+    command: gunicorn -b 0.0.0.0:8080 --threads 4 --timeout 60 iptv.web:app
+    environment:
+      IPTV_ROLE: admin
+      AI_ENABLED: ${AI_ENABLED:-0}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-flash}
+      DEEPSEEK_SEARCH_URL: ${DEEPSEEK_SEARCH_URL:-https://api.deepseek.com/v1/tools/search}
+      DEEPSEEK_CHAT_URL: ${DEEPSEEK_CHAT_URL:-https://api.deepseek.com/chat/completions}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+      LOCAL_BASE_URL: ${LOCAL_BASE_URL:-http://127.0.0.1:18881}
+    ports:
+      - "${IPTV_BIND:-0.0.0.0}:${IPTV_ADMIN_PORT:-18880}:8080"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+  public:
+    image: nas-iptv:local
+    command: gunicorn -b 0.0.0.0:8080 --threads 8 --timeout 60 iptv.web:app
+    environment:
+      IPTV_ROLE: public
+      AI_ENABLED: ${AI_ENABLED:-0}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-flash}
+      DEEPSEEK_SEARCH_URL: ${DEEPSEEK_SEARCH_URL:-https://api.deepseek.com/v1/tools/search}
+      DEEPSEEK_CHAT_URL: ${DEEPSEEK_CHAT_URL:-https://api.deepseek.com/chat/completions}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+      LOCAL_BASE_URL: ${LOCAL_BASE_URL:-http://127.0.0.1:18881}
+    ports:
+      - "${IPTV_BIND:-0.0.0.0}:${IPTV_PUBLIC_PORT:-18881}:8080"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+  worker:
+    image: nas-iptv:local
+    command: python -m iptv.worker
+    environment:
+      AI_ENABLED: ${AI_ENABLED:-0}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-flash}
+      DEEPSEEK_SEARCH_URL: ${DEEPSEEK_SEARCH_URL:-https://api.deepseek.com/v1/tools/search}
+      DEEPSEEK_CHAT_URL: ${DEEPSEEK_CHAT_URL:-https://api.deepseek.com/chat/completions}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+      LOCAL_BASE_URL: ${LOCAL_BASE_URL:-http://127.0.0.1:18881}
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

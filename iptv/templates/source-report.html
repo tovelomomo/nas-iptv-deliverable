@@ -1,0 +1,20 @@
+{% extends "admin-shell.html" %}
+{% block title %}逐站检测报告{% endblock %}
+{% block content %}
+<div class="page-top"><a href="{{back}}">← 返回来源列表</a></div>
+<section class="panel">
+  <p class="eyebrow">点播检测</p><h1>逐站检测报告</h1>
+  <p>{{source}}</p><p>{{health.get('结果','尚未检测')}}</p>
+  <p>每个符合规则的站点均进入检查。播放检查验证站点的节目能否解码，不遍历全站所有影片与集数。前置环节失败时，后续依赖环节显示未执行。</p>
+  <div class="action-row">
+    {% for key,label in [('', '全部'),('passed','五项通过'),('failed','检测失败'),('pending','插件待运行'),('filtered','已过滤')] %}
+    <a class="button {{'secondary' if selected != key else ''}}" href="?state={{key}}">{{label}} {{counts.get(key,counts.values()|sum)}}</a>
+    {% endfor %}
+    <form action="/admin/source/{{source_id}}/probe" method="post"><button class="secondary">重新检测</button></form>
+  </div>
+  {% if health.get('未展开子配置') %}<p>仍有 {{health['未展开子配置']}} 个子配置达到递归或数量保护上限，尚未展开；本报告不代表这些配置已经检测。</p>{% endif %}
+  <div class="table-scroll"><table><thead><tr><th>站点</th><th>类型</th>{% for stage in ['首页','分类','搜索','详情','播放'] %}<th>{{stage}}</th>{% endfor %}<th>结果</th></tr></thead>
+  <tbody>{% for site in entries %}<tr><td>{{site['站点']}}</td><td>{{site['类型']}}</td>{% for stage in ['首页','分类','搜索','详情','播放'] %}<td>{{site.get('阶段检查',{}).get(stage,'未检测' if site['类型'] != 'CMS' else '—')}}</td>{% endfor %}<td>{{site['结果']}}</td></tr>{% endfor %}</tbody></table></div>
+  {% if not entries %}<p>此筛选条件下没有记录。</p>{% endif %}
+</section>
+{% endblock %}
