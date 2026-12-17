@@ -7,7 +7,7 @@
 - `seed/`：资源池快照，包含 430 个启用的公开源、63 个已通过结果验收的插件、9 个插件 JAR、已发布直播/点播/体育目录。
 - `iptv/`：Flask 后台、公开订阅接口、测活 worker。
 - `tools/`：种子导入、本地订阅导出、插件池、Android/JS/PY 运行器、自检与清理脚本。
-- `tests/`：46 项单元测试。
+- `tests/`：49 项单元测试。
 - `compose.yaml`：三容器部署：admin、public、worker。
 - `.env.example`：AI 与隧道配置项。
 
