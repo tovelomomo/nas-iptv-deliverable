@@ -16,7 +16,7 @@ DEFAULTS = {'keywords': [], 'channel_block_keywords': list(DEFAULT_CHANNEL_BLOCK
             'sports_min_height': 720,
             'sports_min_fps': 20, 'sports_min_kbps': 300,
             'health_once_daily': True, 'health_schedule_fixed': True,
-            'vod_plugin_limit': 60,
+            'vod_plugin_limit': 60, 'vod_search_seconds': 4,
             'vod_keep_keywords': KEEP, 'vod_block_keywords': BLOCK,
             'search_minutes': 15, 'search_queries': 12, 'search_pages': 40,
             'tokens_run': 20000, 'tokens_day': 40000, 'log_days': 14}

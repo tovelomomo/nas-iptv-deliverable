@@ -54,8 +54,8 @@ def rows():
 def absolute(url):
     if not url.startswith('/'):
         return url
-    base = os.getenv('PUBLIC_BASE_URL', '').strip().rstrip('/') or request.host_url.rstrip('/')
-    if not ADMIN and not os.getenv('PUBLIC_BASE_URL', '').strip() and request.headers.get('X-Forwarded-Proto') == 'https':
+    base = request.host_url.rstrip('/')
+    if not ADMIN and request.headers.get('X-Forwarded-Proto') == 'https':
         base = 'https://' + request.host
     return base + url
 
@@ -251,12 +251,13 @@ def yingshicang_vod():
               and plugin_review_ok(row) and plugin_selected(row, review_doc)
               and not manually_blocked_plugin(row, blocklist)]
     native.sort(key=lambda row: (not bool(re.search(r'短剧|短劇|红果', row['name'])), row.get('elapsed', 9999), row['id']))
-    unique_native, seen_assets = [], set()
+    unique_native, seen_sites = [], set()
     for row in native:
-        signature = json.dumps([row['site'].get('api'), row['site'].get('ext'), row['site'].get('jar')], sort_keys=True, ensure_ascii=False)
-        if signature in seen_assets:
+        site = row['site']
+        signature = json.dumps([row['name'], site.get('api'), site.get('ext')], sort_keys=True, ensure_ascii=False)
+        if signature in seen_sites:
             continue
-        seen_assets.add(signature); unique_native.append(row)
+        seen_sites.add(signature); unique_native.append(row)
     for row in unique_native[:settings()['vod_plugin_limit']]:
         site = dict(row['site'])
         for field in ('api', 'ext', 'jar'):
@@ -534,6 +535,14 @@ def vod(source_key=None, verified_home=False, short_home=False):
         page = max(1, min(100, int(request.args.get('pg', '1'))))
     except ValueError:
         abort(400)
+    cache_key = digest('|'.join([keyword, str(page), section, year, genre, source_key or '',
+                                 ','.join(sources), str(verified_home), str(short_home)]))
+    if keyword:
+        with db() as conn:
+            conn.execute('CREATE TABLE IF NOT EXISTS vod_search_cache (key TEXT PRIMARY KEY, checked REAL, payload TEXT)')
+            cached = conn.execute('SELECT checked,payload FROM vod_search_cache WHERE key=?', (cache_key,)).fetchone()
+        if cached and cached[0] > time.time() - 600:
+            return json.loads(cached[1])
     def item_details(item_id):
         if item_id in direct_by_id:
             title, links = direct_by_id[item_id]
@@ -580,8 +589,17 @@ def vod(source_key=None, verified_home=False, short_home=False):
     featured_mode = section == 'featured' and page == 1 and not keyword and not (year or genre)
     recommended = catalog.get('vod_featured', {}) if featured_mode else {}
     if keyword:
-        with ThreadPoolExecutor(max_workers=max(1, min(24, len(sources)))) as pool:
-            pages = list(pool.map(cms_read, [(base, params) for base in sources]))
+        budget = max(1, float(settings().get('vod_search_seconds', 4)))
+        health = catalog.get('vod_health', {})
+        ranked = sorted(sources, key=lambda base: health.get(base, {}).get('平均起播探测秒', 99))
+        pool = ThreadPoolExecutor(max_workers=max(1, min(24, len(ranked))))
+        futures = {pool.submit(cms_read, (base, params)): base for base in ranked}
+        done, pending = wait(futures, timeout=budget)
+        pages_by_source = {futures[future]: (future.result() if not future.cancelled() else []) for future in done}
+        for future in pending:
+            future.cancel()
+        pool.shutdown(wait=False, cancel_futures=True)
+        pages = [pages_by_source.get(base, []) for base in sources]
     elif featured_mode and any(recommended.get(base) for base in sources):
         pages = [recommended.get(base, []) for base in sources]
     elif section in BROWSE_SECTIONS and any(category_map.get(base, {}).get(section) for base in sources):
@@ -672,9 +690,14 @@ def vod(source_key=None, verified_home=False, short_home=False):
         {'key': key, 'name': label, 'value': [{'n': '全部', 'v': ''}] + [{'n': item, 'v': item} for item in values]}
         for key, label, values in [('year', '年份', YEARS), ('genre', '题材', GENRES)]
     ]
-    return {'code': 1, 'page': page, 'pagecount': max(page, min(100, last_page)) if last_page else page + bool(sources and output), 'limit': len(output),
-            'total': len(output), 'list': output, 'class': classes,
-            'filters': {} if short_home else {key: facets for key in menu if key != 'other'}}
+    result = {'code': 1, 'page': page, 'pagecount': max(page, min(100, last_page)) if last_page else page + bool(sources and output), 'limit': len(output),
+              'total': len(output), 'list': output, 'class': classes,
+              'filters': {} if short_home else {key: facets for key in menu if key != 'other'}}
+    if keyword:
+        with db() as conn:
+            conn.execute('INSERT OR REPLACE INTO vod_search_cache VALUES (?,?,?)',
+                         (cache_key, time.time(), json.dumps(result, ensure_ascii=False)))
+    return result
 
 
 FIELDS = [('line_limit', '每台线路上限', 1, 8), ('channel_limit', '频道上限', 10, 1000),
@@ -682,6 +705,7 @@ FIELDS = [('line_limit', '每台线路上限', 1, 8), ('channel_limit', '频道�
           ('sports_min_fps', '体育最低帧率（0关闭）', 0, 60), ('sports_min_kbps', '体育最低估计码率kbps（0关闭）', 0, 3000),
           ('sports_line_limit', '每场赛事线路上限', 1, 12), ('sports_event_limit', '赛事数量上限', 10, 300),
           ('vod_plugin_limit', '发布插件站点上限', 1, 200),
+          ('vod_search_seconds', '点播搜索等待秒数', 2, 12),
           ('byte_limit', '订阅目标字节', 10000, 1000000), ('search_minutes', '每轮搜源分钟', 1, 30),
           ('search_queries', '每轮查询数', 1, 30), ('search_pages', '每轮抓取页面', 1, 100),
           ('tokens_run', '每轮 Token 预算', 0, 100000), ('tokens_day', '每日 Token 预算', 0, 300000),
