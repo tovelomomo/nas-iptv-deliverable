@@ -11,8 +11,9 @@ from zoneinfo import ZoneInfo
 
 from .core import (URL_PATTERN, ball_events, cms_url, fetch, json_fetch, key_name,
                    parse_live, parse_vod_links, probe, similar)
-from .vod import (BROWSE_SECTIONS, blocked_vod_source, category, cms_section, inspect_configs,
-                  mainland_variety, parse_config, vod_categories, vod_identity)
+from .vod import (BROWSE_SECTIONS, blocked_vod_source, category, cms_section, hot_score,
+                  inspect_configs, mainland_variety, normalized_title, parse_config,
+                  vod_categories, vod_identity)
 from .lineup import candidate_rows, choose_lineup, publish_live
 from .quality import quality_key
 from .review import guarded_publish
@@ -20,8 +21,8 @@ from .vod_policy import content_allowed
 from .store import db, enqueue, init, live_keywords, publish, read, save_source_health, settings
 
 TZ = ZoneInfo('Asia/Shanghai')
-SEARCH = os.getenv('DEEPSEEK_SEARCH_URL', 'https://api.deepseek.com/v1/tools/search')
-CHAT = os.getenv('DEEPSEEK_CHAT_URL', 'https://api.deepseek.com/chat/completions')
+SEARCH = 'https://api.deepseek.com/v1/tools/search'
+CHAT = 'https://api.deepseek.com/chat/completions'
 
 
 def log_address(value):
@@ -44,6 +45,60 @@ def measure_vod_item(row):
     return None
 
 
+def select_featured(first_pages, verifier=measure_vod_item):
+    """Pick distinct, media-verified featured items ranked by hotness and consensus."""
+    candidates = {}
+    for url, sections in first_pages.items():
+        for section, result in sections.items():
+            for rank, row in enumerate(result.get('list', [])[:30]):
+                if not isinstance(row, dict) or not row.get('vod_name') or row.get('vod_id') is None:
+                    continue
+                if category(row) != section or not content_allowed(row):
+                    continue
+                if section == 'variety' and not mainland_variety(row):
+                    continue
+                title = normalized_title(row['vod_name'])
+                if not title:
+                    continue
+                year = str(row.get('vod_year') or '').strip()
+                item = candidates.setdefault((title, year), {'sources': set(), 'rows': []})
+                item['sources'].add(url)
+                item['rows'].append((section, url, rank, row))
+    samples = []
+    for (title, year), item in candidates.items():
+        source_count = len(item['sources'])
+        best = max(item['rows'], key=lambda entry: hot_score(entry[3], source_count, entry[2]))
+        section, url, rank, row = best
+        samples.append((hot_score(row, source_count, rank), section, url, row, title))
+    samples.sort(key=lambda entry: entry[0], reverse=True)
+    limited = []
+    per_section = Counter()
+    for entry in samples:
+        if entry[1] == 'short' or per_section[entry[1]] >= 10:
+            continue
+        per_section[entry[1]] += 1
+        limited.append(entry)
+    def verify(entry):
+        _, section, url, row, title = entry
+        return entry if verifier(row) else None
+    featured = defaultdict(list)
+    selected = Counter()
+    selected_titles = set()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        checked = pool.map(verify, limited)
+        for entry in checked:
+            if not entry:
+                continue
+            _, section, url, row, title = entry
+            year = str(row.get('vod_year') or '').strip()
+            if selected[section] >= 5 or (title, year) in selected_titles:
+                continue
+            featured[url].append(row)
+            selected[section] += 1
+            selected_titles.add((title, year))
+    return featured, dict(selected)
+
+
 def prepare_vod_sections(sources):
     unique = {}
     for url in sources:
@@ -63,38 +118,8 @@ def prepare_vod_sections(sources):
         first_pages = defaultdict(dict)
         for url, section, result in pool.map(load, tasks):
             first_pages[url][section] = result
-        samples = []
-        for section in BROWSE_SECTIONS:
-            if section == 'short':
-                continue
-            unique_titles = set()
-            for offset in range(4):
-                for url in unique.values():
-                    rows = first_pages[url].get(section, {}).get('list', [])
-                    if offset >= len(rows):
-                        continue
-                    row = rows[offset]
-                    title = row.get('vod_name')
-                    if not title or row.get('vod_id') is None or title in unique_titles or category(row) != section:
-                        continue
-                    if section == 'variety' and not mainland_variety(row):
-                        continue
-                    unique_titles.add(title)
-                    samples.append((section, url, row))
-                    if len(unique_titles) >= 8:
-                        break
-                if len(unique_titles) >= 8:
-                    break
-        def verify(entry):
-            section, url, row = entry
-            return section, url, row if measure_vod_item(row) else None
-        featured = defaultdict(list)
-        selected = Counter()
-        for section, url, row in pool.map(verify, samples):
-            if row and selected[section] < 5:
-                featured[url].append(row)
-                selected[section] += 1
-    return mappings, first_pages, featured, dict(selected)
+    featured, selected = select_featured(first_pages)
+    return mappings, first_pages, featured, selected
 
 
 class VodCheckError(ValueError):
@@ -591,11 +616,9 @@ def wechat_result(url, title):
 
 def discover(query):
     config = settings()
-    if os.getenv('AI_ENABLED', '0').strip().lower() not in ('1', 'true', 'yes', 'on'):
-        return {'状态': 'AI 未启用，仅使用本地资源池，不联网检索'}
     key = os.getenv('DEEPSEEK_API_KEY')
     if not key:
-        return {'状态': '尚未配置 DEEPSEEK_API_KEY，不联网检索'}
+        return {'状态': '尚未配置 DEEPSEEK_API_KEY'}
     headers = {'Authorization': 'Bearer ' + key}
     deadline = time.monotonic() + config['search_minutes'] * 60
     today = dt.datetime.now(TZ).date()

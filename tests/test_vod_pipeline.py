@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from iptv.store import DEFAULTS
-from iptv.vod import blocked_vod_source, inspect_configs, parse_config
+from iptv.vod import blocked_vod_source, hot_score, inspect_configs, normalized_title, parse_config
 from iptv.vod_policy import station_decision
 from iptv.worker import cms_sample, complete_site_report, VodCheckError
 
@@ -60,6 +60,13 @@ class VodPipelineTests(unittest.TestCase):
         self.assertEqual(report['逐站五项通过'], 0)
         self.assertEqual(report['待运行验证插件'], 1)
         self.assertNotIn('_api', report['站点检查'][0])
+
+    def test_hot_score_prefers_consensus_and_hot_content(self):
+        low = {'vod_hits_day': 0, 'vod_score': 0, 'vod_time': '2026-01-01 00:00:00'}
+        high = {'vod_hits_day': 900, 'vod_hits_week': 600, 'vod_score': 9,
+                'vod_time': '2026-12-20 00:00:00'}
+        self.assertGreater(hot_score(high, 10, 1), hot_score(low, 1, 20))
+        self.assertEqual(normalized_title('庆余年 第二季'), normalized_title('庆余年第二季'))
 
     def test_blocked_vod_source_matches_identity(self):
         blocked = {'urls': ['https://www.qlys.cc/api.php/provide/vod/']}

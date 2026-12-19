@@ -1,8 +1,12 @@
 import base64
+import datetime as dt
 import hashlib
 import json
+import math
 import re
 import subprocess
+import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from itertools import zip_longest
 from urllib.parse import parse_qsl, quote, unquote, urljoin, urlsplit, urlunsplit
@@ -36,6 +40,49 @@ def category(item):
 
 
 BROWSE_SECTIONS = ('movie', 'series', 'variety', 'documentary', 'animation', 'short')
+
+
+def normalized_title(value):
+    text = unicodedata.normalize('NFKC', str(value or '')).casefold()
+    return ''.join(char for char in text if char.isalnum())
+
+
+def number_value(value):
+    if isinstance(value, (int, float)):
+        return float(value)
+    text = str(value or '').strip().replace(',', '')
+    match = re.match(r'^(-?\d+(?:\.\d+)?)\s*([万亿wW])?', text)
+    if not match:
+        return 0.0
+    result = float(match.group(1))
+    suffix = match.group(2)
+    if suffix in ('万', 'w', 'W'):
+        result *= 10000
+    elif suffix == '亿':
+        result *= 100000000
+    return result
+
+
+def time_value(value):
+    try:
+        return dt.datetime.strptime(str(value)[:19], '%Y-%m-%d %H:%M:%S').timestamp()
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def hot_score(row, source_count=1, rank=99):
+    """Rank featured candidates by cross-source consensus, hits, rating and freshness."""
+    hits = sum(math.log10(1 + min(number_value(row.get(key)), 1000000)) * weight
+               for key, weight in (('vod_hits_day', 2.5), ('vod_hits_week', 1.8),
+                                   ('vod_hits_month', 1.2), ('vod_hits', 0.8)))
+    rating = max(number_value(row.get('vod_score')), number_value(row.get('vod_douban_score')),
+                 number_value(row.get('vod_score_all')))
+    votes = math.log10(1 + min(number_value(row.get('vod_score_num')), 1000000)) * 0.5
+    age = max(0.0, (time.time() - time_value(row.get('vod_time'))) / 86400) if row.get('vod_time') else 90
+    freshness = max(0.0, 4 - age / 7.5)
+    consensus = min(source_count, 12) * 2
+    rank_bonus = max(0.0, 2 - rank / 15)
+    return hits + min(rating, 10) * 2 + votes + freshness + consensus + rank_bonus
 
 
 def playback_routes(item):

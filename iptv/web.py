@@ -19,7 +19,7 @@ from .lineup import (add_channel_filters, candidate_rows, channel_blocked, chann
                      channel_sort_key, chinese_channel, filtered_keys, healthy_rows,
                      remove_channel_filters, row_key)
 from .vod import (BROWSE_SECTIONS, GENRES, SECTIONS, YEARS, blocked_vod_source,
-                  category, cms_section, mainland_variety, vod_identity)
+                  category, cms_section, hot_score, mainland_variety, normalized_title, vod_identity)
 from .vod import aggregate_playback, short_episode_count, short_presentation, matching_short_series
 from .store import DEFAULTS, PUBLIC, db, enqueue, init, read, settings
 from .vod_policy import content_allowed, normalized
@@ -643,9 +643,12 @@ def vod(source_key=None, verified_home=False, short_home=False):
             if genre and genre not in ' '.join(str(item.get(key) or '') for key in ('type_name', 'vod_class')):
                 continue
             title = ' '.join(unicodedata.normalize('NFKC', str(item['vod_name'])).casefold().split())
-            identity = '|'.join((title, str(item.get('vod_year') or '').strip(), category(item)))
-            if not item.get('vod_year'):
-                identity += '|' + base
+            if featured_mode:
+                identity = '|'.join((normalized_title(item['vod_name']), str(item.get('vod_year') or '').strip()))
+            else:
+                identity = '|'.join((title, str(item.get('vod_year') or '').strip(), category(item)))
+                if not item.get('vod_year'):
+                    identity += '|' + base
             key = digest(identity if not source_key else source_key + "|" + identity)
             entry, references = grouped.setdefault(key, (item, []))
             references.append((base, str(item['vod_id'])))
@@ -673,7 +676,9 @@ def vod(source_key=None, verified_home=False, short_home=False):
         output.sort(key=lambda item: short_episode_count(grouped[item['vod_id']][0]) <= 1)
     if featured_mode and recommended:
         order = {name: index for index, name in enumerate(BROWSE_SECTIONS)}
-        output.sort(key=lambda item: order.get(category(item), len(order)))
+        output.sort(key=lambda item: (order.get(category(item), len(order)),
+                                      -hot_score(grouped[item['vod_id']][0],
+                                                 len({base for base, _ in grouped[item['vod_id']][1]}))))
     elif section == 'featured' and not keyword:
         def recommendation(item):
             try:
