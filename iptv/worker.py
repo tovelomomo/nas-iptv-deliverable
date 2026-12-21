@@ -33,14 +33,30 @@ def log_address(value):
         return '地址格式无效'
 
 
+def save_route_health(url, latency):
+    host = urlsplit(url).hostname or ''
+    if not host:
+        return
+    with db() as conn:
+        conn.execute("""INSERT INTO vod_route_health(host,checked,latency,failures) VALUES (?,?,?,0)
+                        ON CONFLICT(host) DO UPDATE SET
+                        checked=excluded.checked,
+                        latency=(vod_route_health.latency + excluded.latency) / 2,
+                        failures=CASE WHEN excluded.latency > 8 THEN vod_route_health.failures + 1
+                                      ELSE max(0, vod_route_health.failures - 1) END""",
+                     (host, time.time(), min(latency, 20)))
+
+
 def measure_vod_item(row):
     links = URL_PATTERN.findall(str(row.get('vod_play_url') or '').replace('#', ' ').replace('$', ' '))
     links.sort(key=lambda url: not urlsplit(url).path.lower().endswith(('.m3u8', '.mp4', '.flv')))
     for link in dict.fromkeys(links[:2]):
         try:
             latency, _ = probe(link, fingerprint=False, decode=True)
+            save_route_health(link, latency)
             return row, latency
         except Exception:
+            save_route_health(link, 20)
             continue
     return None
 
@@ -833,6 +849,7 @@ def cleanup():
         if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='vod_detail_cache'").fetchone():
             conn.execute('DELETE FROM vod_detail_cache WHERE checked < ?', (time.time() - 7 * 86400,))
             conn.execute('DELETE FROM vod_detail_cache WHERE rowid NOT IN (SELECT rowid FROM vod_detail_cache ORDER BY checked DESC LIMIT 5000)')
+        conn.execute('DELETE FROM vod_route_health WHERE checked < ?', (time.time() - 7 * 86400,))
 
 
 def main():

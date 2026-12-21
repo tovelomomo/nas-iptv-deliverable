@@ -20,7 +20,8 @@ from .lineup import (add_channel_filters, candidate_rows, channel_blocked, chann
                      remove_channel_filters, row_key)
 from .vod import (BROWSE_SECTIONS, GENRES, SECTIONS, YEARS, blocked_vod_source,
                   category, cms_section, hot_score, mainland_variety, normalized_title, vod_identity)
-from .vod import aggregate_playback, short_episode_count, short_presentation, matching_short_series
+from .vod import (aggregate_playback, matching_short_series, playback_routes,
+                  short_episode_count, short_presentation)
 from .store import DEFAULTS, PUBLIC, db, enqueue, init, read, settings
 from .vod_policy import content_allowed, normalized
 
@@ -416,6 +417,25 @@ def cache_vod_rows(conn, base, items):
         if isinstance(item, dict) and item.get('vod_id') is not None and item.get('vod_play_url')])
 
 
+def route_health_map():
+    try:
+        with db() as conn:
+            return {host: (latency, failures) for host, latency, failures in
+                    conn.execute('SELECT host,latency,failures FROM vod_route_health')}
+    except Exception:
+        return {}
+
+
+def route_health_score(item, health):
+    hosts = {urlsplit(url).hostname or ''
+             for episodes in playback_routes(item) for _, url in episodes}
+    scores = []
+    for host in hosts:
+        latency, failures = health.get(host, (8, 0))
+        scores.append(float(latency) + int(failures) * 4)
+    return min(scores, default=8)
+
+
 def pending_vod_task(key, executor, callback):
     with VOD_PENDING_LOCK:
         future = VOD_PENDING.get(key)
@@ -564,6 +584,8 @@ def vod(source_key=None, verified_home=False, short_home=False):
         health = catalog.get('vod_health', {})
         references.sort(key=lambda pair: health.get(pair[0], {}).get('平均起播探测秒', 99))
         entries = cached_vod_details(references)
+        route_health = route_health_map()
+        entries.sort(key=lambda item: route_health_score(item, route_health))
         if not entries:
             return None
         if category(entries[0]) == 'short' and not any(short_episode_count(item) > 1 for item in entries):
@@ -580,7 +602,7 @@ def vod(source_key=None, verified_home=False, short_home=False):
                 except Exception:
                     pass
         representative = max(entries, key=lambda item: short_episode_count(item) > 1) if category(entries[0]) == 'short' else entries[0]
-        result = representative | {'vod_id': item_id} | aggregate_playback(entries)
+        result = representative | {'vod_id': item_id} | aggregate_playback(entries, route_health)
         return short_presentation(result)
     if ids:
         requested = list(dict.fromkeys(key for key in ids.split(',') if key))[:12]

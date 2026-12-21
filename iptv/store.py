@@ -51,6 +51,9 @@ def init():
             CREATE TABLE IF NOT EXISTS summaries (
                 day TEXT PRIMARY KEY, value TEXT
             );
+            CREATE TABLE IF NOT EXISTS vod_route_health (
+                host TEXT PRIMARY KEY, checked REAL NOT NULL, latency REAL NOT NULL, failures INTEGER NOT NULL
+            );
         """)
         conn.execute("""
             INSERT OR IGNORE INTO verified_sources(source_id,last_pass)

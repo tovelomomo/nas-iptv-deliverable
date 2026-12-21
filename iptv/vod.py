@@ -128,9 +128,10 @@ def short_presentation(item):
     return item | {'vod_remarks': label}
 
 
-def aggregate_playback(entries):
+def aggregate_playback(entries, route_health=None):
     """Preserve all episodes, prefer episodic shorts, remove identical mirror routes."""
     routes, seen = [], set()
+    route_health = route_health or {}
     short = any(category(item) == 'short' for item in entries)
     for index, item in enumerate(entries, 1):
         for j, episodes in enumerate(playback_routes(item), 1):
@@ -144,11 +145,14 @@ def aggregate_playback(entries):
                 r'全集|合集', str(item.get('vod_remarks') or '') + episodes[0][0]) else '单条') + '·' if short else ''
             if short and not episodic and prefix.startswith('全集合集'):
                 episodes = [('全集合集（完整长视频）', episodes[0][1])]
-            routes.append((not episodic if short else False, not direct,
+            host = urlsplit(episodes[0][1]).hostname or ''
+            latency, failures = route_health.get(host, (8, 0))
+            health = float(latency) + int(failures) * 4
+            routes.append((not episodic if short else False, not direct, health, index,
                            f'{prefix}来源{index}·线路{j}', episodes))
-    routes.sort(key=lambda route: route[:2])
-    return {'vod_play_from': '$$$'.join(row[2] for row in routes),
-            'vod_play_url': '$$$'.join('#'.join(label + '$' + url for label, url in row[3]) for row in routes)}
+    routes.sort(key=lambda route: route[:4])
+    return {'vod_play_from': '$$$'.join(row[4] for row in routes),
+            'vod_play_url': '$$$'.join('#'.join(label + '$' + url for label, url in row[5]) for row in routes)}
 
 
 def matching_short_series(original, candidate):
