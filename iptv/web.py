@@ -7,7 +7,7 @@ import sqlite3
 import time
 import threading
 import unicodedata
-from collections import defaultdict
+from collections import OrderedDict, defaultdict
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from urllib.parse import urlsplit, urljoin
 from itsdangerous import URLSafeTimedSerializer, BadSignature
@@ -32,6 +32,13 @@ ADMIN = os.getenv('IPTV_ROLE', 'admin') == 'admin'
 EMPTY = {'live': [], 'vod': []}
 VOD_IO = ThreadPoolExecutor(max_workers=24)
 VOD_EXPANSIONS = ThreadPoolExecutor(max_workers=2)
+VOD_MEDIA_IO = ThreadPoolExecutor(max_workers=8)
+VOD_MEDIA_CACHE = OrderedDict()
+VOD_MEDIA_NEXT = {}
+VOD_MEDIA_CACHE_BYTES = 0
+VOD_MEDIA_CACHE_LIMIT = 96 * 1024 * 1024
+VOD_MEDIA_PENDING = {}
+VOD_MEDIA_LOCK = threading.Lock()
 VOD_PENDING = {}
 VOD_PENDING_LOCK = threading.Lock()
 
@@ -305,6 +312,107 @@ def sport(source_id):
         abort(502)
 
 
+def vod_media_signer():
+    with db() as conn:
+        conn.execute('CREATE TABLE IF NOT EXISTS internal_keys (name TEXT PRIMARY KEY, value TEXT)')
+        conn.execute('INSERT OR IGNORE INTO internal_keys VALUES (?,?)', ('vod-media', os.urandom(32).hex()))
+        secret = conn.execute('SELECT value FROM internal_keys WHERE name=?', ('vod-media',)).fetchone()[0]
+    return URLSafeTimedSerializer(secret, salt='vod-media-v1')
+
+
+def vod_media_link(url, signer, base=''):
+    return base + '/vod/media/' + signer.dumps({'url': url})
+
+
+def vod_media_fetch(url):
+    global VOD_MEDIA_CACHE_BYTES
+    with VOD_MEDIA_LOCK:
+        if url in VOD_MEDIA_CACHE:
+            VOD_MEDIA_CACHE.move_to_end(url)
+            return VOD_MEDIA_CACHE[url]
+        future = VOD_MEDIA_PENDING.get(url)
+        if future is None:
+            future = VOD_MEDIA_IO.submit(fetch, url, 32_000_000, None,
+                                         {'User-Agent': 'Mozilla/5.0'}, 12)
+            VOD_MEDIA_PENDING[url] = future
+            def complete(task, key=url):
+                global VOD_MEDIA_CACHE_BYTES
+                try:
+                    result = task.result()
+                    with VOD_MEDIA_LOCK:
+                        VOD_MEDIA_CACHE[key] = result
+                        VOD_MEDIA_CACHE_BYTES += len(result[1])
+                        VOD_MEDIA_CACHE.move_to_end(key)
+                        while VOD_MEDIA_CACHE and (len(VOD_MEDIA_CACHE) > 512 or
+                                                   VOD_MEDIA_CACHE_BYTES > VOD_MEDIA_CACHE_LIMIT):
+                            _, old = VOD_MEDIA_CACHE.popitem(last=False)
+                            VOD_MEDIA_CACHE_BYTES -= len(old[1])
+                except Exception:
+                    pass
+                finally:
+                    with VOD_MEDIA_LOCK:
+                        VOD_MEDIA_PENDING.pop(key, None)
+            future.add_done_callback(complete)
+    current, body = future.result(timeout=20)
+    return current, body
+
+
+def vod_media_prefetch(playlist, current, signer, base='', limit=3):
+    if not playlist:
+        return
+    lines = playlist.decode('utf-8-sig', 'replace').splitlines()
+    refs = [urljoin(current, line.strip()) for line in lines
+            if line.strip() and not line.startswith('#')][:limit]
+    for url in refs:
+        try:
+            vod_media_fetch(url)
+        except Exception:
+            pass
+
+
+def vod_media_response(url, signer, base=''):
+    current, body = vod_media_fetch(url)
+    if body.lstrip(b'\xef\xbb\xbf\r\n ').startswith(b'#EXTM3U'):
+        lines = []
+        refs = []
+        for line in body.decode('utf-8-sig').splitlines():
+            stripped = line.strip()
+            if stripped and not stripped.startswith('#'):
+                ref = urljoin(current, stripped)
+                refs.append(ref)
+                line = vod_media_link(ref, signer, base)
+            else:
+                line = re.sub(r'URI="([^"]+)"',
+                              lambda match: 'URI="' + vod_media_link(urljoin(current, match[1]), signer, base) + '"', line)
+            lines.append(line)
+        for index, ref in enumerate(refs):
+            VOD_MEDIA_NEXT[ref] = refs[index + 1:index + 4]
+        VOD_MEDIA_IO.submit(vod_media_prefetch, body, current, signer, base)
+        response = Response('\n'.join(lines) + '\n', mimetype='application/vnd.apple.mpegurl')
+    else:
+        following = VOD_MEDIA_NEXT.get(url) or VOD_MEDIA_NEXT.get(current) or []
+        for ref in following:
+            VOD_MEDIA_IO.submit(vod_media_fetch, ref)
+        response = Response(body, mimetype='video/mp2t' if urlsplit(current).path.lower().endswith('.ts')
+                            else 'application/octet-stream')
+    response.headers['Cache-Control'] = 'public,max-age=600'
+    return response
+
+
+@app.get('/vod/media/<token>')
+def vod_media(token):
+    try:
+        item = vod_media_signer().loads(token, max_age=21600)
+        url = item['url']
+        if urlsplit(url).scheme not in ('http', 'https'):
+            abort(403)
+        return vod_media_response(url, vod_media_signer(), request.host_url.rstrip('/'))
+    except BadSignature:
+        abort(403)
+    except Exception:
+        abort(502)
+
+
 def sports_signer():
     # Shared across processes/restarts; only signs server-discovered media references.
     with db() as conn:
@@ -566,6 +674,7 @@ def vod(source_key=None, verified_home=False, short_home=False):
             cached = conn.execute('SELECT checked,payload FROM vod_search_cache WHERE key=?', (cache_key,)).fetchone()
         if cached and cached[0] > time.time() - 600:
             return json.loads(cached[1])
+    base_url = request.host_url.rstrip('/')
     def item_details(item_id):
         if item_id in direct_by_id:
             title, links = direct_by_id[item_id]
@@ -603,6 +712,19 @@ def vod(source_key=None, verified_home=False, short_home=False):
                     pass
         representative = max(entries, key=lambda item: short_episode_count(item) > 1) if category(entries[0]) == 'short' else entries[0]
         result = representative | {'vod_id': item_id} | aggregate_playback(entries, route_health)
+        if settings().get('vod_hls_proxy', True):
+            signer = vod_media_signer()
+            base = base_url
+            groups = []
+            for group in result['vod_play_url'].split('$$$'):
+                episodes = []
+                for episode in group.split('#'):
+                    label, separator, url = episode.partition('$')
+                    if separator and url.startswith(('http://', 'https://')):
+                        url = vod_media_link(url, signer, base)
+                    episodes.append(label + separator + url)
+                groups.append('#'.join(episodes))
+            result['vod_play_url'] = '$$$'.join(groups)
         return short_presentation(result)
     if ids:
         requested = list(dict.fromkeys(key for key in ids.split(',') if key))[:12]
@@ -738,6 +860,7 @@ FIELDS = [('line_limit', '每台线路上限', 1, 8), ('channel_limit', '频道�
           ('sports_line_limit', '每场赛事线路上限', 1, 12), ('sports_event_limit', '赛事数量上限', 10, 300),
           ('vod_plugin_limit', '发布插件站点上限', 1, 200),
           ('vod_search_seconds', '点播搜索等待秒数', 2, 12),
+          ('vod_hls_proxy', '点播 HLS 本地代理（0关闭/1开启）', 0, 1),
           ('byte_limit', '订阅目标字节', 10000, 1000000), ('search_minutes', '每轮搜源分钟', 1, 30),
           ('search_queries', '每轮查询数', 1, 30), ('search_pages', '每轮抓取页面', 1, 100),
           ('tokens_run', '每轮 Token 预算', 0, 100000), ('tokens_day', '每日 Token 预算', 0, 300000),
