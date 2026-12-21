@@ -430,18 +430,19 @@ def pending_vod_task(key, executor, callback):
     return future
 
 
-def cached_vod_details(references, budget=3):
-    """Serve full details already returned by search; refresh stale entries off-request."""
+def cached_vod_details(references, budget=6):
+    """Return fresh playable details; refresh cached signed URLs before playback."""
     cached, futures = {}, {}
+    now = time.time()
     with db() as conn:
         cache_vod_rows(conn, '', [])
         for base, ref in references:
             row = conn.execute('SELECT item,checked FROM vod_detail_cache WHERE base=? AND ref=?', (base, ref)).fetchone()
-            if row and row[1] > time.time() - 86400:
+            if row and row[1] > now - 1800:
                 cached[(base, ref)] = (json.loads(row[0]), row[1])
     for base, ref in references:
         key = (base, ref)
-        if key in cached and cached[key][1] > time.time() - 1800:
+        if key in cached:
             continue
         def refresh(base=base, ref=ref):
             rows = cms_read((base, {'ac': 'detail', 'ids': ref}))
@@ -450,9 +451,8 @@ def cached_vod_details(references, budget=3):
                 cache_vod_rows(conn, base, rows)
             return rows
         futures[key] = pending_vod_task(('detail', base, ref), VOD_IO, refresh)
-    missing = [future for key, future in futures.items() if key not in cached]
-    if missing:
-        wait(missing, timeout=budget)
+    if futures:
+        wait(futures.values(), timeout=budget)
     entries = []
     for key in references:
         key = tuple(key)
@@ -463,7 +463,10 @@ def cached_vod_details(references, budget=3):
                 fresh = future.result()
             except Exception:
                 pass
-        entries.extend(fresh or ([cached[key][0]] if key in cached else []))
+        if fresh:
+            entries.extend(fresh)
+        elif key in cached:
+            entries.append(cached[key][0])
     if not entries:
         # Cold old bookmarks have no cached search response: allow one source to finish.
         remaining = [future for future in futures.values() if not future.done()]
@@ -558,6 +561,8 @@ def vod(source_key=None, verified_home=False, short_home=False):
         if not references:
             return None
         references = [(base, ref) for base, ref in json.loads(references[0]) if base in allowed]
+        health = catalog.get('vod_health', {})
+        references.sort(key=lambda pair: health.get(pair[0], {}).get('平均起播探测秒', 99))
         entries = cached_vod_details(references)
         if not entries:
             return None
