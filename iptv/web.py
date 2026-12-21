@@ -712,7 +712,7 @@ def vod(source_key=None, verified_home=False, short_home=False):
                     pass
         representative = max(entries, key=lambda item: short_episode_count(item) > 1) if category(entries[0]) == 'short' else entries[0]
         result = representative | {'vod_id': item_id} | aggregate_playback(entries, route_health)
-        if settings().get('vod_hls_proxy', True):
+        if settings().get('vod_hls_proxy', False):
             signer = vod_media_signer()
             base = base_url
             groups = []
