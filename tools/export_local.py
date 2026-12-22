@@ -23,9 +23,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--out', default=os.getenv('LOCAL_EXPORT_DIR', str(ROOT / 'dist' / 'local')))
     args = parser.parse_args()
-    base = (os.getenv('PUBLIC_BASE_URL', '').strip() or
-            os.getenv('LOCAL_BASE_URL', 'http://127.0.0.1:18881').strip()).rstrip('/')
-    os.environ['PUBLIC_BASE_URL'] = base
+    local = os.getenv('LOCAL_BASE_URL', '').strip().rstrip('/') or 'http://192.168.9.8:18881'
+    public = os.getenv('PUBLIC_BASE_URL', '').strip().rstrip('/')
+    os.environ['LOCAL_BASE_URL'] = local
+    if public:
+        os.environ['PUBLIC_BASE_URL'] = public
+    else:
+        os.environ.pop('PUBLIC_BASE_URL', None)
     from iptv.web import app
 
     out = Path(args.out)
@@ -43,12 +47,13 @@ def main():
         target.write_bytes(response.data)
         written[filename] = len(response.data)
     temp.joinpath('README.txt').write_text(
-        '本地订阅文件。PUBLIC_BASE_URL 未配置时由 tools/export_local.py 生成。\n'
-        f'文件内地址基准：{base}\n', encoding='utf-8')
+        '本地订阅文件。默认生成本地地址；配置 PUBLIC_BASE_URL 后同时包含在线源。\n'
+        f'本地地址基准：{local}\n'
+        f'公网地址基准：{public or "未配置"}\n', encoding='utf-8')
     if out.exists():
         shutil.rmtree(out)
     temp.replace(out)
-    print(json.dumps({'output': str(out), 'base': base, 'files': written}, ensure_ascii=False))
+    print(json.dumps({'output': str(out), 'local': local, 'public': public, 'files': written}, ensure_ascii=False))
 
 
 if __name__ == '__main__':

@@ -23,6 +23,25 @@ class DeliveryTests(unittest.TestCase):
             result = discover("")
         self.assertIn("不联网检索", result["状态"])
 
+    def test_default_subscriptions_use_local_base(self):
+        from iptv.web import app
+        with patch.dict(os.environ, {"LOCAL_BASE_URL": "http://192.168.9.8:18881",
+                                     "IPTV_ROLE": "public"}, clear=False):
+            os.environ.pop("PUBLIC_BASE_URL", None)
+            body = app.test_client().get("/yingshicang.json").get_json()
+        self.assertEqual([item["url"] for item in body.get("urls", [])],
+                         ["http://192.168.9.8:18881/yingshicang-vod.json?base=local"])
+
+    def test_public_base_url_adds_online_and_local_sources(self):
+        from iptv.web import app
+        with patch.dict(os.environ, {"LOCAL_BASE_URL": "http://192.168.9.8:18881",
+                                     "PUBLIC_BASE_URL": "https://tv.example.com",
+                                     "IPTV_ROLE": "public"}):
+            body = app.test_client().get("/yingshicang.json").get_json()
+        urls = [item["url"] for item in body.get("urls", [])]
+        self.assertIn("http://192.168.9.8:18881/yingshicang-vod.json?base=local", urls)
+        self.assertIn("https://tv.example.com/yingshicang-vod.json?base=online", urls)
+
     def test_public_base_url_is_used_for_subscriptions(self):
         from iptv.web import app
         with patch.dict(os.environ, {"PUBLIC_BASE_URL": "https://tv.example.com", "IPTV_ROLE": "public"}):

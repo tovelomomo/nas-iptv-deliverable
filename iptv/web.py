@@ -1,5 +1,6 @@
 import base64
 import hashlib
+import ipaddress
 import json
 import os
 import re
@@ -59,13 +60,50 @@ def rows():
     return live
 
 
-def absolute(url):
-    if not url.startswith('/'):
-        return url
+def request_base():
     base = request.host_url.rstrip('/')
     if not ADMIN and request.headers.get('X-Forwarded-Proto') == 'https':
         base = 'https://' + request.host
-    return base + url
+    return base
+
+
+def local_base():
+    configured = os.getenv('LOCAL_BASE_URL', '').strip().rstrip('/')
+    if configured:
+        return configured
+    host = urlsplit(request_base()).hostname or ''
+    try:
+        address = ipaddress.ip_address(host)
+        if address.is_private or address.is_loopback:
+            return f'http://{host}:{os.getenv("IPTV_PUBLIC_PORT", "18881")}'
+    except ValueError:
+        pass
+    return f'http://192.168.9.8:{os.getenv("IPTV_PUBLIC_PORT", "18881")}'
+
+
+def public_base():
+    return os.getenv('PUBLIC_BASE_URL', '').strip().rstrip('/')
+
+
+def subscription_bases():
+    local = local_base()
+    public = public_base()
+    if public and public != local:
+        online_first = urlsplit(request.host_url).hostname == urlsplit(public).hostname
+        return ([('在线', public, 'online'), ('本地', local, 'local')] if online_first
+                else [('本地', local, 'local'), ('在线', public, 'online')])
+    return [('本地', local, 'local')]
+
+
+def absolute(url, base=None):
+    if not url.startswith('/'):
+        return url
+    if base is None:
+        base = local_base()
+        mode = request.args.get('base')
+        if mode == 'online' and public_base():
+            base = public_base()
+    return base.rstrip('/') + url
 
 
 @app.get('/live.txt')
@@ -87,9 +125,17 @@ def m3u():
 
 @app.get('/tvbox.json')
 def tvbox():
-    return {'lives': [{'name': '电视台与赛事', 'type': 0, 'url': absolute('/live.txt')}],
-            'sites': [{'key': 'nas-vod', 'name': 'NAS 聚合点播', 'type': 1,
-                       'api': absolute('/vod'), 'searchable': 1, 'quickSearch': 1, 'filterable': 1}]}
+    bases = subscription_bases()
+    multiple = len(bases) > 1
+    lives = [{'name': '电视台与赛事' + (f' · {label}' if multiple else ''), 'type': 0,
+              'url': absolute('/live.txt?base=' + mode, base)}
+             for label, base, mode in bases]
+    sites = [{'key': f'nas-vod-{mode}' if multiple else 'nas-vod',
+              'name': 'NAS 聚合点播' + (f' · {label}' if multiple else ''), 'type': 1,
+              'api': absolute('/vod?base=' + mode, base), 'searchable': 1,
+              'quickSearch': 1, 'filterable': 1}
+             for label, base, mode in bases]
+    return {'lives': lives, 'sites': sites}
 
 
 VOD_LABELS = {'ffzyapi.com': '非凡影视', 'lziapi.com': '量子资源',
@@ -113,8 +159,8 @@ def published_vod_sources(catalog):
         yield url
 
 
-def tv_site(key, title, endpoint):
-    return {'key': key, 'name': title, 'type': 1, 'api': absolute(endpoint),
+def tv_site(key, title, endpoint, base=None):
+    return {'key': key, 'name': title, 'type': 1, 'api': absolute(endpoint, base),
             'searchable': 1, 'quickSearch': 1, 'filterable': 1}
 
 
@@ -214,9 +260,9 @@ def recent_hongguo():
     return {}
 
 
-def hongguo_site():
+def hongguo_site(base=None):
     return {'key': 'shixian-hongguo', 'name': '红果短剧', 'type': 3,
-            'api': absolute('/plugin/hongguo.py'),
+            'api': absolute('/plugin/hongguo.py', base),
             'searchable': 1, 'quickSearch': 1, 'filterable': 1}
 
 
@@ -236,16 +282,21 @@ def hongguo_script():
 
 @app.get('/yingshicang.json')
 def yingshicang():
-    return subscription({'urls': [{'url': absolute('/yingshicang-vod.json'), 'name': '视线 · 全源点播'}],
-                         'vip': []})
+    bases = subscription_bases()
+    urls = [{'url': absolute('/yingshicang-vod.json?base=' + mode, base),
+             'name': f'视线 · 全源点播 · {label}' if len(bases) > 1 else '视线 · 全源点播'}
+            for label, base, mode in bases]
+    return subscription({'urls': urls, 'vip': []})
 
 
 @app.get('/yingshicang-vod.json')
 def yingshicang_vod():
     catalog = read('catalog.json', EMPTY)
-    sites = [tv_site('shixian-vod-home', '视线 · 全源点播', '/vod/yingshicang')]
+    mode = request.args.get('base')
+    base = local_base() if mode == 'local' else public_base() if mode == 'online' else None
+    sites = [tv_site('shixian-vod-home', '视线 · 全源点播', '/vod/yingshicang', base)]
     if any(sections.get('short', {}).get('list') for sections in catalog.get('vod_sections', {}).values()):
-        sites.append(tv_site('shixian-short', '短剧 · 聚合首页', '/vod/yingshicang/short') | {'filterable': 0})
+        sites.append(tv_site('shixian-short', '短剧 · 聚合首页', '/vod/yingshicang/short', base) | {'filterable': 0})
     plugin_results = read('plugin-results.json', {})
     review_doc = read('plugin-review.json', {})
     blocklist = read('plugin-blocklist.json', {})
@@ -270,10 +321,10 @@ def yingshicang_vod():
         site = dict(row['site'])
         for field in ('api', 'ext', 'jar'):
             if isinstance(site.get(field), str) and site[field].startswith('/plugin-assets/'):
-                site[field] = absolute(site[field])
+                site[field] = absolute(site[field], base)
         sites.append(site)
     if recent_hongguo() and not any('红果' in row['name'] for row in unique_native):
-        sites.append(hongguo_site())
+        sites.append(hongguo_site(base))
     return subscription({'sites': sites})
 
 
