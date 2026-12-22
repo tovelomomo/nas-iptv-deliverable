@@ -482,7 +482,7 @@ def sports_media_response(url, referer, signer, min_height=0):
             body = filter_hls_quality(body, min_height, config.get('sports_min_fps', 20), config.get('sports_min_kbps', 300))
         def link(value):
             token = signer.dumps({'url': urljoin(current, value), 'referer': referer, 'min_height': min_height})
-            return absolute('/sports/media/' + token)
+            return absolute('/sports/media/' + token, request_base())
         lines = []
         for line in body.decode('utf-8-sig').splitlines():
             if line.strip() and not line.startswith('#'):
