@@ -1,11 +1,27 @@
 # 视线 · 飞牛 IPTV 与点播订阅
 
-## 功能介绍
+## 主要功能
 
 - 生成 TVBox / 影视仓兼容配置，提供直播、体育赛事和点播入口。
 - 后台管理来源、关键词、频道编排和发布结果。
 - 定时搜源、测活、发布，支持标准 CMS、JS/Python 和 JAR 插件。
 - 订阅默认生成本地地址；配置 `PUBLIC_BASE_URL` 后同时提供在线源和本地源。
+
+### 订阅总览
+
+![订阅总览](docs/images/dashboard.png)
+
+### 频道编排
+
+![频道编排](docs/images/lineup.png)
+
+### 插件检测
+
+![插件检测](docs/images/plugins.png)
+
+### 点播片库
+
+![点播片库](docs/images/movies.png)
 
 ## 部署
 
@@ -61,3 +77,9 @@ docker compose down
 docker compose up -d
 python3 -m unittest discover -s tests
 ```
+
+## 免责声明
+
+本项目仅提供订阅聚合与播放管理技术工具，不内置、不存储、不分发任何影视内容或资源地址。
+
+使用者自行添加、导入或访问第三方来源，应自行确认其合法性并遵守所在地区法律法规及平台协议。项目按“现状”提供，不保证任何来源长期可用，也不对因使用本项目或第三方内容产生的任何风险、损失或法律责任负责。
