@@ -21,7 +21,7 @@ class DeliveryTests(unittest.TestCase):
             os.environ.pop("AI_ENABLED", None)
             os.environ.pop("DEEPSEEK_API_KEY", None)
             result = discover("")
-        self.assertIn("不联网检索", result["状态"])
+        self.assertIn("DEEPSEEK_API_KEY", result["状态"])
 
     def test_default_subscriptions_use_local_base(self):
         from iptv.web import app

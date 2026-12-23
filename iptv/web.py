@@ -205,10 +205,17 @@ def plugin_review_ok(row, max_seconds=20):
     text = ' '.join(str(row.get(key) or '') for key in ('原因', '加载错误'))
     text += ' ' + ' '.join(str(value) for value in stages.values())
     markers = ('验证接口', '请输入验证码', '扫码', '二维码', 'qrcode', 'captcha', 'verification',
-               'verify/api.php', 'HTMLInsteadOfPlugin')
+               'verify/api.php', 'HTMLInsteadOfPlugin', '替代通过 · HTTP可达',
+               'EmptyPlayList', 'JSONException', 'IOException: EmptyList',
+               '__host_pending__', '爬虫组件加载失败', '$$$http://$$$')
+    diag = json.dumps(row.get('诊断') or {}, ensure_ascii=False)
+    text += ' ' + diag
+    errors = [str(value) for value in (row.get('诊断') or {}).get('player_errors', []) if str(value).strip()]
     return (not any(marker in text.casefold() for marker in markers)
-            and all(str(stages.get(stage, '')).startswith(('通过', '替代通过'))
-                    for stage in ('播放', '搜索', '分类')))
+            and not errors
+            and str(stages.get('播放', '')).startswith('通过')
+            and str(stages.get('搜索', '')).startswith('通过')
+            and str(stages.get('分类', '')).startswith(('通过', '替代通过')))
 
 
 def plugin_selected(row, review_doc):
@@ -305,8 +312,9 @@ def yingshicang_vod():
     native = [row for row in plugin_results.get('records', []) if row.get('passed') and row.get('site')
               and set(row.get('source_ids', [])) & enabled
               and time.time() - row.get('checked', 0) < 31 * 3600
-              and all(str(row.get('阶段检查', {}).get(stage, '')).startswith(('通过', '替代通过'))
-                      for stage in ('播放', '搜索', '分类'))
+              and str(row.get('阶段检查', {}).get('播放', '')).startswith('通过')
+              and str(row.get('阶段检查', {}).get('搜索', '')).startswith('通过')
+              and str(row.get('阶段检查', {}).get('分类', '')).startswith(('通过', '替代通过'))
               and plugin_review_ok(row) and plugin_selected(row, review_doc)
               and not manually_blocked_plugin(row, blocklist)]
     native.sort(key=lambda row: (not bool(re.search(r'短剧|短劇|红果', row['name'])), row.get('elapsed', 9999), row['id']))
@@ -809,8 +817,18 @@ def vod(source_key=None, verified_home=False, short_home=False):
             if cached.get('list') and page == 1 and not keyword:
                 return cached['list'], cached['pages']
             return cms_section(base, categories, page, keyword)
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            results = list(pool.map(load_section, sources))
+        pool = ThreadPoolExecutor(max_workers=12)
+        try:
+            futures = {pool.submit(load_section, base): base for base in sources}
+            done, pending = wait(futures, timeout=8)
+            for future in pending:
+                future.cancel()
+            results = [(futures[future], *future.result()) for future in done
+                       if future.done() and not future.cancelled() and future.exception() is None]
+            results.sort(key=lambda row: sources.index(row[0]))
+            results = [row[1:] for row in results]
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
         pages = [items for items, _ in results]
         last_page = max((count for _, count in results), default=0)
     elif page == 1 and not keyword and catalog.get('vod_home'):

@@ -11,7 +11,11 @@ BLOCK = ['直播', 'LIVE', '虎牙', '斗鱼', '央视', 'CCTV', 'CGTN', '音乐
          '儿童', '少儿', '启蒙', '小学', '初中', '高中', '幼儿', '网盘', '云盘', '阿里',
          '夸克', '磁力', 'P2P', 'Alist', 'WebDAV', '存储', '推送', 'Token', '设置', '商店',
          '小说', '听书', '有声', '美食', '中医', '药区', '健身', '戏曲', '搜搜', '盘搜',
-         '米搜', '夸搜', '易搜', '美女', '女团', '搭讪', '伦理', '倫理']
+         '米搜', '夸搜', '易搜', '美女', '女团', '搭讪', '伦理', '倫理',
+         '成人', '色情', '情色', '18禁', '十八禁', '里番', '肉番', '女优', 'AV']
+ADULT_TERMS = ('成人', '色情', '情色', '18禁', '十八禁', '里番', '肉番', '无码', '有码',
+               '女优', '三级片', '限制级', '性爱', '性交', '做爱', '淫', '姦', '巨乳',
+               '痴女', '人妻', '熟女', '丝袜诱惑', '制服诱惑', 'fc2', 'jav', 'hentai', 'porn')
 
 
 def normalized(value):
@@ -33,4 +37,11 @@ def station_decision(site, keep=KEEP, block=BLOCK):
 
 def content_allowed(item):
     label = normalized(item.get('type_name') or '')
-    return not any(normalized(word) in label for word in BLOCK)
+    if any(normalized(word) in label for word in BLOCK):
+        return False
+    raw = ' '.join(str(item.get(key) or '') for key in
+                   ('vod_name', 'type_name', 'vod_class', 'vod_remarks'))
+    text = normalized(raw)
+    if any(normalized(word) in text for word in ADULT_TERMS):
+        return False
+    return not re.search(r'(?<![a-z0-9])av(?![a-z0-9])', unicodedata.normalize('NFKC', raw).casefold())

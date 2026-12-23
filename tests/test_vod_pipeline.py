@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 from iptv.store import DEFAULTS
 from iptv.vod import blocked_vod_source, hot_score, inspect_configs, normalized_title, parse_config
-from iptv.vod_policy import station_decision
+from iptv.vod_policy import content_allowed, station_decision
 from iptv.worker import cms_sample, complete_site_report, VodCheckError
 
 
@@ -67,6 +67,20 @@ class VodPipelineTests(unittest.TestCase):
                 'vod_time': '2026-12-20 00:00:00'}
         self.assertGreater(hot_score(high, 10, 1), hot_score(low, 1, 20))
         self.assertEqual(normalized_title('庆余年 第二季'), normalized_title('庆余年第二季'))
+
+    def test_adult_content_is_rejected(self):
+        self.assertFalse(content_allowed({'vod_name': '示例成人动漫', 'type_name': '卡通动漫'}))
+        self.assertFalse(content_allowed({'vod_name': 'Example AV', 'type_name': '卡通动漫'}))
+        self.assertTrue(content_allowed({'vod_name': '蓝色星球', 'type_name': '纪录片'}))
+
+    def test_fake_plugin_pass_is_rejected(self):
+        from iptv.web import plugin_review_ok
+        stages = {'播放': '替代通过 · HTTP可达', '搜索': '通过', '分类': '通过'}
+        bad = {'elapsed': 8, '阶段检查': stages,
+               '诊断': {'player_errors': ['JSONException: End of input at character 0 of ']}}
+        self.assertFalse(plugin_review_ok(bad))
+        stages['播放'] = '通过'
+        self.assertTrue(plugin_review_ok({'elapsed': 8, '阶段检查': stages}))
 
     def test_blocked_vod_source_matches_identity(self):
         blocked = {'urls': ['https://www.qlys.cc/api.php/provide/vod/']}

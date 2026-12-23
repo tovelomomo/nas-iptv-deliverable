@@ -310,9 +310,15 @@ def review_record(record):
     elapsed=round(float(record.get('elapsed') or 0),1)
     if not record.get('passed'):reasons.append('播放/搜索/分类未全通过')
     stages=record.get('阶段检查') or {}
-    failed=[name for name in STAGES if not str(stages.get(name,'')).startswith(('通过','替代通过'))]
+    allowed={'播放':('通过',),'搜索':('通过',),'分类':('通过','替代通过')}
+    failed=[name for name in STAGES if not str(stages.get(name,'')).startswith(allowed.get(name,('通过','替代通过')))]
     if failed:reasons.append('阶段失败：'+'、'.join(failed))
     text=' '.join(str(record.get(key) or '') for key in ('原因','加载错误','诊断'))+' '.join(map(str,stages.values()))
+    diagnostics=record.get('诊断') or {}
+    errors=[str(value) for value in diagnostics.get('player_errors',[]) if str(value).strip()] if isinstance(diagnostics,dict) else []
+    if errors:reasons.append('播放诊断异常')
+    bad_markers=('替代通过 · HTTP可达','EmptyPlayList','JSONException','IOException: EmptyList','__host_pending__','爬虫组件加载失败','$$$http://$$$')
+    if any(marker.casefold() in text.casefold() for marker in bad_markers):reasons.append('伪通过或解析异常')
     markers=sorted({word for word in POPUP_MARKERS if word.casefold() in text.casefold()})
     if markers:reasons.append('验证/弹窗：'+'、'.join(markers))
     if record.get('加载错误') and record.get('passed'):reasons.append('运行异常')

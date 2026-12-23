@@ -207,14 +207,18 @@ def vod_categories(classes):
     return result
 
 
-def cms_section(url, ids, page=1, keyword=''):
+def cms_section(url, ids, page=1, keyword='', timeout=4, budget=6):
     batches, last_page = [], 0
-    for type_id in ids:
+    started = time.monotonic()
+    for type_id in ids[:3]:
+        remaining = budget - (time.monotonic() - started)
+        if remaining <= 0:
+            break
         try:
             params = {'ac': 'detail', 't': type_id, 'pg': page}
             if keyword:
                 params['wd'] = keyword
-            data = json_fetch(cms_url(url, **params))
+            data = json_fetch(cms_url(url, **params), timeout=max(1, min(timeout, remaining)))
             listing = data.get('list', [])
             if isinstance(listing, list):
                 batches.append([row for row in listing if isinstance(row, dict)])
