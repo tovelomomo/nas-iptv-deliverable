@@ -923,7 +923,8 @@ def vod(source_key=None, verified_home=False, short_home=False):
     return result
 
 
-FIELDS = [('line_limit', '每台线路上限', 1, 8), ('channel_limit', '频道上限', 10, 1000),
+FIELDS = [          ('line_limit', '每台线路上限', 1, 8), ('channel_limit', '频道上限', 10, 1000),
+          ('live_max_height', '直播最高清晰度（1080稳定，2160含4K）', 720, 2160),
           ('sports_min_height', '体育最低视频高度（建议720，最低480）', 480, 2160),
           ('sports_min_fps', '体育最低帧率（0关闭）', 0, 60), ('sports_min_kbps', '体育最低估计码率kbps（0关闭）', 0, 3000),
           ('sports_line_limit', '每场赛事线路上限', 1, 12), ('sports_event_limit', '赛事数量上限', 10, 300),

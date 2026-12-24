@@ -106,8 +106,10 @@ def choose_lineup(rows, config, preference, filters=None):
     for key in chosen:
         row = by_key[key]
         words = live_keywords(config)
+        max_height = int(config.get('live_max_height', 1080))
         lines = [line for line in row['lines']
-                 if not any(word.casefold() in ' '.join((row['name'], row['group'], line.get('title', ''),
+                 if int(line.get('height') or 0) <= max_height
+                 and not any(word.casefold() in ' '.join((row['name'], row['group'], line.get('title', ''),
                                                          line.get('group', ''))).casefold() for word in words)]
         # First choose the best line, then independent hosts, then same-host reserves.
         from urllib.parse import urlsplit

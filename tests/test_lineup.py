@@ -38,4 +38,16 @@ class LineupTests(unittest.TestCase):
         result=choose_lineup([self.row('CCTV-1')],config,
                              {'selected':['CCTV-1'],'groups':{'CCTV-1':'央视精选'}})
         self.assertEqual(result[0]['group'],'央视精选')
+    def test_live_max_height_caps_4k_lines(self):
+        from iptv.store import DEFAULTS
+        row = self.row('CCTV-1')
+        row['lines'] = [{'url': 'https://a.test/4k', 'height': 2160, 'fps': 50, 'codec': 'hevc'},
+                        {'url': 'https://a.test/hd', 'height': 1080, 'fps': 25, 'codec': 'h264'}]
+        config = DEFAULTS | {'live_max_height': 1080, 'line_limit': 2}
+        result = choose_lineup([row], config, {'selected': ['CCTV-1']})
+        self.assertEqual([line['url'] for line in result[0]['lines']], ['https://a.test/hd'])
+        config['live_max_height'] = 2160
+        result = choose_lineup([row], config, {'selected': ['CCTV-1']})
+        self.assertEqual(result[0]['lines'][0]['url'], 'https://a.test/hd')
+
 if __name__=='__main__':unittest.main()

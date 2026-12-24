@@ -28,6 +28,12 @@ def quality_key(line, sports=False):
     latency = line.get('latency', 99)
     unstable = bool(mbps and mbps < required * 1.5) or latency > 8
     height = min(int(line.get('height', 0)), 2160)
-    motion = int(line.get('fps', 0) >= 45 and height >= 720) if sports else 0
-    return (line.get('failures', 0), unstable, -motion, -height,
-            -min(line.get('fps', 0), 60), latency + 8 / max(mbps, 1))
+    codec = str(line.get('codec') or '').casefold()
+    fps = float(line.get('fps') or 0)
+    # 4K/HEVC/50fps can freeze with audio intact on TV boxes whose hardware
+    # decoder cannot sustain the stream. Prefer stable 1080p H.264 first.
+    decode_risk = (height >= 2160 or (codec == 'hevc' and height >= 1080)
+                   or (fps >= 50 and height >= 2160))
+    motion = int(fps >= 45 and height >= 720) if sports else 0
+    return (line.get('failures', 0), unstable, decode_risk, -motion, -height,
+            -min(fps, 60), latency + 8 / max(mbps, 1))

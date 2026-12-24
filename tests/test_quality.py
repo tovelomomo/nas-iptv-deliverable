@@ -16,3 +16,4 @@ class QualityTests(unittest.TestCase):
         self.assertLess(quality_key(hd), quality_key(base))
         self.assertLess(quality_key(base), quality_key(hd | {'mbps': 2}))
         self.assertLess(quality_key(hd | {'fps': 50}, sports=True), quality_key(base | {'height': 2160}, sports=True))
+        self.assertLess(quality_key(hd | {'codec': 'h264'}), quality_key(base | {'height': 2160, 'codec': 'hevc'}))

@@ -12,6 +12,7 @@ PUBLIC.mkdir(parents=True, exist_ok=True)
 DEFAULT_CHANNEL_BLOCK_KEYWORDS = ['广播', '购', '电台']
 DEFAULTS = {'keywords': [], 'channel_block_keywords': list(DEFAULT_CHANNEL_BLOCK_KEYWORDS),
             'line_limit': 3, 'channel_limit': 250, 'byte_limit': 180000,
+            'live_max_height': 1080,
             'sports_line_limit': 8, 'sports_event_limit': 100,
             'sports_min_height': 720,
             'sports_min_fps': 20, 'sports_min_kbps': 300,
