@@ -134,6 +134,11 @@ def build_report(catalog, plugin_doc=None, source_rows=None, blocklist=None):
                        or latency_of(record.get('elapsed')))
         return latency
 
+    def fake_pass(stages, reason=''):
+        text = ' '.join(str(value) for value in (stages or {}).values()) + ' ' + str(reason or '')
+        return ('替代通过' in text or 'EmptyPlayList' in text or 'JSONException' in text
+                or '__host_pending__' in text)
+
     def make_entry(entry):
         api = entry.get('接口') or entry.get('_api')
         plugin_id = entry.get('_plugin_id')
@@ -141,14 +146,20 @@ def build_report(catalog, plugin_doc=None, source_rows=None, blocklist=None):
         if record is None:
             record = plugin_by_name.get(norm(entry.get('站点')))
         api_text = str(api or (record or {}).get('name') or '')
+        stages = entry.get('阶段检查') or (record or {}).get('阶段检查') or {}
+        state = entry_state(entry, api)
+        result = str(entry.get('结果') or '')
+        reason = str((record or {}).get('原因') or '')
+        if state == 'passed' and fake_pass(stages, reason):
+            state, result = 'failed', '未通过 · 替代通过或解析异常（不发布）'
         return {
             'name': str(entry.get('站点') or ''),
             'api': api_text,
             'api_key': url_key(api) if api else '',
             'type': str(entry.get('类型') or 'CMS'),
-            'state': entry_state(entry, api),
-            'result': str(entry.get('结果') or ''),
-            'stages': entry.get('阶段检查') or (record or {}).get('阶段检查') or {},
+            'state': state,
+            'result': result,
+            'stages': stages,
             'latency': entry_latency(entry, api, record),
             'media': entry.get('媒体通过') or '',
         }
@@ -278,6 +289,8 @@ def build_report(catalog, plugin_doc=None, source_rows=None, blocklist=None):
             continue
         if norm(row.get('name')) in blocked_names:
             continue
+        if fake_pass(row.get('阶段检查'), row.get('原因')):
+            continue
         key = ('plugin', str(row.get('id') or row.get('name')))
         if key in seen:
             continue
@@ -298,8 +311,24 @@ def build_report(catalog, plugin_doc=None, source_rows=None, blocklist=None):
             'reason': '',
         })
 
-    aggregates.sort(key=lambda row: (-row['passed'], -row['failed'], row['label']))
-    passed.sort(key=lambda row: (row['latency'] is None, row['latency'] or 0, row['name']))
+    for row in passed:
+        consensus = 0
+        for key in set(row['warehouses']):
+            agg = agg_map.get(key)
+            if not agg:
+                continue
+            for entry in agg['entries']:
+                if entry['state'] != 'passed':
+                    continue
+                if (row['api'] and entry['api_key'] and entry['api_key'] == url_key(row['api'])) or \
+                        norm(entry['name']) == norm(row['name']):
+                    consensus += 1
+                    break
+        row['consensus'] = consensus
+
+    aggregates.sort(key=lambda row: (-row['passed'], row['rate'] if row['rate'] is not None else 999,
+                                     -row['failed'], row['label']))
+    passed.sort(key=lambda row: (-row['consensus'], row['latency'] is None, row['latency'] or 0, row['name']))
     summary = {
         'passed': len(passed),
         'published': sum(1 for row in passed if row['published']),

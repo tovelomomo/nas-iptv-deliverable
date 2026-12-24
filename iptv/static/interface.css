@@ -110,13 +110,16 @@ input[type=file]::file-selector-button { font: inherit; border: 0; border-radius
 table { width: 100%; border-collapse: collapse; overflow-wrap: anywhere }
 .table-scroll > table { min-width: 610px }
 .table-scroll > table.wide { min-width: 980px }
-.table-scroll > table.sources-table { min-width: 1340px }
-.table-scroll > table.sources-table td:nth-child(6) { min-width: 420px; max-width: 480px }
+.table-scroll > table.sources-table { min-width: 1480px }
+.table-scroll > table.sources-table td:nth-child(7) { min-width: 430px; max-width: 500px }
 .table-scroll > table.nested { min-width: 760px }
 .agg-summary { margin: 8px 0 12px; padding: 10px 12px; background: var(--soft); border-radius: 8px }
 .agg-summary code { overflow-wrap: anywhere; word-break: break-all }
-.agg-detail summary code { font-size: 12px; overflow-wrap: anywhere; word-break: break-all }
-.agg-load { margin: 8px 0; min-width: 720px }
+.agg-entry { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--line) }
+.agg-entry:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0 }
+.agg-entry code { font-size: 12px; overflow-wrap: anywhere; word-break: break-all }
+#agg-detail-panel { border-color: #8fa8dd; box-shadow: 0 8px 28px #1d315514 }
+#agg-detail-panel .table-scroll > table { width: 100% }
 thead,table > tbody > tr:first-child > th { background: #eff3fa }
 td,th { padding: 10px 9px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top }
 th { color: #405371; font-size: 12px }

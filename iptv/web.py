@@ -1227,9 +1227,9 @@ def verified_sources():
     view = request.args.get('view', 'passed')
     if view not in ('passed', 'published', 'all'):
         view = 'passed'
-    sort = request.args.get('sort', 'latency')
-    if sort not in ('latency', 'name', 'checked'):
-        sort = 'latency'
+    sort = request.args.get('sort', 'consensus')
+    if sort not in ('consensus', 'latency', 'name', 'checked'):
+        sort = 'consensus'
     shown = passed
     if view == 'published':
         shown = [row for row in shown if row['published']]
@@ -1241,6 +1241,11 @@ def verified_sources():
         shown = sorted(shown, key=lambda row: row['name'])
     elif sort == 'checked':
         shown = sorted(shown, key=lambda row: float(row['checked'] or 0), reverse=True)
+    elif sort == 'latency':
+        shown = sorted(shown, key=lambda row: (row['latency'] is None, row['latency'] or 0, row['name']))
+    else:
+        shown = sorted(shown, key=lambda row: (-row['consensus'], row['latency'] is None,
+                                               row['latency'] or 0, row['name']))
     agg_state = request.args.get('agg_state', 'all')
     if agg_state not in ('all', 'passed', 'failed'):
         agg_state = 'all'

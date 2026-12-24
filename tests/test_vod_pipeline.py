@@ -41,6 +41,13 @@ class VodPipelineTests(unittest.TestCase):
             self.assertFalse(station_decision({'name': name, 'type': 3})[0], name)
         self.assertFalse(station_decision({'name': '电视点播', 'key': '直播转点播', 'type': 3})[0])
 
+    def test_arbitrary_plugin_names_pass_blacklist_admission(self):
+        for name in ['小站', '蓝色风暴', '壹号资源', '阿狸', '拾光', '宇宙仓']:
+            self.assertTrue(station_decision({'name': name, 'type': 3})[0], name)
+        for name in ['工具箱', '订阅设置', '公众号福利', '网盘资源', '云盘影视', '扫码登录',
+                     '游戏大厅', '小说书架', '有声读物', '音乐现场', '幼儿启蒙', '直播转点播']:
+            self.assertFalse(station_decision({'name': name, 'type': 3})[0], name)
+
     def test_all_five_stages_required(self):
         item = {'vod_id': '1', 'vod_name': '测试影片', 'type_name': '动作片', 'vod_play_url': '播放$https://a.test/v.mp4'}
         home = {'list': [item], 'class': [{'type_id': '2', 'type_name': '动作片'}]}

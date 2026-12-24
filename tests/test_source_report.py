@@ -74,6 +74,15 @@ class SourceReportTests(unittest.TestCase):
         self.assertEqual(summary['site_failed'], 1)
 
 
+    def test_fake_plugin_pass_excluded(self):
+        doc = {'records': [
+            {'id': 'fake', 'name': '伪通过', 'runtime': 'JAR', 'passed': True, 'checked': 100,
+             'elapsed': 1.2, 'review': {'ok': True, 'seconds': 1.2},
+             '阶段检查': {'播放': '替代通过 · HTTP可达', '搜索': '通过', '分类': '替代通过 · 搜索结果'}},
+        ]}
+        passed, aggregates, summary, agg_map = build_report(self.catalog, doc, self.source_rows)
+        self.assertNotIn('伪通过', [row['name'] for row in passed])
+
     def test_blocklist_excludes_sources_and_marks_aggregates(self):
         passed, aggregates, summary, agg_map = build_report(
             self.catalog, self.plugin_doc, self.source_rows,
