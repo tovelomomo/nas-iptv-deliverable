@@ -1,0 +1,21 @@
+<div class="agg-summary">
+  <p><small>完整地址：</small><strong>{{agg.url}}</strong></p>
+  <p><small>站点 {{agg.total}} · 通过 {{agg.passed}} · 未通过 {{agg.failed}} · 已过滤 {{agg.filtered}} · 待运行 {{agg.pending + agg.untested}}{% if agg.blocked %} · 屏蔽 {{agg.blocked}}{% endif %}{% if agg.rate is not none %} · 平均速率 {{agg.rate}} 秒{% endif %}</small></p>
+  <div class="action-row">
+    {% for key,label in [('all','全部'),('passed','通过'),('failed','未通过'),('blocked','已屏蔽'),('filtered','已过滤')] %}
+    <a class="button subtle {{'secondary' if state != key else ''}}" href="/admin/verified/aggregate?key={{agg.id}}&state={{key}}" data-agg-filter="{{key}}">{{label}}</a>
+    {% endfor %}
+  </div>
+</div>
+<div class="table-scroll"><table class="nested"><thead><tr><th>站点</th><th>类型</th><th>状态</th><th>速率 / 媒体</th><th>说明</th></tr></thead><tbody>
+{% for entry in entries %}
+<tr>
+  <td>{{entry.name}}<br><small>{{entry.api}}</small></td>
+  <td><span class="badge">{{entry.type}}</span></td>
+  <td><span class="badge {{'success' if entry.state=='passed' else 'danger' if entry.state in ('failed','blocked') else 'pending' if entry.state=='pending' else ''}}">{{ {'passed':'通过','failed':'未通过','filtered':'已过滤','pending':'待运行','untested':'未检测','blocked':'已屏蔽'}.get(entry.state,entry.state) }}</span></td>
+  <td>{% if entry.latency is not none %}{{entry.latency}} 秒{% else %}—{% endif %}{% if entry.media %}<br><small>媒体 {{entry.media}}</small>{% endif %}</td>
+  <td>{% if entry.state == 'passed' %}{{entry.stages.get('播放','') or '通过'}}{% else %}{{entry.result}}{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% if not entries %}<p>此筛选条件下没有站点。</p>{% endif %}

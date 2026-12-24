@@ -20,6 +20,7 @@
         <a href="/" {% if request.path == '/' %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">◫</span>总览</a>
         <a href="/#live-sources"><span class="nav-icon" aria-hidden="true">◈</span>直播来源</a>
         <a href="/#vod-sources"><span class="nav-icon" aria-hidden="true">▷</span>点播来源</a>
+        <a href="/admin/verified" {% if request.path == '/admin/verified' %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">✓</span>测活源</a>
         <a href="/admin/plugins" {% if request.path == '/admin/plugins' %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">◇</span>插件检测</a>
         <a href="/admin/lineup" {% if request.path == '/admin/lineup' %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">☷</span>频道编排</a>
         <p>维护</p>

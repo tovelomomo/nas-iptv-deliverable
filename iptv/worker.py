@@ -206,9 +206,12 @@ def complete_site_report(report, results):
         endpoint = row.pop('_api', None)
         if endpoint is None:
             continue
+        row['接口'] = endpoint
         result = results.get(endpoint)
         if isinstance(result, dict):
-            row.update(结果='五项检查通过', 阶段检查=result['阶段检查'])
+            row.update(结果='五项检查通过', 阶段检查=result['阶段检查'],
+                       起播秒=result.get('平均起播探测秒'),
+                       媒体通过=f"{result.get('媒体通过', 0)} / {result.get('已测', 0)}")
         elif isinstance(result, Exception):
             row.update(结果=str(result), 阶段检查=getattr(result, 'checks', {}))
         else:

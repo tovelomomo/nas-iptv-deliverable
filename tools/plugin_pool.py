@@ -288,7 +288,8 @@ class Scan:
                         elif result.get('status')=='unverified':state='待运行验证 · Android环境异常，源未判定'
                         elif result.get('status')=='budget':state='待运行验证 · 本轮预算内未完成'
                         else:state='未通过 · '+result.get('原因',result.get('加载错误') or '五项检查未全部通过')
-                        row.update(结果=state,阶段检查=result['阶段检查']);changed=True
+                        row.update(结果=state,阶段检查=result['阶段检查'],
+                                   起播秒=(result.get('review') or {}).get('seconds',result.get('elapsed')));changed=True
                     if content in unique:
                         aliases=unique[content].setdefault('别名',[])
                         if row['站点'] not in aliases:aliases.append(row['站点'])

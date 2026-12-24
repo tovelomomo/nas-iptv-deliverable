@@ -23,6 +23,7 @@ from .vod import (BROWSE_SECTIONS, GENRES, SECTIONS, YEARS, blocked_vod_source,
                   category, cms_section, hot_score, mainland_variety, normalized_title, vod_identity)
 from .vod import (aggregate_playback, matching_short_series, playback_routes,
                   short_episode_count, short_presentation)
+from .source_report import build_report as build_source_report
 from .store import DEFAULTS, PUBLIC, db, enqueue, init, read, settings
 from .vod_policy import content_allowed, normalized
 
@@ -1207,6 +1208,76 @@ def source_report(source_id):
     return render_template('source-report.html', source_id=source_id, health=health,
                            entries=entries, counts=counts, selected=selected, back=source_location(kind),
                            source=safe_host(value) + urlsplit(value).path if kind not in ('file', 'vod_file') else '上传文件')
+
+
+@app.get('/admin/verified')
+def verified_sources():
+    with db() as conn:
+        rows = conn.execute("""SELECT s.id,s.kind,s.value,s.enabled,h.checked,h.report
+                               FROM sources s LEFT JOIN source_health h ON h.source_id=s.id
+                               WHERE s.kind LIKE 'vod%' ORDER BY s.id DESC""").fetchall()
+    source_rows = [{'id': row[0], 'kind': row[1], 'value': row[2], 'enabled': row[3],
+                    'checked': row[4], 'report': json.loads(row[5] or '{}')} for row in rows]
+    blocklist = {'urls': (read('vod-source-blocklist.json', {}) or {}).get('urls') or [],
+                 'manual_names': (read('plugin-blocklist.json', {}) or {}).get('manual_names') or []}
+    passed, aggregates, summary, agg_map = build_source_report(read('catalog.json', EMPTY),
+                                                                read('plugin-results.json', {}),
+                                                                source_rows, blocklist)
+    query = (request.args.get('q') or '').strip().casefold()
+    view = request.args.get('view', 'passed')
+    if view not in ('passed', 'published', 'all'):
+        view = 'passed'
+    sort = request.args.get('sort', 'latency')
+    if sort not in ('latency', 'name', 'checked'):
+        sort = 'latency'
+    shown = passed
+    if view == 'published':
+        shown = [row for row in shown if row['published']]
+    if query:
+        shown = [row for row in shown if any(query in str(row[key] or '').casefold()
+                 for key in ('name', 'api', 'host', 'type')) or
+                 any(query in value.casefold() for value in row['warehouses'])]
+    if sort == 'name':
+        shown = sorted(shown, key=lambda row: row['name'])
+    elif sort == 'checked':
+        shown = sorted(shown, key=lambda row: float(row['checked'] or 0), reverse=True)
+    agg_state = request.args.get('agg_state', 'all')
+    if agg_state not in ('all', 'passed', 'failed'):
+        agg_state = 'all'
+    focus = request.args.get('agg', '')
+    for agg in aggregates:
+        entries = agg['entries']
+        if agg_state == 'passed':
+            entries = [row for row in entries if row['state'] == 'passed']
+        elif agg_state == 'failed':
+            entries = [row for row in entries if row['state'] == 'failed']
+        agg['shown'] = entries if str(agg['id']) == focus else []
+    return render_template('verified.html', passed=shown, aggregates=aggregates,
+                           agg_map=agg_map, summary=summary, query=query, view=view, sort=sort,
+                           agg_state=agg_state, focus=focus)
+
+
+@app.get('/admin/verified/aggregate')
+def verified_aggregate_detail():
+    key = request.args.get('key', '')
+    with db() as conn:
+        rows = conn.execute("""SELECT s.id,s.kind,s.value,h.checked,h.report
+                               FROM sources s LEFT JOIN source_health h ON h.source_id=s.id
+                               WHERE s.kind LIKE 'vod%' ORDER BY s.id DESC""").fetchall()
+    source_rows = [{'id': row[0], 'kind': row[1], 'value': row[2],
+                    'checked': row[3], 'report': json.loads(row[4] or '{}')} for row in rows]
+    blocklist = {'urls': (read('vod-source-blocklist.json', {}) or {}).get('urls') or [],
+                 'manual_names': (read('plugin-blocklist.json', {}) or {}).get('manual_names') or []}
+    _, _, _, agg_map = build_source_report(read('catalog.json', EMPTY),
+                                           read('plugin-results.json', {}), source_rows, blocklist)
+    agg = agg_map.get(key)
+    if not agg:
+        return '聚合源不存在或已无检测记录'
+    state = request.args.get('state', 'all')
+    entries = agg['entries']
+    if state in ('passed', 'failed', 'blocked', 'filtered', 'pending'):
+        entries = [row for row in entries if row['state'] == state]
+    return render_template('verified-aggregate.html', agg=agg, entries=entries, state=state)
 
 
 @app.get('/admin/plugins')

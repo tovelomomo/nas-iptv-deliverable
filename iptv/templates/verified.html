@@ -1,0 +1,88 @@
+{% extends "admin-shell.html" %}
+{% block title %}测活源列表{% endblock %}
+{% block content %}
+<div class="page-top"><span>工作台 <span class="crumb">/</span> 测活源</span><span class="timezone">北京时间</span></div>
+<header class="overview-hero">
+  <div class="hero-content"><span class="eyebrow">SOURCE HEALTH</span><h1>测活源列表</h1><p>已测活通过源的基本信息与速率；展开所属聚合源完整地址，查看该聚合源的逐站通过、未通过与速率。</p>
+  <div class="hero-actions"><a class="button bright" href="#passed">通过源 {{summary.passed}} <span aria-hidden="true">→</span></a><a class="button ghost" href="#aggregates">聚合源 {{summary.aggregates}} <span aria-hidden="true">↗</span></a></div></div>
+  <svg class="hero-signal" viewBox="0 0 540 260" fill="none" aria-hidden="true"><defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#a8bcf6" stroke-opacity=".17"/></pattern></defs><path fill="url(#grid)" d="M0 0h540v260H0z"/><path d="M0 173h63l31-43 29 73 35-135 34 111 30-46 29 28h40l22-31 22 45 37-102 33 143 32-83 29 29h74" stroke="#a8bcff" stroke-width="2.5"/><circle cx="372" cy="73" r="5" fill="#a8bcff"/></svg>
+</header>
+<div class="metrics">
+  <article><span class="metric-tag">PASSED</span><strong>{{summary.passed}}</strong><span>测活通过源</span></article>
+  <article><span class="metric-tag">PUBLISHED</span><strong>{{summary.published}}</strong><span>已发布</span></article>
+  <article><span class="metric-tag">FASTEST</span><strong>{{summary.fastest if summary.fastest is not none else '—'}}{% if summary.fastest is not none %}<small> 秒</small>{% endif %}</strong><span>最快起播</span></article>
+  <article><span class="metric-tag">AGGREGATE</span><strong>{{summary.site_passed}} / {{summary.site_passed + summary.site_failed}}</strong><span>聚合源通过站点</span></article>
+</div>
+<section class="panel" id="passed">
+  <div class="section-head"><div><p class="eyebrow">通过源</p><h2>已测活通过的源</h2></div><span class="badge success">{{passed|length}} 条</span></div>
+  <div class="action-row">
+    {% for key,label in [('passed','全部通过'),('published','仅已发布'),('all','不限状态')] %}
+    <a class="button {{'secondary' if view != key else ''}}" href="?view={{key}}&sort={{sort}}&q={{query}}">{{label}}</a>
+    {% endfor %}
+    {% for key,label in [('latency','按速率'),('name','按名称'),('checked','按时间')] %}
+    <a class="button {{'secondary' if sort != key else ''}}" href="?view={{view}}&sort={{key}}&q={{query}}">{{label}}</a>
+    {% endfor %}
+  </div>
+  <form class="search-job" action="/admin/verified" method="get"><input type="hidden" name="view" value="{{view}}"><input type="hidden" name="sort" value="{{sort}}"><label class="sr-only" for="source-q">按名称或地址筛选</label><input id="source-q" name="q" placeholder="按站点名称、域名、聚合源完整地址筛选" value="{{query}}" maxlength="120"><button class="secondary">筛选</button></form>
+  <div class="table-scroll"><table class="wide sources-table"><thead><tr><th>站点</th><th>类型</th><th>状态</th><th>速率 / 媒体</th><th>检查项</th><th>所属聚合源（展开看测活）</th><th>检测</th></tr></thead><tbody>
+  {% for row in passed %}
+  <tr>
+    <td><strong>{{row.name}}</strong><br><small>{{row.host or row.api}}</small><br><small>{{row.api}}</small></td>
+    <td><span class="badge">{{row.type}}</span></td>
+    <td><span class="badge {{'success' if row.published else ''}}">{{row.status}}</span></td>
+    <td>{% if row.latency is not none %}<strong>{{row.latency}} 秒</strong>{% else %}—{% endif %}<br><small>媒体 {{row.media}}</small></td>
+    <td><details><summary>{{row.stages|length}} 项</summary>{% for stage,result in row.stages.items() %}<p>{{stage}} · {{result}}</p>{% endfor %}</details></td>
+    <td>{% if row.warehouses %}
+      {% for key in row.warehouses %}{% set agg = agg_map.get(key) %}{% if agg %}<details class="agg-detail"><summary><code>{{agg.url}}</code> · 通过 {{agg.passed}} / 未通过 {{agg.failed}}{% if agg.rate is not none %} · {{agg.rate}} 秒{% endif %}</summary><div class="agg-load" data-key="{{agg.id}}">加载测活明细…</div></details>{% endif %}{% endfor %}
+    {% else %}—{% endif %}</td>
+    <td><small>{{row.checked or ''}}</small></td>
+  </tr>
+  {% endfor %}
+  </tbody></table></div>
+  {% if not passed %}<p>此筛选条件下没有记录。</p>{% endif %}
+</section>
+<section class="panel" id="aggregates">
+  <div class="section-head"><div><p class="eyebrow">聚合源</p><h2>聚合源逐站检测</h2></div><span class="badge">{{aggregates|length}} 个聚合配置</span></div>
+  <p>完整地址与逐站测活结果。通过 / 未通过 / 已过滤 / 屏蔽按最近一次检测统计；速率为通过站点的平均起播探测耗时。</p>
+  <div class="action-row">
+    {% for key,label in [('all','全部站点'),('passed','仅通过'),('failed','仅未通过')] %}
+    <a class="button {{'secondary' if agg_state != key else ''}}" href="/admin/verified?agg_state={{key}}&view={{view}}&sort={{sort}}&q={{query}}">{{label}}</a>
+    {% endfor %}
+  </div>
+  <div class="table-scroll"><table class="wide"><thead><tr><th>聚合源完整地址</th><th>站点</th><th>通过</th><th>未通过</th><th>过滤 / 待运行</th><th>平均速率</th><th>明细</th></tr></thead><tbody>
+  {% for agg in aggregates %}
+  <tr>
+    <td><strong>{{agg.url}}</strong><br><small>{{agg.kind}} · #{{agg.id}}</small></td>
+    <td>{{agg.total}}</td>
+    <td><span class="badge success">{{agg.passed}}</span></td>
+    <td><span class="badge {{'danger' if agg.failed else ''}}">{{agg.failed}}</span></td>
+    <td>{{agg.filtered}} / {{agg.pending + agg.untested}}{% if agg.blocked %} · 屏蔽 {{agg.blocked}}{% endif %}</td>
+    <td>{% if agg.rate is not none %}{{agg.rate}} 秒{% else %}—{% endif %}</td>
+    <td><details {% if focus == agg.id|string %}open{% endif %}><summary>展开站点</summary><div class="agg-load" data-key="{{agg.id}}">加载测活明细…</div></details></td>
+  </tr>
+  {% endfor %}
+  </tbody></table></div>
+  {% if not aggregates %}<p>尚无聚合源检测明细。</p>{% endif %}
+</section>
+<script>
+document.addEventListener('toggle', function (event) {
+  const detail = event.target;
+  if (detail.tagName !== 'DETAILS' || !detail.open) return;
+  const box = detail.querySelector('.agg-load');
+  if (!box || box.dataset.loaded) return;
+  box.dataset.loaded = '1';
+  fetch('/admin/verified/aggregate?key=' + encodeURIComponent(box.dataset.key))
+    .then(response => response.text())
+    .then(html => { box.innerHTML = html; })
+    .catch(() => { box.textContent = '加载失败，请刷新重试'; });
+}, true);
+document.addEventListener('click', function (event) {
+  const link = event.target.closest('[data-agg-filter]');
+  if (!link) return;
+  event.preventDefault();
+  const box = link.closest('.agg-load');
+  if (!box) return;
+  fetch(link.href).then(response => response.text()).then(html => { box.innerHTML = html; });
+});
+</script>
+{% endblock %}
