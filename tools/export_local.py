@@ -23,7 +23,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--out', default=os.getenv('LOCAL_EXPORT_DIR', str(ROOT / 'dist' / 'local')))
     args = parser.parse_args()
-    local = os.getenv('LOCAL_BASE_URL', '').strip().rstrip('/') or 'http://192.168.9.8:18881'
+    local = os.getenv('LOCAL_BASE_URL', '').strip().rstrip('/') or 'http://127.0.0.1:18881'
     public = os.getenv('PUBLIC_BASE_URL', '').strip().rstrip('/')
     os.environ['LOCAL_BASE_URL'] = local
     if public:
