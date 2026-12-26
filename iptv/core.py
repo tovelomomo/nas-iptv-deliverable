@@ -161,7 +161,13 @@ def select_play_variant(url, height, fps=0, headers=None, min_height=0):
     if not variants:
         return current
     variants = [v for v in variants if v['height'] >= min_height]
-    if not variants:raise ValueError('刷新后的线路没有符合最低清晰度的档位')
+    if not variants:
+        # Some refreshed playlists drop RESOLUTION entirely; build-time probing already
+        # measured the real level, so keep unknown-resolution variants instead of rejecting.
+        unknown = [v for v in hls_variants(current, body) if not v['height']]
+        if not unknown:
+            raise ValueError('刷新后的线路没有符合最低清晰度的档位')
+        variants = unknown
     return min(variants, key=lambda v: (abs(v['height'] - height), abs(v['fps'] - fps), -v['bandwidth']))['url']
 
 

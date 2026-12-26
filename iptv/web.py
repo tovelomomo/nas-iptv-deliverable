@@ -79,7 +79,7 @@ def local_base():
             return f'http://{host}:{os.getenv("IPTV_PUBLIC_PORT", "18881")}'
     except ValueError:
         pass
-    return request_base()
+    return f'http://192.168.9.8:{os.getenv("IPTV_PUBLIC_PORT", "18881")}'
 
 
 def public_base():
@@ -551,10 +551,18 @@ def sports_route(key):
             if quality_reason(spec, settings()):
                 continue
             cached = SPORT_RESOLVED.get(selected)
-            url = cached[1] if cached and cached[0] > time.time() - 15 else resolve(spec)
-            if spec.get('variant_url') and not (cached and cached[0] > time.time() - 15):
-                from .core import select_play_variant
-                url = select_play_variant(url, spec['height'], spec.get('fps', 0), {'Referer': spec.get('referer', '')}, min_height=settings().get('sports_min_height', 720))
+            fresh = cached and cached[0] > time.time() - 15
+            try:
+                url = cached[1] if fresh else resolve(spec)
+                if spec.get('variant_url') and not fresh:
+                    from .core import select_play_variant
+                    url = select_play_variant(url, spec['height'], spec.get('fps', 0), {'Referer': spec.get('referer', '')}, min_height=settings().get('sports_min_height', 720))
+            except Exception:
+                # The signed CDN URL from the last successful build often stays alive after
+                # the source API marks the match finished or drops RESOLUTION from its master.
+                url = spec.get('variant_url') or spec.get('resolved') or ''
+                if not url:
+                    raise
             SPORT_RESOLVED[selected] = (time.time(), url)
             if len(SPORT_RESOLVED) > 1000:
                 for old in list(SPORT_RESOLVED):

@@ -55,6 +55,12 @@ class ImprovementTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 select_play_variant('https://video.test/master.m3u8', 720, min_height=720)
 
+    def test_refreshed_session_without_declared_resolution_keeps_best_bandwidth(self):
+        from iptv.core import select_play_variant
+        body = b'#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=2000000\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=9000000\nhigh.m3u8\n'
+        with patch('iptv.core.fetch', return_value=('https://video.test/master.m3u8', body)):
+            self.assertIn('high.m3u8', select_play_variant('https://video.test/master.m3u8', 720, min_height=720))
+
     def test_master_measures_multiple_levels_and_falls_back(self):
         master = b'#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=9000000,RESOLUTION=1920x1080\nhd.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\nsd.m3u8\n'
         def single(url, fp, decode, headers, metrics, observer, allow_private=False):

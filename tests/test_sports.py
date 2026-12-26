@@ -83,6 +83,19 @@ class SportsTests(unittest.TestCase):
             self.assertEqual(client.get('/sports/retired.m3u8').status_code, 302)
             self.assertEqual(client.get('/sports/ended.m3u8').status_code, 404)
 
+    def test_ended_session_reuses_signed_variant(self):
+        from iptv import web
+        from flask import Response
+        spec = {'source': '球吧', 'id': '1', 'line': '2', 'start': time.time() - 600,
+                'home': '甲', 'away': '乙', 'height': 720, 'proxy': True,
+                'variant_url': 'https://cdn.test/signed.m3u8'}
+        manifest = {'published': time.time(), 'routes': {'first': spec},
+                    'rows': [['其他体育', '甲 vs 乙', ['/sports/first.m3u8']]]}
+        with patch.object(web, 'read', return_value=manifest), patch('iptv.sports.resolve', side_effect=ValueError('比赛已结束')), \
+             patch.object(web, 'SPORT_RESOLVED', {}), patch.object(web, 'sports_media_response', return_value=Response('ok')) as media:
+            self.assertEqual(web.app.test_client().get('/sports/first.m3u8').status_code, 200)
+            self.assertEqual(media.call_args.args[0], 'https://cdn.test/signed.m3u8')
+
     def test_header_proxy_rewrites_playlist_key_map_and_segments(self):
         from iptv import web
         signer = URLSafeTimedSerializer('test-secret', salt='sports-media-v1')
