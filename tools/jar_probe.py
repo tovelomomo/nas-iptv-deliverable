@@ -128,5 +128,14 @@ def run(entries, seconds, progress=None):
             process.kill()
             process.wait(timeout=10)
         if started:
+            # Release the Android sandbox container after each batch; the next batch recreates it on demand.
+            try:
+                subprocess.run([sys.executable, str(ANDROID / 'environment.py'), 'stop'],
+                               check=False, capture_output=True, timeout=60)
+                subprocess.run(['docker', 'rm', '-f', 'iptv-android-probe'],
+                               check=False, capture_output=True, timeout=60)
+            except (OSError, subprocess.SubprocessError):
+                pass
+        if started:
             subprocess.run([sys.executable, str(ANDROID / 'environment.py'), 'stop'],
                            capture_output=True, timeout=60)
