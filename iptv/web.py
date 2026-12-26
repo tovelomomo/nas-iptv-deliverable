@@ -79,7 +79,7 @@ def local_base():
             return f'http://{host}:{os.getenv("IPTV_PUBLIC_PORT", "18881")}'
     except ValueError:
         pass
-    return f'http://192.168.9.8:{os.getenv("IPTV_PUBLIC_PORT", "18881")}'
+    return request_base()
 
 
 def public_base():
