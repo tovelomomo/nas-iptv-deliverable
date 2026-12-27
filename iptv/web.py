@@ -331,6 +331,10 @@ def yingshicang_vod():
         for field in ('api', 'ext', 'jar'):
             if isinstance(site.get(field), str) and site[field].startswith('/plugin-assets/'):
                 site[field] = absolute(site[field], base)
+        # Client-side plugins run inside the TV box; searching all of them causes
+        # ANR/crashes. Keep them browsable, but only server-side sites join search.
+        site['searchable'] = 0
+        site['quickSearch'] = 0
         sites.append(site)
     if recent_hongguo() and not any('红果' in row['name'] for row in unique_native):
         sites.append(hongguo_site(base))
@@ -579,11 +583,26 @@ def sports_route(key):
 
 
 def cms_read(args):
-    base, params = args
+    base, params = args[:2]
+    timeout = args[2] if len(args) > 2 else 7
     try:
-        return json_fetch(cms_url(base, **params)).get('list', [])
+        return json_fetch(cms_url(base, **params), timeout=timeout).get('list', [])
     except Exception:
         return []
+
+
+def search_sources(sources, health, limit=12):
+    """One representative per host, fastest first, to bound search fan-out."""
+    chosen, seen = [], set()
+    for base in sorted(sources, key=lambda url: health.get(url, {}).get('平均起播探测秒', 99)):
+        host = urlsplit(base).hostname or ''
+        if host in seen:
+            continue
+        seen.add(host)
+        chosen.append(base)
+        if len(chosen) >= limit:
+            break
+    return chosen
 
 
 def cache_vod_rows(conn, base, items):
@@ -808,11 +827,20 @@ def vod(source_key=None, verified_home=False, short_home=False):
     if keyword:
         budget = max(1, float(settings().get('vod_search_seconds', 4)))
         health = catalog.get('vod_health', {})
-        ranked = sorted(sources, key=lambda base: health.get(base, {}).get('平均起播探测秒', 99))
-        pool = ThreadPoolExecutor(max_workers=max(1, min(24, len(ranked))))
-        futures = {pool.submit(cms_read, (base, params)): base for base in ranked}
+        ranked = search_sources(sources, health)
+        pool = ThreadPoolExecutor(max_workers=max(1, min(16, len(ranked))))
+        futures = {pool.submit(cms_read, (base, params, max(2, budget + 1))): base for base in ranked}
         done, pending = wait(futures, timeout=budget)
-        pages_by_source = {futures[future]: (future.result() if not future.cancelled() else []) for future in done}
+        if not done and pending:
+            done, _ = wait(pending, timeout=2, return_when=FIRST_COMPLETED)
+        pages_by_source = {}
+        for future in done:
+            if future.cancelled():
+                continue
+            try:
+                pages_by_source[futures[future]] = future.result()
+            except Exception:
+                pages_by_source[futures[future]] = []
         for future in pending:
             future.cancel()
         pool.shutdown(wait=False, cancel_futures=True)
@@ -925,7 +953,7 @@ def vod(source_key=None, verified_home=False, short_home=False):
     result = {'code': 1, 'page': page, 'pagecount': max(page, min(100, last_page)) if last_page else page + bool(sources and output), 'limit': len(output),
               'total': len(output), 'list': output, 'class': classes,
               'filters': {} if short_home else {key: facets for key in menu if key != 'other'}}
-    if keyword:
+    if keyword and result['list']:
         with db() as conn:
             conn.execute('INSERT OR REPLACE INTO vod_search_cache VALUES (?,?,?)',
                          (cache_key, time.time(), json.dumps(result, ensure_ascii=False)))
