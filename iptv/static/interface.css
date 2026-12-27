@@ -238,3 +238,13 @@ details p { margin: 6px 0 }
 .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .filter-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border: 1px solid #e3c9c9; border-radius: 999px; background: #fff7f7; font-size: 13px; }
 .filter-chip button { min-height: 26px; padding: 2px 8px; }
+.group-editor { border-color: #b9c9e8; }
+.group-add-row { gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.group-add-row input { flex: 1; min-width: 180px; max-width: 320px; }
+.group-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.group-chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border: 1px solid #c9d8f5; border-radius: 999px; background: #f4f8ff; font-size: 13px; }
+.group-chip small { color: #5a7099; }
+.lineup-table [name=group_value],.lineup-bulk select { min-height: 32px; padding: 4px 6px; }
+.sports-panel { margin-top: 16px; }
+.sports-panel .table-scroll > table { width: 100%; }
+.sports-panel th,.sports-panel td { white-space: nowrap; }

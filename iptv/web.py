@@ -1034,10 +1034,15 @@ def manual_lineup():
                                        if key in keys and value.strip()}}
             for key in omit:
                 new_groups.pop(key, None)
+            existing_names = preference.get('group_names', [])
+            if not isinstance(existing_names, list):
+                existing_names = []
+            submitted_names = [value.strip()[:40] for value in request.form.getlist('group_name') if value.strip()]
+            group_names = list(dict.fromkeys(existing_names + submitted_names + list(new_groups.values())))
             new_preference = {'selected': [key for key in dict.fromkeys(order + picked) if key in picked_set],
                               'excluded': [key for key in keys if key in omit], 'order': order,
                               'manual_order': request.form.get('manual_order') == '1',
-                              'groups': new_groups}
+                              'groups': new_groups, 'group_names': group_names}
         enqueue('publish_live', json.dumps(new_preference, ensure_ascii=False))
         return redirect('/admin/lineup', 303)
     defaults = sorted(by_key, key=lambda key: channel_sort_key(by_key[key]))
@@ -1064,10 +1069,34 @@ def manual_lineup():
         report = json.loads(job[1] or '{}')
         job = status, '，'.join(f'{label} {value}' for label, value in report.items())
     group_options = sorted({row.get('group', '') for row in by_key.values() if row.get('group', '')} | set(groups.values()))
+    saved_names = preference.get('group_names', [])
+    if not isinstance(saved_names, list):
+        saved_names = []
+    group_names = list(dict.fromkeys([name for name in saved_names if isinstance(name, str) and name.strip()]
+                                     + group_options))
+    sports_manifest = read('sports.json', {})
+    sports_routes = sports_manifest.get('routes', {})
+    sports_rows = []
+    for group, title, links in sports_manifest.get('rows', []):
+        specs = [sports_routes.get(link.rsplit('/', 1)[-1].split('.')[0], {}) for link in links]
+        specs = [spec for spec in specs if spec]
+        if not specs:
+            continue
+        latencies = [spec['latency'] for spec in specs if isinstance(spec.get('latency'), (int, float))]
+        speeds = [spec['mbps'] for spec in specs if isinstance(spec.get('mbps'), (int, float))]
+        heights = sorted({int(spec['height']) for spec in specs if spec.get('height')})
+        start = specs[0].get('start', 0)
+        sports_rows.append({'group': group, 'name': title, 'count': len(links),
+                            'sources': ' / '.join(dict.fromkeys(spec.get('source', '') for spec in specs if spec.get('source'))),
+                            'latency': min(latencies) if latencies else '—',
+                            'mbps': max(speeds) if speeds else '—',
+                            'quality': (' / '.join(f'{height}p' for height in reversed(heights))) if heights else '—',
+                            'start': time.strftime('%H:%M', time.localtime(start)) if start else '—'})
     return render_template("lineup.html", rows=display, published=len(catalog['live']),
                                   candidate_count=len(healthy_rows(rows, config, filters)),
                                   limit=config['channel_limit'], job=job,
-                                  group_options=group_options,
+                                  group_options=group_options, group_names=group_names,
+                                  sports_rows=sports_rows,
                                   manual_order=preference.get('manual_order', False),
                                   live_progress=read('live-progress.json', {}),
                                   unavailable_count=len(published_keys - {row['key'] for row in display if row['included']}),

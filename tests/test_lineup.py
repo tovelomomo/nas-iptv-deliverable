@@ -1,4 +1,6 @@
+import json
 import unittest
+from unittest.mock import patch
 from iptv.lineup import channel_blocked,choose_lineup,channel_sort_key,chinese_channel,healthy_rows
 class LineupTests(unittest.TestCase):
     def row(self,name,failed=False):return {'name':name,'key':name,'group':'其他电视台','lines':[{'url':'https://a.test/'+name,'failures':int(failed)}]}
@@ -49,5 +51,40 @@ class LineupTests(unittest.TestCase):
         config['live_max_height'] = 2160
         result = choose_lineup([row], config, {'selected': ['CCTV-1']})
         self.assertEqual(result[0]['lines'][0]['url'], 'https://a.test/hd')
+
+    def test_lineup_page_has_group_editor_and_readonly_sports(self):
+        from iptv import web
+        catalog = {'live': [], 'live_preference': {'group_names': ['央视精选']}, 'vod': []}
+        sports = {'rows': [['NBA', 'NBA 公牛 vs 活塞', ['/sports/a.m3u8', '/sports/b.m3u8']]],
+                  'routes': {'a': {'source': '看球通', 'latency': 0.5, 'mbps': 20, 'height': 1080, 'start': 1798000000},
+                             'b': {'source': 'So米', 'latency': 0.8, 'mbps': 15, 'height': 720, 'start': 1798000000}}}
+        def fake_read(name, default):
+            return {'catalog.json': catalog, 'sports.json': sports}.get(name, default)
+        with patch.object(web, 'read', side_effect=fake_read), patch.object(web, 'candidate_rows', return_value=[]), \
+             patch.object(web, 'healthy_rows', return_value=[]), patch.object(web, 'channel_filters', return_value={'channels': []}), \
+             patch.object(web, 'filtered_keys', return_value=set()), patch.object(web, 'channel_blocked', return_value=False):
+            html = web.app.test_client().get('/admin/lineup').get_data(as_text=True)
+        self.assertIn('id="add-group"', html)
+        self.assertIn('name="group_name" value="央视精选"', html)
+        self.assertIn('确认保存并发布', html)
+        self.assertIn('体育节目列表', html)
+        self.assertIn('NBA 公牛 vs 活塞', html)
+        self.assertNotIn('name="group_value" type="text"', html)
+
+    def test_publish_persists_created_groups(self):
+        from iptv import web
+        catalog = {'live': [], 'live_preference': {'group_names': ['央视精选'], 'selected': ['CCTV-1']}, 'vod': []}
+        with patch.object(web, 'read', side_effect=lambda name, default: catalog if name == 'catalog.json' else default), \
+             patch.object(web, 'candidate_rows', return_value=[]), patch.object(web, 'channel_filters', return_value={'channels': []}), \
+             patch.object(web, 'filtered_keys', return_value=set()), patch.object(web, 'add_channel_filters', return_value=False), \
+             patch.object(web, 'enqueue') as enqueue:
+            response = web.app.test_client().post('/admin/lineup', data={
+                'action': 'publish', 'selected': ['CCTV-1'], 'order': ['CCTV-1'],
+                'group_key': ['CCTV-1'], 'group_value': ['央视精选'],
+                'group_name': ['央视精选', 'NBA'], 'manual_order': '1'})
+        self.assertEqual(response.status_code, 303)
+        payload = json.loads(enqueue.call_args.args[1])
+        self.assertEqual(payload['group_names'], ['央视精选', 'NBA'])
+        self.assertEqual(payload['groups']['CCTV-1'], '央视精选')
 
 if __name__=='__main__':unittest.main()

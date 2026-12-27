@@ -10,10 +10,15 @@
 <p class="hint" id="live-progress" {% if not live_progress.get('running') %}hidden{% endif %}>{% if live_progress.get('total') %}正在检测电视台：已处理 {{live_progress.get('done',0)}} / {{live_progress.get('total',0)}} 条线路，通过 {{live_progress.get('passed',0)}} 条。{% else %}正在读取电视台来源，准备检测。{% endif %}现有订阅继续可用。</p>
 {% if job %}<p class="hint">最近保存 · {{job[0]}}{% if job[1] %} · {{job[1]}}{% endif %}</p>{% endif %}</header>
 <form method="post" id="lineup-form"><input type="hidden" name="manual_order" id="manual-order" value="{{'1' if manual_order else '0'}}">
-<section class="panel lineup-actions"><button type="submit" name="action" value="publish">保存并发布</button>
+<section class="panel group-editor"><div class="section-head"><div><p class="eyebrow">分组管理</p><h2>编辑频道分组</h2></div><span class="badge" id="group-count">{{group_names|length}} 个分组</span></div>
+<p class="hint">在下方添加新分组，再在节目行选择所属分组。所有改动只是草稿，只有点击顶部「确认保存并发布」并确认后才会保存。</p>
+<div class="action-row group-add-row"><input id="new-group-name" type="text" maxlength="40" placeholder="输入新分组名称"><button type="button" class="secondary" id="add-group">+ 添加分组</button></div>
+<div class="group-chips" id="group-list">{% for group in group_names %}<span class="group-chip" data-group="{{group}}"><input type="hidden" name="group_name" value="{{group}}"><span>{{group}}</span><small class="group-usage">0 个频道</small></span>{% endfor %}</div>
+</section>
+<section class="panel lineup-actions"><button type="submit" name="action" value="publish" id="publish-button">确认保存并发布</button>
 <button class="secondary" type="button" id="sort-chinese">中文电视台优先</button>
 <label class="lineup-search"><span class="sr-only">查找电视台</span><input type="search" id="channel-search" placeholder="搜索电视台名称或分组"></label>
-<label class="lineup-search"><span class="sr-only">按分组筛选</span><select id="group-filter"><option value="">全部分组</option>{% for group in group_options %}<option value="{{group}}">{{group}}</option>{% endfor %}</select></label>
+<label class="lineup-search"><span class="sr-only">按分组筛选</span><select id="group-filter"><option value="">全部分组</option>{% for group in group_names %}<option value="{{group}}">{{group}}</option>{% endfor %}</select></label>
 <output id="selected-count" aria-live="polite" class="badge"></output>
 </section>
 <section class="panel lineup-table"><div class="action-row lineup-tabs" role="group" aria-label="频道视图">
@@ -25,7 +30,7 @@
 <div class="action-row lineup-bulk">
 <button type="button" class="secondary" id="add-filtered">加入筛选结果</button>
 <button type="button" class="subtle" id="remove-filtered">移出筛选结果</button>
-<input id="bulk-group" type="text" maxlength="40" placeholder="给筛选结果设置分组">
+<select id="bulk-group" aria-label="给筛选结果设置分组"><option value="">选择分组</option>{% for group in group_names %}<option value="{{group}}">{{group}}</option>{% endfor %}</select>
 <button type="button" class="subtle" id="apply-group">应用分组</button>
 <button type="button" class="subtle" id="show-more" hidden>显示更多</button>
 </div>
@@ -39,7 +44,7 @@
 <button type="button" class="lineup-move" data-move="1" aria-label="下移 {{row.name}}" {% if not row.included or row.filtered %}disabled{% endif %}>↓</button>
 </div></td>
 <td><strong>{{row.name}}</strong> {% if row.filtered %}<span class="badge danger">已过滤</span>{% elif row.chinese %}<span class="badge">中文电视台</span>{% else %}<span class="badge">国外电视台</span>{% endif %}<br><small>{% if row.alive %}{{row.count}} 条已测活线路{% else %}暂无通过本轮检测的线路，等待复测{% endif %}</small></td>
-<td><input type="hidden" name="group_key" value="{{row.key}}"><input aria-label="{{row.name}} 的分组" name="group_value" type="text" maxlength="40" value="{{row.group}}"></td>
+<td><input type="hidden" name="group_key" value="{{row.key}}"><select aria-label="{{row.name}} 的分组" name="group_value">{% if row.group and row.group not in group_names %}<option value="{{row.group}}" selected>{{row.group}}</option>{% endif %}{% for group in group_names %}<option value="{{group}}" {% if row.group == group %}selected{% endif %}>{{group}}</option>{% endfor %}</select></td>
 <td><input aria-label="将 {{row.name}} 放入播放列表" type="checkbox" name="selected" value="{{row.key}}" {% if row.included and not row.filtered %}checked{% endif %} {% if not row.alive or row.filtered %}disabled{% endif %}>
 <input type="checkbox" name="excluded" value="{{row.key}}" hidden {% if row.excluded %}checked{% endif %}></td>
 <td><button type="button" class="secondary channel-toggle" {% if row.filtered %}disabled{% endif %}>{{'已过滤' if row.filtered else ('移出列表' if row.included else '加入列表')}}</button></td></tr>{% endfor %}</tbody></table>
@@ -51,6 +56,11 @@
 {% if block_keywords %}<p class="hint">名称屏蔽词：<span class="badge danger">{{block_keywords|join(' · ')}}</span> <a href="/#settings">编辑</a></p>{% endif %}
 {% if filter_entries %}<div class="filter-chips">{% for entry in filter_entries %}<span class="filter-chip">{{entry.name}}<button name="key" value="{{entry.key}}" class="subtle">恢复</button></span>{% endfor %}</div>{% else %}<p class="hint">暂无手动移出的频道。</p>{% endif %}
 </form></section>
+<section class="panel sports-panel" id="sports-list"><div class="section-head"><div><p class="eyebrow">自动赛事</p><h2>体育节目列表</h2></div><span class="badge">{{sports_rows|length}} 场 · 只读</span></div>
+<p class="hint">体育节目由赛事测活自动检测并发布到直播列表，此处仅供查看，不可编辑；约每 30 分钟自动更新。</p>
+{% if sports_rows %}<div class="table-scroll"><table><thead><tr><th>分组</th><th>节目</th><th>线路</th><th>来源</th><th>首帧</th><th>峰值速率</th><th>清晰度</th><th>开赛</th></tr></thead><tbody>
+{% for item in sports_rows %}<tr><td>{{item.group}}</td><td><strong>{{item.name}}</strong></td><td>{{item.count}}</td><td>{{item.sources}}</td><td>{{item.latency}} 秒</td><td>{{item.mbps}} Mbps</td><td>{{item.quality}}</td><td>{{item.start}}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="hint">当前没有进行中的体育赛事。</p>{% endif %}</section>
 <script>
 const body = document.querySelector('.lineup-table tbody');
 const tableRows = [...body.rows];
@@ -58,6 +68,7 @@ const orderStatus = document.querySelector('#order-status');
 const message = document.querySelector('#edit-status');
 const manual = document.querySelector('#manual-order');
 const limit = {{limit}};
+const groupNames = {{group_names|tojson}};
 let drag;
 let frame;
 let view = 'current';
@@ -105,6 +116,22 @@ function render() {
     for (const handle of row.querySelectorAll('.lineup-handle,.lineup-move')) handle.disabled = !included || filtered;
   }
   document.querySelector('#empty-view').hidden = matches.length > 0;
+  syncGroupCounts();
+}
+function syncGroupCounts() {
+  const chosen = tableRows.filter(row => includeOf(row).checked && !isFiltered(row));
+  for (const chip of document.querySelectorAll('#group-list .group-chip')) {
+    const name = chip.dataset.group;
+    chip.querySelector('.group-usage').textContent = chosen.filter(row => row.querySelector('[name=group_value]').value === name).length + ' 个频道';
+  }
+}
+function addGroupOption(name) {
+  for (const select of document.querySelectorAll('[name=group_value],#bulk-group,#group-filter')) {
+    if ([...select.options].some(option => option.value === name)) continue;
+    const option = document.createElement('option');
+    option.value = name; option.textContent = name;
+    select.append(option);
+  }
 }
 function moveToPointer() {
   const target = document.elementFromPoint(drag.x, drag.y)?.closest('tr[data-search]');
@@ -193,7 +220,8 @@ for (const row of tableRows) {
   row.querySelector('.channel-toggle').addEventListener('click', () => setMembership(row, !includeOf(row).checked));
   const groupInput = row.querySelector('[name=group_value]');
   groupInput.addEventListener('change', () => {
-    row.dataset.group = groupInput.value.trim();
+    row.dataset.group = groupInput.value;
+    syncGroupCounts();
     if (document.querySelector('#group-filter').value) render();
   });
 }
@@ -218,8 +246,8 @@ document.querySelector('#remove-filtered').addEventListener('click', () => {
   message.textContent = '已将 ' + count + ' 个频道移出草稿，尚未保存。'; render();
 });
 document.querySelector('#apply-group').addEventListener('click', () => {
-  const value = document.querySelector('#bulk-group').value.trim();
-  if (!value) { message.textContent = '请先填写分组名称。'; return; }
+  const value = document.querySelector('#bulk-group').value;
+  if (!value) { message.textContent = '请先选择分组。'; return; }
   let count = 0;
   for (const row of matchingRows()) {
     row.querySelector('[name=group_value]').value = value;
@@ -227,6 +255,30 @@ document.querySelector('#apply-group').addEventListener('click', () => {
     count++;
   }
   message.textContent = '已将 ' + count + ' 个频道设为「' + value + '」，尚未保存。'; render();
+});
+document.querySelector('#add-group').addEventListener('click', () => {
+  const field = document.querySelector('#new-group-name');
+  const name = field.value.trim().slice(0, 40);
+  if (!name) { message.textContent = '请先输入分组名称。'; return; }
+  if (groupNames.includes(name)) { message.textContent = '分组「' + name + '」已存在。'; return; }
+  groupNames.push(name);
+  const chip = document.createElement('span');
+  chip.className = 'group-chip'; chip.dataset.group = name;
+  const hidden = document.createElement('input'); hidden.type = 'hidden'; hidden.name = 'group_name'; hidden.value = name;
+  const label = document.createElement('span'); label.textContent = name;
+  const usage = document.createElement('small'); usage.className = 'group-usage'; usage.textContent = '0 个频道';
+  chip.append(hidden, label, usage);
+  document.querySelector('#group-list').append(chip);
+  addGroupOption(name);
+  document.querySelector('#group-count').textContent = groupNames.length + ' 个分组';
+  field.value = '';
+  message.textContent = '已添加分组「' + name + '」，尚未保存。'; syncGroupCounts();
+});
+document.querySelector('#new-group-name').addEventListener('keydown', event => {
+  if (event.key === 'Enter') { event.preventDefault(); document.querySelector('#add-group').click(); }
+});
+document.querySelector('#lineup-form').addEventListener('submit', event => {
+  if (!confirm('确认保存并发布当前频道编排？')) event.preventDefault();
 });
 document.querySelector('#show-more').addEventListener('click', () => { visibleLimit += 100; render(); });
 document.querySelector('#channel-search').addEventListener('input', () => { visibleLimit = 100; render(); });
